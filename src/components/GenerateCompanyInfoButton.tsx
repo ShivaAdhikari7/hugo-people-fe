@@ -13,6 +13,10 @@ export const GenerateCompanyInfoButton = ({
   loginToken,
   ongoingCaseName,
   buttonSize = "default",
+}: {
+  loginToken: string;
+  ongoingCaseName: string;
+  buttonSize: "default" | "small";
 }) => {
   const [isShowing, setIsShowing] = useState(false);
 

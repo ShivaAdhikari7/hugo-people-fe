@@ -13,13 +13,17 @@ export const GenerateBusinessModelButton = ({
   loginToken,
   ongoingCaseName,
   buttonSize = "default",
+}: {
+  loginToken: string;
+  ongoingCaseName: string;
+  buttonSize: "default" | "small";
 }) => {
   //  -- • -- bullet icon for pasting
   const [isGenerating, setIsGenerating] = useState(false);
 
   async function generateBusinessModelTableOnMiro() {
     setIsGenerating(true);
-    const url = process.env.NEXT_PUBLIC_BACKEND_URL; 
+    const url = process.env.NEXT_PUBLIC_BACKEND_URL;
     let business_canvas;
     try {
       const response = await fetch(`${url}/api/start_talking/`, {
@@ -91,7 +95,7 @@ export const GenerateBusinessModelButton = ({
         y: tableY - 400,
         width: 800,
         style: titleStyle,
-      }); 
+      });
 
       // Create the headers and content
       let currentX = tableX;
