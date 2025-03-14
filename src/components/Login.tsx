@@ -1,0 +1,120 @@
+"use client";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { ChevronLeft } from "lucide-react";
+import { Input } from "./ui/input";
+import { Button } from "./ui/button";
+import { setCookie } from "../utils/cookieUtils";
+
+export const LoginForm = ({ onLoginSuccess, onBack }) => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  const url = process.env.NEXT_PUBLIC_BACKEND_URL;
+
+  const onSubmit = async (data) => {
+    setError("");
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(`${url}/api/login/`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+        credentials: "include",
+      });
+
+      const responseData = await response.json();
+
+      if (response.status === 200) {
+        setCookie("inputToken", responseData.access_token);
+        onLoginSuccess(responseData.access_token);
+      } else {
+        setError(responseData.error || "Login failed. Please try again.");
+      }
+    } catch (e) {
+      console.error(e);
+      setError("An unexpected error occurred. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
+      <div className="flex items-center justify-start w-full">
+        <Button variant="ghost" onClick={onBack} size="sm">
+          <ChevronLeft className="h-6 w-6" />
+          Tilbake
+        </Button>
+      </div>
+      <div className="space-y-2 w-full">
+        <div className="text-xl font-bold text-left text-secondary">
+          Kom i gang ved å logge på
+        </div>
+        <div className="text-muted-foreground text-sm text-left font-light">
+          Skriv inn din epost-adresse og passord for å fortsette
+        </div>
+      </div>
+      <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-6">
+        {error && <p className="text-red-500 mb-4">{error}</p>}
+        <div className="mb-4">
+          <label htmlFor="email" className="sr-only">
+            e-post
+          </label>
+          <Input
+            type="email"
+            id="email"
+            {...register("email", { required: "E-post er påkrevd" })}
+            placeholder="Skriv inn din e-post"
+            className={`w-full p-4 border-none rounded-xl ${
+              errors.email
+                ? "border-red-500 ring-1 ring-red-500"
+                : "border-gray-300"
+            }`}
+          />
+          {errors.email && (
+            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+          )}
+        </div>
+
+        <div className="mb-4">
+          <label htmlFor="password" className="sr-only">
+            passord
+          </label>
+          <Input
+            type="password"
+            id="password"
+            {...register("password", { required: "Passord er påkrevd" })}
+            placeholder="Skriv inn ditt passord"
+            className={`w-full p-4 border-none rounded-xl ${
+              errors.password
+                ? "border-red-500 ring-1 ring-red-500"
+                : "border-gray-300"
+            }`}
+          />
+          {errors.password && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.password.message}
+            </p>
+          )}
+        </div>
+
+        <Button
+          type="submit"
+          className="w-full rounded-xl"
+          disabled={isLoading}
+        >
+          {isLoading ? "Logger inn..." : "Logg på"}
+        </Button>
+      </form>
+    </div>
+  );
+};
