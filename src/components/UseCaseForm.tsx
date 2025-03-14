@@ -8,7 +8,7 @@ import Image from "next/image";
 import hugoImg2 from "../assets/hugo-img-2.png";
 import hugoImg3 from "../assets/hugo-img-3.png";
 import { useQuery } from "@tanstack/react-query";
-import { useToast } from "../components/ui/sonner";
+import { toast } from "sonner";
 
 export const UseCaseForm = ({
   loginToken,
@@ -26,8 +26,6 @@ export const UseCaseForm = ({
   const [showExistingUseCases, setShowExistingUseCases] = useState(false);
 
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
-
-  const { toast } = useToast();
 
   // Replace the manual fetch with React Query
   const { data: useCases, isLoading } = useQuery({
@@ -51,18 +49,13 @@ export const UseCaseForm = ({
 
   const onSubmit = async (data) => {
     setIsCreating(true);
+
     if (data.useCaseInput === "") {
-      toast({
-        title: "Feil",
-        description: "Bedriftsnavn må være minst 3 tegn",
-      });
+      toast.error("Bedriftsnavn må være minst 3 tegn");
       setIsCreating(false);
       return;
     } else if (useCases.some((useCase) => useCase.name === data.useCaseInput)) {
-      toast({
-        title: "Feil",
-        description: "Bedriftsnavn må være unikt",
-      });
+      toast.error("Bedriftsnavn må være unikt");
       setIsCreating(false);
       return;
     }

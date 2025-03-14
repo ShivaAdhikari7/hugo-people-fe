@@ -4,8 +4,8 @@ import Script from "next/script";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Questrial } from "next/font/google";
 
-import { SDKUsageDemo } from "../components/SDKUsageDemo";
-import { StartHugo } from "../components/getStarted";
+// import { SDKUsageDemo } from "../components/SDKUsageDemo";
+// import { StartHugo } from "../components/getStarted";
 
 import { MiroSDKInit } from "../components/SDKInit";
 import "../assets/tailwind.css";
@@ -16,7 +16,11 @@ const questrial = Questrial({
   display: "swap",
 });
 
-export default function RootLayout({ children }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [queryClient] = useState(() => new QueryClient());
 
   return (
