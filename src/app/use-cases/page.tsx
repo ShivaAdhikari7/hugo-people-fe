@@ -6,7 +6,9 @@ import { getCookie, setCookie, removeCookie } from "../../utils/cookieUtils";
 
 export default function UseCasesPage() {
   const router = useRouter();
-  const [loginToken, setLoginToken] = useState(null);
+  const [loginToken, setLoginToken] = useState<string>(
+    getCookie("inputToken") || ""
+  );
 
   useEffect(() => {
     // Check for token on component mount
@@ -18,7 +20,7 @@ export default function UseCasesPage() {
     }
   }, [router]);
 
-  const handleUseCaseCreated = (useCaseName) => {
+  const handleUseCaseCreated = (useCaseName: string) => {
     setCookie("ongoingUseCase", useCaseName);
     router.push("/chat");
   };
@@ -30,7 +32,7 @@ export default function UseCasesPage() {
     router.push("/");
   };
 
-  const createUseCaseFromButton = (useCaseName) => {
+  const createUseCaseFromButton = (useCaseName: string) => {
     setCookie("ongoingUseCase", useCaseName);
     router.push("/chat");
   };

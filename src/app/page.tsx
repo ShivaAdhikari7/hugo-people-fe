@@ -7,23 +7,19 @@ import Image from "next/image";
 import { Ellipsis } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { useRouter } from "next/navigation";
+import { get } from "http";
 
 export default function Page() {
   const router = useRouter();
-  const [cookieState, setCookieState] = useState({
-    showConsent: null,
-    accepted: false,
+  const [cookieState, setCookieState] = useState<{
+    showConsent: boolean;
+    accepted: boolean;
+  }>({
+    showConsent: getCookie("cookieConsent") !== "true",
+    accepted: getCookie("cookieConsent") === "true",
   });
   const [showWarning, setShowWarning] = useState(false);
   const [hasAttemptedAccept, setHasAttemptedAccept] = useState(false);
-
-  useEffect(() => {
-    const cookieConsent = getCookie("cookieConsent");
-    setCookieState({
-      showConsent: cookieConsent !== "true",
-      accepted: cookieConsent === "true",
-    });
-  }, []);
 
   const handleAcceptCookies = useCallback(() => {
     setCookie("cookieConsent", "true");
