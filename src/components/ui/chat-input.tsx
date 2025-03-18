@@ -5,7 +5,7 @@ import { Loader2, ArrowUp } from "lucide-react";
 import { Button } from "./button";
 import { Textarea } from "./textarea";
 
-const ChatInput = ({ onSendMessage }: {onSendMessage: (message: {text: string})=>Promise<void>}) => {
+const ChatInput = ({ onSendMessage, disabled }: {onSendMessage: (message: {text: string})=>Promise<void>, disabled: boolean}) => {
   const [message, setMessage] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);

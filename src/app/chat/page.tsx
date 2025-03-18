@@ -183,7 +183,7 @@ export default function Chat() {
 
       const response = await startTalkingMutation.mutateAsync({
         message,
-        recentQuestion,
+        recentQuestion: recentQuestion || undefined,
         category: currentCategory,
       });
 
