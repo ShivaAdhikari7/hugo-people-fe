@@ -18,15 +18,25 @@ import {
 } from "../../components/ui/tabs";
 import { generateBusinessCanvas } from "../api/generateBusinessCanvas";
 
+interface ReportResultType{
+  data: {
+    hugo_score: {
+      general: {
+        general_score: string;
+        general_analysis: string;
+      };
+    };
+  };
+}
+
 export default function CompanyReport() {
   const [caseName] = useState(getCookie("ongoingUseCase") || "");
 
-  const { data, isPending, error } = useQuery({
+  const { data, isPending, error } = useQuery<ReportResultType>({
     queryKey: ["companyReport"],
     queryFn: () => generateCompanyReport(caseName),
     enabled: !!caseName,
-    staleTime: Infinity,
-    cacheTime: Infinity,
+    // staleTime: Infinity,
   });
 
   const {
@@ -38,7 +48,7 @@ export default function CompanyReport() {
     queryFn: () => generateBusinessCanvas(caseName),
     enabled: !!caseName,
     staleTime: Infinity,
-    cacheTime: Infinity,
+    // cacheTime: Infinity,
   });
 
   if (isPending) {
@@ -70,7 +80,7 @@ export default function CompanyReport() {
     <div className="p-4 md:p-8 md:mt-16 max-w-4xl mx-auto font-thin">
       <div className="flex justify-between items-center w-full">
         <Button
-          variant="print"
+          // variant="print"
           onClick={() =>
             window.open("https://www.hugoassist.no/chat-med-hugo", "_blank")
           }
@@ -78,7 +88,9 @@ export default function CompanyReport() {
           <ChevronLeft className="h-6 w-6" />
           Tilbake
         </Button>
-        <Button size="icon" variant="print" onClick={() => window.print()}>
+        <Button size="icon"
+        //  variant="print" 
+         onClick={() => window.print()}>
           <Printer className="h-6 w-6" />
         </Button>
       </div>
