@@ -2,8 +2,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
 import { ChevronLeft } from "lucide-react";
-import { GenerateBusinessModelButton } from "./GenerateBusinessModelButton";
-import { GenerateCompanyInfoButton } from "./GenerateCompanyInfoButton";
 
 export const UserOptions = ({
   ongoingUseCase,

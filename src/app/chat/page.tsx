@@ -9,8 +9,6 @@ import hugo from "../../assets/hugo.png";
 import userAvatar from "../../assets/user-avatar.png";
 import { getCookie, removeCookie, setCookie } from "../../utils/cookieUtils";
 import { motion, AnimatePresence } from "framer-motion";
-import { GenerateBusinessModelButton } from "../../components/GenerateBusinessModelButton";
-import { GenerateCompanyInfoButton } from "../../components/GenerateCompanyInfoButton";
 import { CategorySidebar } from "./category-sidebar";
 import { useMutation } from "@tanstack/react-query";
 
