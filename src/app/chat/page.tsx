@@ -3,13 +3,12 @@ import React, { useState, useRef, useEffect } from "react";
 import { Button } from "../../components/ui/button";
 import { ChevronLeft, BriefcaseBusiness, Printer } from "lucide-react";
 import { useRouter } from "next/navigation";
-import ChatInput from "../../components/ui/chat-input";
 import Image from "next/image";
+import ChatInput from "@/components/ui/chat-input";
 import hugo from "../../assets/hugo.png";
 import userAvatar from "../../assets/user-avatar.png";
 import { getCookie, removeCookie, setCookie } from "../../utils/cookieUtils";
 import { motion, AnimatePresence } from "framer-motion";
-import { useMiroInitialized } from "../../components/SDKInit";
 import { GenerateBusinessModelButton } from "../../components/GenerateBusinessModelButton";
 import { GenerateCompanyInfoButton } from "../../components/GenerateCompanyInfoButton";
 import { CategorySidebar } from "./category-sidebar";
@@ -26,16 +25,15 @@ export default function Chat() {
     },
   ]);
   const [question, setQuestion] = useState([]);
-  const [loginToken, setLoginToken] = useState(false);
-  const [ongoingCaseName, setOngoingCaseName] = useState(false);
+  const [loginToken, setLoginToken] = useState<string>("");
+  const [ongoingCaseName, setOngoingCaseName] = useState<string>("");
   const [showPrivacyWarning, setShowPrivacyWarning] = useState(false);
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [userSelectedCategory, setUserSelectedCategory] = useState(false);
   const [chatStarted, setChatStarted] = useState(false);
 
-  const placeholderRef = useRef(null);
-  const isMiroInitialized = useMiroInitialized();
+  const placeholderRef = useRef<HTMLDivElement | null>(null);
 
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
   const token = getCookie("inputToken");
@@ -47,6 +45,11 @@ export default function Chat() {
       recentQuestion,
       category,
       isContextSwitch = false,
+    }: {
+      message?: string;
+      recentQuestion?: string;
+      category?: string;
+      isContextSwitch?: boolean;
     }) => {
       let payload;
 
@@ -208,24 +211,11 @@ export default function Chat() {
             Tilbake
           </Button>
           <div className="flex gap-2">
-            {isMiroInitialized ? (
-              <>
-                <GenerateBusinessModelButton
-                  loginToken={loginToken}
-                  ongoingCaseName={ongoingCaseName}
-                  buttonSize="small"
-                />
-                <GenerateCompanyInfoButton
-                  loginToken={loginToken}
-                  ongoingCaseName={ongoingCaseName}
-                  buttonSize="small"
-                />
-              </>
-            ) : (
+            (
               <Button onClick={() => window.open("/company-report", "_blank")}>
                 Lag evaluering
               </Button>
-            )}
+            )
           </div>
         </div>
         <div className="space-y-2 w-full">

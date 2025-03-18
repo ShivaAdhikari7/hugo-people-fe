@@ -18,6 +18,11 @@ export const CategorySidebar = ({
   setSelectedCategory,
   isDisabled,
   chatStarted,
+}: {
+  selectedCategory: string;
+  setSelectedCategory: (category: string) => void;
+  isDisabled: boolean;
+  chatStarted: boolean;
 }) => {
   const isInitialMount = useRef(true);
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
@@ -32,7 +37,8 @@ export const CategorySidebar = ({
     queryKey: ["categoryScores", caseName],
     queryFn: async () => {
       const response = await fetch(
-        `${url}/api/category_score/?case_name=${encodeURIComponent(caseName)}${
+      // Fix casename exist check
+        `${url}/api/category_score/?case_name=${encodeURIComponent(caseName!)}${
           isInitialMount.current ? "&first_question=true" : ""
         }`,
         {
@@ -67,7 +73,7 @@ export const CategorySidebar = ({
     isInitialMount.current = true;
   }, [caseName]);
 
-  const handleCategoryClick = (categoryName) => {
+  const handleCategoryClick = (categoryName: string) => {
     if (!isDisabled && chatStarted && categoryName !== selectedCategory) {
       setSelectedCategory(categoryName);
     }

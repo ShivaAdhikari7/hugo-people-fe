@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { cn } from "../../utils/cn";
+import { cn } from "@/lib/utils";
 import {
   Tooltip,
   TooltipContent,
@@ -13,6 +13,11 @@ const RadialProgress = ({
   size = 48,
   strokeWidth = 6,
   isSelected,
+}: {
+  progress: number;
+  size?: number;
+  strokeWidth?: number;
+  isSelected: boolean;
 }) => {
   // const normalizedProgress =
   //   progress === 0 ? 0 : Math.min(100, Math.ceil(progress / 20) * 20);
@@ -54,6 +59,12 @@ export const CategoryCard = ({
   isSelected,
   onClick,
   disabled,
+}: {
+  title: string;
+  value: number;
+  isSelected: boolean;
+  onClick: () => void;
+  disabled?: boolean;
 }) => {
   return (
     <TooltipProvider>
