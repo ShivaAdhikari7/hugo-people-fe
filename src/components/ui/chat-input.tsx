@@ -5,8 +5,8 @@ import { Loader2, ArrowUp } from "lucide-react";
 import { Button } from "./button";
 import { Textarea } from "./textarea";
 
-const ChatInput = ({ onSendMessage }: {onSendMessage: (message: string)=>void}) => {
-  const [message, setMessage] = useState("");
+const ChatInput = ({ onSendMessage }: {onSendMessage: (message: {text: string})=>Promise<void>}) => {
+  const [message, setMessage] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -28,7 +28,7 @@ const ChatInput = ({ onSendMessage }: {onSendMessage: (message: string)=>void}) 
     e.preventDefault();
     if (message.trim() && !isLoading) {
       setIsLoading(true);
-      onSendMessage(message);
+      onSendMessage({text: message});
       setMessage("");
       setIsLoading(false);
       // Reset textarea height after sending message

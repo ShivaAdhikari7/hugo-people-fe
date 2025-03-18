@@ -11,10 +11,13 @@ import { getCookie, removeCookie, setCookie } from "../../utils/cookieUtils";
 import { motion, AnimatePresence } from "framer-motion";
 import { CategorySidebar } from "./category-sidebar";
 import { useMutation } from "@tanstack/react-query";
-
+interface Message {
+  type: "hugo" | "user";
+  content: { text: string; question?: string } ;
+}
 export default function Chat() {
   const router = useRouter();
-  const [messages, setMessages] = useState([
+  const [messages, setMessages] = useState<Message[]>([
     {
       type: "hugo",
       content: {
@@ -22,12 +25,12 @@ export default function Chat() {
       },
     },
   ]);
-  const [question, setQuestion] = useState([]);
+  const [question, setQuestion] = useState<string[]>([]);
   const [loginToken, setLoginToken] = useState<string>("");
   const [ongoingCaseName, setOngoingCaseName] = useState<string>("");
   const [showPrivacyWarning, setShowPrivacyWarning] = useState(false);
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState<string>("");
   const [userSelectedCategory, setUserSelectedCategory] = useState(false);
   const [chatStarted, setChatStarted] = useState(false);
 
@@ -37,6 +40,17 @@ export default function Chat() {
   const token = getCookie("inputToken");
   const caseName = getCookie("ongoingUseCase");
 
+  interface Payload{
+    case_name: string;
+    question?: string;
+    user_input?: {text: string};
+    text?: string;
+    message?: string;
+    recentQuestion?: string;
+    category?: string;
+    isContextSwitch?: boolean;
+    switch_category_context?: boolean;
+  }
   const startTalkingMutation = useMutation({
     mutationFn: async ({
       message,
@@ -44,24 +58,24 @@ export default function Chat() {
       category,
       isContextSwitch = false,
     }: {
-      message?: string;
+      message?: {text: string};
       recentQuestion?: string;
-      category?: string;
+      category: string;
       isContextSwitch?: boolean;
     }) => {
-      let payload;
+      let payload: Payload;
 
       if (isContextSwitch) {
         // Payload for category switch
         payload = {
-          case_name: caseName,
+          case_name: caseName!,
           switch_category_context: true,
           category: category,
         };
       } else {
         // Normal message payload
         payload = {
-          case_name: caseName,
+          case_name: caseName!,
           question: recentQuestion,
           user_input: message,
         };
@@ -124,7 +138,7 @@ export default function Chat() {
     setShowPrivacyWarning(privacyConsent !== "true");
   }, []);
 
-  const handleCategoryChange = async (category) => {
+  const handleCategoryChange = async (category: string) => {
     if (chatStarted && category !== selectedCategory) {
       setSelectedCategory(category);
       setUserSelectedCategory(true);
@@ -154,7 +168,7 @@ export default function Chat() {
     }
   };
 
-  const handleSendMessage = async (message) => {
+  const handleSendMessage = async (message: {text: string}) => {
     if (!privacyAccepted) return;
 
     setMessages([...messages, { type: "user", content: message }]);
@@ -190,7 +204,7 @@ export default function Chat() {
     }
   };
 
-  const handleCopy = (content) => {
+  const handleCopy = (content: string) => {
     navigator.clipboard.writeText(content);
   };
 
@@ -270,9 +284,9 @@ export default function Chat() {
                         } break-words`}
                       >
                         {message.type === "user" ? (
-                          message.content
+                        <span>  {message.content as unknown as string} </span>
                         ) : (
-                          <>
+                          <div>
                             {message.content.text}
                             {message.content.question && (
                               <>
@@ -283,7 +297,7 @@ export default function Chat() {
                                 </span>
                               </>
                             )}
-                          </>
+                          </div>
                         )}
                       </div>
                     </div>

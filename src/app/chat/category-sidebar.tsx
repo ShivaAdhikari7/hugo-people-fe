@@ -33,7 +33,7 @@ export const CategorySidebar = ({
     data: categoryData,
     isPending,
     isError,
-  } = useQuery({
+  } = useQuery<CategoryData>({
     queryKey: ["categoryScores", caseName],
     queryFn: async () => {
       const response = await fetch(
