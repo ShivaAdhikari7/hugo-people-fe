@@ -181,10 +181,10 @@ export const UseCaseForm = ({
       </div>
 
       <div className="space-y-2 w-full">
-        <div className="text-xl font-bold text-left text-secondary">
+        <div className="text-xl font-bold text-left text-primary">
           Velg bedrift
         </div>
-        <div className="text-muted-foreground text-sm text-left font-light">
+        <div className=" text-sm text-left font-light">
           Legg til en ny bedrift, eller velg en du har fra før
         </div>
       </div>

@@ -56,10 +56,10 @@ export const LoginForm = ({ onLoginSuccess, onBack }) => {
         </Button>
       </div>
       <div className="space-y-2 w-full">
-        <div className="text-xl font-bold text-left text-secondary">
+        <div className="text-xl font-bold text-left text-primary">
           Kom i gang ved å logge på
         </div>
-        <div className="text-muted-foreground text-sm text-left font-light">
+        <div className=" text-sm text-left font-light">
           Skriv inn din epost-adresse og passord for å fortsette
         </div>
       </div>

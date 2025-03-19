@@ -53,10 +53,10 @@ export default function Page() {
           />
         </div>
         <div className="flex flex-col space-y-2 h-2/3 sm:h-2/2 bg-white p-4 pt-16 justify-between items-center pb-12">
-          <div className="text-2xl font-bold text-secondary">
+          <div className="text-2xl font-bold text-primary">
             Hei - jeg heter Hugo
           </div>
-          <div className="text-[#797979] text-pretty">
+          <div className="text-pretty">
             Hei jeg er AI-assistenten Hugo! Logg på for å snakke med meg.
           </div>
           <Ellipsis className="w-10 h-6 text-secondary" />

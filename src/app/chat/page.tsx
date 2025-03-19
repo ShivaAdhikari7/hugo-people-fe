@@ -229,8 +229,11 @@ export default function Chat() {
           </div>
         </div>
         <div className="space-y-2 w-full">
-          <div className="text-xl font-bold text-left text-secondary">
-            Chat med Hugo
+          <div className="text-xl font-bold text-left text-secondary flex justify-between items-end">
+            <span>
+            Chat med Hugo 
+            </span>
+             <span className="text-[17px]">Case name: <span className="text-primary"> {caseName}</span></span>
           </div>
           {messages.length === 0 && (
             <div className="text-muted-foreground text-sm text-left font-light">
