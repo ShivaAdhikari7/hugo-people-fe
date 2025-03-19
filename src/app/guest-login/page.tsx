@@ -7,19 +7,27 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 
+interface FormValues {
+  email: string;
+}
+
+interface VerifyEmailResponse {
+  message: string;
+}
+
 function GuestLogin() {
   const router = useRouter();
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm();
+  } = useForm<FormValues>();
   const [error, setError] = useState("");
 
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
 
   const verifyEmailMutation = useMutation({
-    mutationFn: async (data) => {
+    mutationFn: async (data: FormValues) => {
       const response = await fetch(`${url}/api/login/verify_email/`, {
         method: "POST",
         headers: {
@@ -38,7 +46,8 @@ function GuestLogin() {
       return responseData;
     },
     onSuccess: (_, variables) => {
-      router.push(`/verify-otp?email=${encodeURIComponent(variables.email)}`);
+      // Fix variables types
+      router.push(`/verify-otp?email=${encodeURIComponent((variables as unknown as FormValues).email)}`);
     },
     onError: (error) => {
       setError(error.message);
@@ -49,10 +58,10 @@ function GuestLogin() {
     router.push("/");
   };
 
-  const onSubmit = (data) => {
+  const onSubmit = handleSubmit((data) => {
     setError("");
     verifyEmailMutation.mutate(data);
-  };
+  }); 
 
   return (
     <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
@@ -70,7 +79,7 @@ function GuestLogin() {
           Skriv inn brukernavn og passord nedenfor, så kan vi komme i gang!
         </div>
       </div>
-      <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-6">
+      <form onSubmit={onSubmit} className="w-full space-y-6">
         {error && <p className="text-red-500 mb-4">{error}</p>}
         <div className="mb-4">
           <label htmlFor="email" className="sr-only">
