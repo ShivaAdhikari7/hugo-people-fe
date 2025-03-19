@@ -104,9 +104,14 @@ export default function CompanyReport() {
             Hugo har basert på bedriftens opplysninger og kriteriene for
             evaluering gitt en score på:
           </p>
-          <div className="flex w-full gap-4">
+          <div className="flex w-full gap-4 items-center">
             <div className="text-4xl md:text-6xl font-light text-gray-800 mb-6 md:mb-8">
-              {Math.round(parseInt(hugoScore.general.general_score))}
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mfrac>
+    <mn>{Math.round(parseInt(hugoScore.general.general_score))}</mn>
+    <mn>100</mn>
+  </mfrac>
+</math>
             </div>
             <div className="text-sm md:text-base text-gray-600 mb-4">
               "{hugoScore.general.general_analysis}"

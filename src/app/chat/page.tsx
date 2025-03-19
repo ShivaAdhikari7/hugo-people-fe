@@ -223,11 +223,9 @@ export default function Chat() {
             Tilbake
           </Button>
           <div className="flex gap-2">
-            (
               <Button onClick={() => window.open("/company-report", "_blank")}>
                 Lag evaluering
               </Button>
-            )
           </div>
         </div>
         <div className="space-y-2 w-full">
