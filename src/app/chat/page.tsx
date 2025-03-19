@@ -218,10 +218,11 @@ export default function Chat() {
       />
       <div className="flex flex-col items-center max-w-[20rem] sm:max-w-fit min-w-[16rem] sm:min-w-[28rem] mx-auto text-center h-screen space-y-6 bg-white p-4">
         <div className="flex items-center justify-between w-full">
-          <Button variant="ghost" onClick={handleBack}>
+          <Button variant="ghost" className="flex justify-left pl-0" onClick={handleBack}>
             <ChevronLeft className="h-6 w-6" />
             Tilbake
           </Button>
+       
           <div className="flex gap-2">
               <Button onClick={() => window.open("/company-report", "_blank")}>
                 Lag evaluering
@@ -230,10 +231,8 @@ export default function Chat() {
         </div>
         <div className="space-y-2 w-full">
           <div className="text-xl font-bold text-left text-secondary flex justify-between items-end">
-            <span>
-            Chat med Hugo 
-            </span>
-             <span className="text-[17px]">Case name: <span className="text-primary"> {caseName}</span></span>
+          
+             <span className="text-xl text-primary">{caseName} Case</span>
           </div>
           {messages.length === 0 && (
             <div className="text-muted-foreground text-sm text-left font-light">
