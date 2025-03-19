@@ -2,7 +2,7 @@
 
 import { BusinessScoreCard } from "./BusinessScoreCard";
 
-export default function BusinessScore({ hugoScore }) {
+export default function BusinessScore({ hugoScore }: {hugoScore: {[key: string]: any}}) {
   console.log(hugoScore, "hugoScore");
   // Filter out the 'general' key and create a new object with remaining entries
   const filteredScore = Object.fromEntries(

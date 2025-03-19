@@ -1,7 +1,7 @@
 import lightbulb from "../../assets/lightbulb.png";
 import Image from "next/image";
 
-export default function BusinessCanvas({ businessCanvas }) {
+export default function BusinessCanvas({ businessCanvas }: {businessCanvas: any}) {
   console.log(businessCanvas, "businessCanvas");
   if (!businessCanvas) {
     return (

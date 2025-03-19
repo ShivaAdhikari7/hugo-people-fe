@@ -2,9 +2,9 @@
 
 import { BulletIcon } from "./icon-generator";
 
-const ScoreCircle = ({ score, size = 96 }) => {
+const ScoreCircle = ({ score, size = 96 }: {score: number, size?: number}) => {
   // Color opacity based on score
-  const getColor = (score) => {
+  const getColor = (score: number) => {
     const primaryColor = "107, 147, 158"; // Your primary RGB color
     if (score < 40) return `rgba(${primaryColor}, 0.4)`;
     if (score < 60) return `rgba(${primaryColor}, 0.6)`;
@@ -33,7 +33,18 @@ const ScoreCircle = ({ score, size = 96 }) => {
   );
 };
 
-export function BusinessScoreCard({ title, data }) {
+interface BusinessScoreCardProps {
+  title: string;  
+  data: {
+    score: number;
+    category_overview: string;
+    category_summary: string;
+    strengths: { [key: string]: any }[];
+    weaknesses: { [key: string]: any }[];
+    recommendations: string[];
+  };
+}
+export function BusinessScoreCard({ title, data }: BusinessScoreCardProps) {
   const score = data.score;
   // console.log(data, "data");
 

@@ -5,8 +5,14 @@ import quotes from "../../assets/quotes.json";
 import hugo from "../../assets/hugo.png";
 import Image from "next/image";
 
+interface Quote {
+  quote: string;  
+  author: string; 
+}
+
+
 export default function LoadingQuotes() {
-  const [currentQuote, setCurrentQuote] = useState(null);
+  const [currentQuote, setCurrentQuote] = useState<Quote | null>(null);
 
   useEffect(() => {
     const getRandomQuote = () => {

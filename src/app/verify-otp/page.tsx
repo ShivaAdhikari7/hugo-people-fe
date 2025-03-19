@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Button } from "../../components/ui/button";
 import { ChevronLeft } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -8,8 +8,8 @@ import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
-} from "../../components/ui/input-otp";
-import { setCookie, removeCookie } from "../../utils/cookieUtils";
+} from "@/components/ui/input-otp";
+import { setCookie, removeCookie } from "@/utils/cookieUtils";
 
 function VerifyOTP() {
   const router = useRouter();
@@ -107,6 +107,7 @@ function VerifyOTP() {
     }
   }, [otp, email]);
 
+  const ref = useRef<HTMLDullElement>(null);
   return (
     <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
       <div className="flex items-center justify-start w-full">

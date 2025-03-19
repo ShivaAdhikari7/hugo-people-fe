@@ -3,12 +3,17 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import jokes from "../../assets/jokes.json";
 
+interface Joke {  
+  question: string;
+  answer: string;
+}
+
 export default function LoadingJokes() {
-  const [currentJoke, setCurrentJoke] = useState(null);
-  const [showAnswer, setShowAnswer] = useState(false);
+  const [currentJoke, setCurrentJoke] = useState<Joke | null>(null);
+  const [showAnswer, setShowAnswer] = useState<boolean>(false);
 
   useEffect(() => {
-    const getRandomJoke = () => {
+    const getRandomJoke = () : Joke => {
       const randomIndex = Math.floor(Math.random() * jokes.length);
       return jokes[randomIndex];
     };

@@ -3,10 +3,6 @@ import React, { useState } from "react";
 import Script from "next/script";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Questrial } from "next/font/google";
-
-// import { SDKUsageDemo } from "../components/SDKUsageDemo";
-// import { StartHugo } from "../components/getStarted";
-
 import "../assets/tailwind.css";
 import { Toaster } from "../components/ui/sonner";
 const questrial = Questrial({
