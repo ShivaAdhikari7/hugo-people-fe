@@ -1,8 +1,8 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { UseCaseForm } from "../../components/UseCaseForm";
+import { UseCaseForm } from "@/components/UseCaseForm";
 import { useEffect, useState } from "react";
-import { getCookie, setCookie, removeCookie } from "../../utils/cookieUtils";
+import { getCookie, setCookie, removeCookie } from "@/utils/cookieUtils";
 
 export default function UseCasesPage() {
   const router = useRouter();

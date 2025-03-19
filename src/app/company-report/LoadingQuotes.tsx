@@ -1,8 +1,8 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import quotes from "../../assets/quotes.json";
-import hugo from "../../assets/hugo.png";
+import quotes from "@/assets/quotes.json";
+import hugo from "@/assets/hugo.png";
 import Image from "next/image";
 
 interface Quote {

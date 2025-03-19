@@ -1,4 +1,4 @@
-import lightbulb from "../../assets/lightbulb.png";
+import lightbulb from "@/assets/lightbulb.png";
 import Image from "next/image";
 
 export default function BusinessCanvas({ businessCanvas }: {businessCanvas: any}) {

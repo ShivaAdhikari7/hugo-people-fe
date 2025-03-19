@@ -1,8 +1,8 @@
 "use client";
 
-import { LoginForm } from "../../components/Login";
+import { LoginForm } from "@/components/Login";
 import { useRouter } from "next/navigation";
-import { removeCookie } from "../../utils/cookieUtils";
+import { removeCookie } from "@/utils/cookieUtils";
 
 export default function Login() {
   const router = useRouter();

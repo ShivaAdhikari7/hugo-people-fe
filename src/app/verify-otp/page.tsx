@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import { Button } from "../../components/ui/button";
+import { Button } from "@/components/ui/button";
 import { ChevronLeft } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
@@ -97,7 +97,7 @@ function VerifyOTP() {
     removeCookie("inputToken");
     router.push("/guest-login");
   };
-
+2
   useEffect(() => {
     if (otp.length === 6) {
       verifyOtpMutation.mutate({
@@ -107,7 +107,7 @@ function VerifyOTP() {
     }
   }, [otp, email]);
 
-  const ref = useRef<HTMLDullElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   return (
     <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
       <div className="flex items-center justify-start w-full">

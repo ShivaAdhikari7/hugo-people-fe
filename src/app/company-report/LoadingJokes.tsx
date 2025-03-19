@@ -1,7 +1,7 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import jokes from "../../assets/jokes.json";
+import jokes from "@/assets/jokes.json";
 
 interface Joke {  
   question: string;

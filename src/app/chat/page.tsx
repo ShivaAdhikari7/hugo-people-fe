@@ -1,13 +1,13 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
-import { Button } from "../../components/ui/button";
+import { Button } from "@/components/ui/button";
 import { ChevronLeft, BriefcaseBusiness, Printer } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import ChatInput from "@/components/ui/chat-input";
-import hugo from "../../assets/hugo.png";
-import userAvatar from "../../assets/user-avatar.png";
-import { getCookie, removeCookie, setCookie } from "../../utils/cookieUtils";
+import hugo from "@/assets/hugo.png";
+import userAvatar from "@/assets/user-avatar.png";
+import { getCookie, removeCookie, setCookie } from "@/utils/cookieUtils";
 import { motion, AnimatePresence } from "framer-motion";
 import { CategorySidebar } from "./category-sidebar";
 import { useMutation } from "@tanstack/react-query";

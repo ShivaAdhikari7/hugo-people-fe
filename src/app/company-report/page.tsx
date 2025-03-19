@@ -1,21 +1,21 @@
 "use client";
 import BusinessCanvas from "./BusinessCanvas";
 import BusinessScore from "./BusinessScore";
-import hugo from "../../assets/hugo.png";
+import hugo from "@/assets/hugo.png";
 import Image from "next/image";
-import { getCookie } from "../../utils/cookieUtils";
+import { getCookie } from "@/utils/cookieUtils";
 import { useState } from "react";
 import { ChevronLeft, Printer } from "lucide-react";
 import { generateCompanyReport } from "../api/generateCompanyReport";
 import LoadingQuotes from "./LoadingQuotes";
-import { Button } from "../../components/ui/button";
+import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import {
   Tabs,
   TabsList,
   TabsTrigger,
   TabsContent,
-} from "../../components/ui/tabs";
+} from "@/components/ui/tabs";
 import { generateBusinessCanvas } from "../api/generateBusinessCanvas";
 
 interface ReportResultType{
