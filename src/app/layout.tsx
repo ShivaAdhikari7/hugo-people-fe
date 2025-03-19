@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import Script from "next/script";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Questrial } from "next/font/google";
-import "../assets/tailwind.css";
+import "./globals.css";
 import { Toaster } from "../components/ui/sonner";
 const questrial = Questrial({
   weight: "400",

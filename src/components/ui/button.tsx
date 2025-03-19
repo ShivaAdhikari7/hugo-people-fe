@@ -40,10 +40,10 @@ const Button = React.forwardRef(
     VariantProps<typeof buttonVariants> & {
       asChild?: boolean
     }, ref?: React.Ref<HTMLButtonElement>) => {
-    const Comp = asChild ? Slot : "button";
+    const Comp = asChild ? Slot : "button"; 
     return (
       <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
+        className={`cursor-pointer ${cn(buttonVariants({ variant, size, className, }))}`}
         ref={ref}
         {...props}
       />
