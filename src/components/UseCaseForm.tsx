@@ -15,6 +15,11 @@ export const UseCaseForm = ({
   onUseCaseCreated,
   createUseCaseFromButton,
   onBack,
+}: {
+  loginToken: string;
+  onUseCaseCreated: (useCaseName: string) => void;
+  createUseCaseFromButton: (useCaseName: string) => void;
+  onBack: () => void;
 }) => {
   const {
     register,
