@@ -1,7 +1,7 @@
 "use client";
 
-export function BulletIcon({ type, size = 24, opacity = 0.9 }) {
-  const getIconPath = (type) => {
+export function BulletIcon({ type, size = 24, opacity = 0.9 }: {type: string; size?: number; opacity?: number }) {
+  const getIconPath = (type: string) => {
     switch (type) {
       case "recommendation":
         return {
@@ -42,9 +42,9 @@ export function BulletIcon({ type, size = 24, opacity = 0.9 }) {
 export default function IconDemo() {
   return (
     <div className="flex gap-4 p-4">
-      <DirectionIcon type="recommendation" />
-      <DirectionIcon type="strength" />
-      <DirectionIcon type="weakness" />
+      <BulletIcon type="recommendation" />
+      <BulletIcon type="strength" />
+      <BulletIcon type="weakness" />
     </div>
   );
 }
