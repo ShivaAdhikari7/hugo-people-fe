@@ -1,5 +1,6 @@
-@import "mirotone/dist/styles.css";
-@import url("https://fonts.googleapis.com/css2?family=Satoshi:wght@300&display=swap");
+@import 'mirotone/dist/styles.css';
+@import url('https://fonts.googleapis.com/css2?family=Satoshi:wght@300&display=swap');
+
 *,
 *:before,
 *:after {
