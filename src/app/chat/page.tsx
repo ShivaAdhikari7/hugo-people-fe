@@ -13,7 +13,7 @@ import { CategorySidebar } from "./category-sidebar";
 import { useMutation } from "@tanstack/react-query";
 interface Message {
   type: "hugo" | "user";
-  content: { text: string; question?: string } ;
+  content: { text: string; question?: string } | string ;
 }
 export default function Chat() {
   const router = useRouter();
@@ -43,7 +43,7 @@ export default function Chat() {
   interface Payload{
     case_name: string;
     question?: string;
-    user_input?: {text: string};
+    user_input?: string;
     text?: string;
     message?: string;
     recentQuestion?: string;
@@ -58,7 +58,7 @@ export default function Chat() {
       category,
       isContextSwitch = false,
     }: {
-      message?: {text: string};
+      message?: string;
       recentQuestion?: string;
       category: string;
       isContextSwitch?: boolean;
@@ -168,25 +168,21 @@ export default function Chat() {
     }
   };
 
-  const handleSendMessage = async (message: {text: string}) => {
+  const handleSendMessage = async (message: string) => {
     if (!privacyAccepted) return;
-
-    setMessages([...messages, { type: "user", content: message }]);
+    setMessages([...messages, { type: "user", content: message}]);
     setChatStarted(true);
-
     let recentQuestion =
       question.length > 0 ? question[question.length - 1] : null;
 
     try {
       const currentCategory = selectedCategory;
       // console.log("Sending with category:", currentCategory);
-
       const response = await startTalkingMutation.mutateAsync({
         message,
         recentQuestion: recentQuestion || undefined,
         category: currentCategory,
       });
-
       const data = response.data;
       const newQuestion = data.question;
       const text = data.text;
@@ -284,16 +280,16 @@ export default function Chat() {
                         } break-words`}
                       >
                         {message.type === "user" ? (
-                        <span>  {message.content as unknown as string} </span>
+                        <span>  {message.content as string} </span>
                         ) : (
                           <div>
-                            {message.content.text}
-                            {message.content.question && (
+                            {(message.content as {text: string; question?: string}).text }
+                            {(message.content as {text: string; question?: string}) && (
                               <>
                                 <br />
                                 <br />
                                 <span className="font-bold">
-                                  {message.content.question}
+                                  {(message.content as {text: string; question?: string}).question}
                                 </span>
                               </>
                             )}
