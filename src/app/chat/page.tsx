@@ -203,7 +203,7 @@ export default function Chat() {
   const handleCopy = (content: string) => {
     navigator.clipboard.writeText(content);
   };
-
+  if(typeof window === "undefined") return null;
   return (
     <div className="flex h-screen max-w-fit mx-auto">
       <CategorySidebar
@@ -228,7 +228,7 @@ export default function Chat() {
         <div className="space-y-2 w-full">
           <div className="text-xl font-bold text-left text-secondary flex justify-between items-end">
           
-             <span className="text-xl text-primary">{caseName} Case</span>
+             <span className="text-xl text-primary"> {caseName} Case</span>
           </div>
           {messages.length === 0 && (
             <div className="text-muted-foreground text-sm text-left font-light">
