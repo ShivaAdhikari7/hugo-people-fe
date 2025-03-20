@@ -9,6 +9,59 @@ import hugoImg2 from "../assets/hugo-img-2.png";
 import hugoImg3 from "../assets/hugo-img-3.png";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuPortal,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { EllipsisVertical } from 'lucide-react';
+import { LogOut } from 'lucide-react';
+import { CircleX } from 'lucide-react';
+
+
+function DropdownMenuDemo() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+          <EllipsisVertical className="h-4 w-4 cursor-pointer" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-20 p-0 rounded-md absolute right-0 top-0">
+        <DropdownMenuItem className="p-2">
+         <Button
+            // variant="ghost"
+            className=" bg-transparent text-black rounded-md hover:bg-transparent w-full flex items-center justify-start gap-1 group"
+            // onClick={() => setShowExistingUseCases(false)}
+          >
+            <LogOut className="text-black group-hover:text-red-400"></LogOut>
+            <span className="group-hover:text-red-400">
+            Logge ut
+            </span>
+          </Button>
+        </DropdownMenuItem>
+        <DropdownMenuItem className="p-2">
+         <Button
+            // variant="ghost"
+            className="bg-transparent text-black rounded-md hover:bg-transparent w-full flex items-center justify-start gap-2"
+            // onClick={() => setShowExistingUseCases(false)}
+          >
+            <CircleX className="text-black"></CircleX>
+            Close
+          </Button>
+        </DropdownMenuItem>
+
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
 
 export const UseCaseForm = ({
   loginToken,
@@ -164,11 +217,13 @@ export const UseCaseForm = ({
 
   return (
     <div className="flex flex-col items-center max-w-md mx-auto text-center h-screen space-y-6 bg-white p-4">
-      <div className="flex items-center justify-start w-full">
+      <div className="flex items-center justify-between w-full">
         <Button variant="ghost" onClick={onBack}>
           <ChevronLeft className="h-6 w-6" />
           Tilbake
         </Button>
+        <DropdownMenuDemo />
+       
       </div>
 
       <div className="flex justify-center w-full">
