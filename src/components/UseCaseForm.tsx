@@ -26,9 +26,18 @@ import {
 import { EllipsisVertical } from 'lucide-react';
 import { LogOut } from 'lucide-react';
 import { CircleX } from 'lucide-react';
+import { removeCookie } from "@/utils/cookieUtils";
+import { useRouter } from "next/navigation";
 
 
 function DropdownMenuDemo() {
+  const router = useRouter()
+  const hanldeLogOut = () => {
+    console.log('Logging out');
+    removeCookie("ongoingUseCase");
+    removeCookie("inputToken");
+    router.push("/")
+  }
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -39,7 +48,7 @@ function DropdownMenuDemo() {
          <Button
             // variant="ghost"
             className=" bg-transparent text-black rounded-md hover:bg-transparent w-full flex items-center justify-start gap-1 group"
-            // onClick={() => setShowExistingUseCases(false)}
+            onClick={hanldeLogOut}
           >
             <LogOut className="text-black group-hover:text-red-400"></LogOut>
             <span className="group-hover:text-red-400">
@@ -54,7 +63,7 @@ function DropdownMenuDemo() {
             // onClick={() => setShowExistingUseCases(false)}
           >
             <CircleX className="text-black"></CircleX>
-            Close
+            Lukke
           </Button>
         </DropdownMenuItem>
 

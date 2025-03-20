@@ -32,9 +32,9 @@ export const LoginForm = ({ onLoginSuccess, onBack }) => {
       });
 
       const responseData = await response.json();
-
       if (response.status === 200) {
         setCookie("inputToken", responseData.access_token);
+        setCookie("refreshToken", responseData.access_token);
         onLoginSuccess(responseData.access_token);
       } else {
         setError(responseData.error || "Login failed. Please try again.");
