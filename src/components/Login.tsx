@@ -6,18 +6,34 @@ import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { setCookie } from "../utils/cookieUtils";
 
-export const LoginForm = ({ onLoginSuccess, onBack }) => {
+interface FormData {
+  email: string;
+  password: string;
+}
+
+export const LoginForm = ({
+  onLoginSuccess,
+  onBack,
+}: {
+  onLoginSuccess: () => void;
+  onBack: () => void;
+}) => {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm();
+  } = useForm<FormData>({
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (data: FormData) => {
     setError("");
     setIsLoading(true);
 
@@ -34,8 +50,8 @@ export const LoginForm = ({ onLoginSuccess, onBack }) => {
       const responseData = await response.json();
       if (response.status === 200) {
         setCookie("inputToken", responseData.access_token);
-        setCookie("refreshToken", responseData.access_token);
-        onLoginSuccess(responseData.access_token);
+        // setCookie("refreshToken", responseData.access_token);
+        onLoginSuccess();
       } else {
         setError(responseData.error || "Login failed. Please try again.");
       }
@@ -81,7 +97,9 @@ export const LoginForm = ({ onLoginSuccess, onBack }) => {
             }`}
           />
           {errors.email && (
-            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+            <p className="text-red-500 text-sm mt-1">
+              {errors.email.message as string}
+            </p>
           )}
         </div>
 
@@ -102,7 +120,7 @@ export const LoginForm = ({ onLoginSuccess, onBack }) => {
           />
           {errors.password && (
             <p className="text-red-500 text-sm mt-1">
-              {errors.password.message}
+              {errors.password.message as string}
             </p>
           )}
         </div>

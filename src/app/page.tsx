@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { setCookie, getCookie } from "../utils/cookieUtils";
 import hugo from "../assets/hugo.png";
 
@@ -7,7 +7,6 @@ import Image from "next/image";
 import { Ellipsis } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { useRouter } from "next/navigation";
-import { get } from "http";
 
 export default function Page() {
   const router = useRouter();

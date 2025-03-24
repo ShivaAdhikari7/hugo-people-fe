@@ -12,52 +12,32 @@ import { toast } from "sonner";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuPortal,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { EllipsisVertical } from 'lucide-react';
-import { LogOut } from 'lucide-react';
-import { CircleX } from 'lucide-react';
-import { removeCookie } from "@/utils/cookieUtils";
-import { useRouter } from "next/navigation";
+} from "@/components/ui/dropdown-menu";
+import { EllipsisVertical } from "lucide-react";
+import { LogOut } from "lucide-react";
+import { CircleX } from "lucide-react";
 
-
-function DropdownMenuDemo() {
-  const router = useRouter()
-  const hanldeLogOut = () => {
-    console.log('Logging out');
-    removeCookie("ongoingUseCase");
-    removeCookie("inputToken");
-    router.push("/")
-  }
+function DropdownMenuComponent({ onBack }: { onBack: () => void }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-          <EllipsisVertical className="h-4 w-4 cursor-pointer" />
+        <EllipsisVertical className="h-4 w-4 cursor-pointer" />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-20 p-0 rounded-md absolute right-0 top-0">
         <DropdownMenuItem className="p-2">
-         <Button
+          <Button
             // variant="ghost"
             className=" bg-transparent text-black rounded-md hover:bg-transparent w-full flex items-center justify-start gap-1 group"
-            onClick={hanldeLogOut}
+            onClick={onBack}
           >
             <LogOut className="text-black group-hover:text-red-400"></LogOut>
-            <span className="group-hover:text-red-400">
-            Logge ut
-            </span>
+            <span className="group-hover:text-red-400">Logge ut</span>
           </Button>
         </DropdownMenuItem>
         <DropdownMenuItem className="p-2">
-         <Button
+          <Button
             // variant="ghost"
             className="bg-transparent text-black rounded-md hover:bg-transparent w-full flex items-center justify-start gap-2"
             // onClick={() => setShowExistingUseCases(false)}
@@ -66,10 +46,9 @@ function DropdownMenuDemo() {
             Lukke
           </Button>
         </DropdownMenuItem>
-
       </DropdownMenuContent>
     </DropdownMenu>
-  )
+  );
 }
 
 export const UseCaseForm = ({
@@ -231,8 +210,7 @@ export const UseCaseForm = ({
           <ChevronLeft className="h-6 w-6" />
           Tilbake
         </Button>
-        <DropdownMenuDemo />
-       
+        <DropdownMenuComponent onBack={onBack} />
       </div>
 
       <div className="flex justify-center w-full">
