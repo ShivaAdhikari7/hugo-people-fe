@@ -12,29 +12,7 @@ import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { generateBusinessCanvas } from "../api/generateBusinessCanvas";
-
-type HugoScore = {
-  [key: string]: {
-    score: number;
-    category_overview: string;
-    category_summary: string;
-    strengths: { [key: string]: string }[];
-    weaknesses: { [key: string]: string }[];
-    recommendations: string[];
-  };
-} & GeneralScore;
-
-interface GeneralScore {
-  general: {
-    general_score: string;
-    general_analysis: string;
-  };
-}
-interface ReportResultType {
-  data: {
-    hugo_score: HugoScore | GeneralScore;
-  };
-}
+import { ReportResultType } from "@/types";
 
 export default function CompanyReport() {
   const [caseName] = useState(getCookie("ongoingUseCase") || "");
@@ -111,20 +89,28 @@ export default function CompanyReport() {
           </p>
           <div className="flex w-full gap-4 items-center">
             <div className="text-4xl md:text-6xl font-light text-gray-800 mb-6 md:mb-8">
+              {/* @ts-expect-error - MathML is not supported in Next.js */}
               <math xmlns="http://www.w3.org/1998/Math/MathML">
-                <mfrac>
+                {/* @ts-expect-error - MathML is not supported in Next.js */}
+                <mfrac style={{ fontFamily: "Questrial", fontSize: "4.5rem" }}>
+                  {/* @ts-expect-error - MathML is not supported in Next.js */}
                   <mn>
                     {Math.round(parseInt(hugoScore.general.general_score))}
+                    {/* @ts-expect-error - MathML is not supported in Next.js */}
                   </mn>
+                  {/* @ts-expect-error - MathML is not supported in Next.js */}
                   <mn>100</mn>
+                  {/* @ts-expect-error - MathML is not supported in Next.js */}
                 </mfrac>
+                {/* @ts-expect-error - MathML is not supported in Next.js */}
               </math>
             </div>
             <div className="text-sm md:text-base text-gray-600 mb-4">
-              "{hugoScore.general.general_analysis}"
+              &quot;{hugoScore.general.general_analysis}&quot;
             </div>
           </div>
         </div>
+
         <div className="col-span-1 order-1 md:order-2 w-36 md:w-full mx-auto">
           <Image
             src={hugo}

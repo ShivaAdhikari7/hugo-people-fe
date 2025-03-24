@@ -33,7 +33,7 @@ const ScoreCircle = ({
         <div className="flex items-center justify-center flex-col gap-0 relative">
           <span className="flex flex-col items-center text-3xl gap-[1px] font-bold text-[#FFF] print:text-[#FFF] [print-color-adjust:exact] -webkit-print-color-adjust:exact">
             <span className="text-3xl m-0 leading-none">{score}</span>
-            <span className="text-[13px] m-0 text-gray-800 font-extralight tracking-[-0.5px] leading-none">
+            <span className="text-[13px] m-0 text-white font-light tracking-[-0.5px] leading-none">
               out of 100
             </span>
           </span>
