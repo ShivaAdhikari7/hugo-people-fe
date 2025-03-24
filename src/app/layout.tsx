@@ -1,6 +1,5 @@
 "use client";
 import React, { useState } from "react";
-import Script from "next/script";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Questrial } from "next/font/google";
 import "./globals.css";
@@ -22,7 +21,6 @@ export default function RootLayout({
     <html lang="en" className={questrial.className}>
       <body>
         <QueryClientProvider client={queryClient}>
-   
           <div id="root" className="flex flex-col h-screen font-satoshi">
             <div className="">{children}</div>
           </div>

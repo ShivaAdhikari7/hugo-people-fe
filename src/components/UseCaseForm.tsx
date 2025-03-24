@@ -19,6 +19,22 @@ import { EllipsisVertical } from "lucide-react";
 import { LogOut } from "lucide-react";
 import { CircleX } from "lucide-react";
 
+interface UseCaseType {
+  case_complete: boolean;
+  completion_percent: number;
+  created_at: string;
+  current_category_number: number;
+  current_category_question: number;
+  id: number;
+  messages: number;
+  name: string;
+  user: number;
+}
+
+interface FormData {
+  useCaseInput: string;
+}
+
 function DropdownMenuComponent({ onBack }: { onBack: () => void }) {
   return (
     <DropdownMenu>
@@ -67,14 +83,14 @@ export const UseCaseForm = ({
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm();
+  } = useForm<FormData>();
   const [isCreating, setIsCreating] = useState(false);
   const [showExistingUseCases, setShowExistingUseCases] = useState(false);
 
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
 
   // Replace the manual fetch with React Query
-  const { data: useCases, isLoading } = useQuery({
+  const { data: useCases, isLoading } = useQuery<UseCaseType[]>({
     queryKey: ["useCases", loginToken],
     queryFn: async () => {
       const response = await fetch(`${url}/api/case_study/`, {
@@ -93,14 +109,17 @@ export const UseCaseForm = ({
     enabled: showExistingUseCases, // Only fetch when showing existing use cases
   });
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (data: FormData) => {
     setIsCreating(true);
 
     if (data.useCaseInput === "") {
       toast.error("Bedriftsnavn må være minst 3 tegn");
       setIsCreating(false);
       return;
-    } else if (useCases.some((useCase) => useCase.name === data.useCaseInput)) {
+    } else if (
+      useCases &&
+      useCases.some((useCase) => useCase.name === data.useCaseInput)
+    ) {
       toast.error("Bedriftsnavn må være unikt");
       setIsCreating(false);
       return;
@@ -138,7 +157,7 @@ export const UseCaseForm = ({
     setShowExistingUseCases(true);
   };
 
-  const handleUseCaseClick = (useCase) => {
+  const handleUseCaseClick = (useCase: UseCaseType) => {
     return () => {
       onUseCaseCreated(useCase.name);
       createUseCaseFromButton(useCase.name);
@@ -174,7 +193,7 @@ export const UseCaseForm = ({
               <div className="text-center py-8">
                 <p className="text-muted-foreground">Henter...</p>
               </div>
-            ) : useCases?.length > 0 ? (
+            ) : useCases && useCases.length > 0 ? (
               useCases.map((useCase) => (
                 <Button
                   key={useCase.id}
@@ -245,7 +264,7 @@ export const UseCaseForm = ({
           />
           {errors.useCaseInput && (
             <p className="text-red-500 text-sm mt-1">
-              {errors.useCaseInput.message}
+              {errors.useCaseInput.message as string}
             </p>
           )}
         </div>
