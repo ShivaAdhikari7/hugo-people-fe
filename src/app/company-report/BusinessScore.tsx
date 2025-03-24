@@ -1,9 +1,7 @@
 "use client";
-
 import { BusinessScoreCard } from "./BusinessScoreCard";
-
-export default function BusinessScore({ hugoScore }: {hugoScore: {[key: string]: any}}) {
-  console.log(hugoScore, "hugoScore");
+import { HugoScore } from "@/types";
+export default function BusinessScore({ hugoScore }: { hugoScore: HugoScore }) {
   // Filter out the 'general' key and create a new object with remaining entries
   const filteredScore = Object.fromEntries(
     Object.entries(hugoScore).filter(([key]) => key !== "general")

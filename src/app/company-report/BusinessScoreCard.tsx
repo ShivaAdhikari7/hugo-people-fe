@@ -2,7 +2,13 @@
 
 import { BulletIcon } from "./icon-generator";
 
-const ScoreCircle = ({ score, size = 96 }: {score: number, size?: number}) => {
+const ScoreCircle = ({
+  score,
+  size = 100,
+}: {
+  score: number;
+  size?: number;
+}) => {
   // Color opacity based on score
   const getColor = (score: number) => {
     const primaryColor = "107, 147, 158"; // Your primary RGB color
@@ -13,7 +19,7 @@ const ScoreCircle = ({ score, size = 96 }: {score: number, size?: number}) => {
   };
 
   return (
-    <div className="relative inline-flex items-center justify-center p-2 pl-0">
+    <div className="relative inline-flex items-center justify-center">
       <svg width={size} height={size}>
         <circle
           className="transition-all duration-300 ease-in-out"
@@ -25,55 +31,49 @@ const ScoreCircle = ({ score, size = 96 }: {score: number, size?: number}) => {
       </svg>
       <div className="absolute inset-0 flex items-center justify-center flex-col gap-0">
         <div className="flex items-center justify-center flex-col gap-0 relative">
-
-        {/* print css property for text color */}
-        <span className="flex items-center text-3xl gap-[2px] font-bold text-[#FFF] print:text-[#FFF] [print-color-adjust:exact] -webkit-print-color-adjust:exact">
-          {score} <span className="text-[14px] text-muted-foreground">/</span>
-        </span>
-   
+          <span className="flex flex-col items-center text-3xl gap-[1px] font-bold text-[#FFF] print:text-[#FFF] [print-color-adjust:exact] -webkit-print-color-adjust:exact">
+            <span className="text-3xl m-0 leading-none">{score}</span>
+            <span className="text-[13px] m-0 text-gray-800 font-extralight tracking-[-0.5px] leading-none">
+              out of 100
+            </span>
+          </span>
         </div>
       </div>
     </div>
+
+    // <div className="relative inline-flex items-center justify-center">
+    //   <svg width={size} height={size}>
+    //     <circle
+    //       className="transition-all duration-300 ease-in-out"
+    //       r={size / 2 - 4}
+    //       cx={size / 2}
+    //       cy={size / 2}
+    //       fill={getColor(score)}
+    //     />
+    //   </svg>
+    //   <div className="absolute inset-0 flex items-center justify-center flex-col gap-0">
+    //     <div className="flex items-center justify-center flex-col gap-0 relative">
+    //       <span className="flex items-center text-3xl gap-[2px] font-bold text-[#FFF] print:text-[#FFF] [print-color-adjust:exact] -webkit-print-color-adjust:exact">
+    //         {score} <span className="text-[14px] text-muted-foreground">/</span>
+    //       </span>
+    //       <span className=" text-sm text-gray-700 pr-1 opacity-0">100</span>
+    //       <span className=" text-[15px] text-muted-foreground pr-2 absolute top-8">
+    //         100
+    //       </span>
+    //     </div>
+    //   </div>
+    // </div>
   );
 };
 
-{/* <div className="relative inline-flex items-center justify-center p-2 pl-0">
-<svg width={size} height={size}>
-  <circle
-    className="transition-all duration-300 ease-in-out"
-    r={size / 2 - 4}
-    cx={size / 2}
-    cy={size / 2}
-    fill={getColor(score)}
-  />
-</svg>
-<div className="absolute inset-0 flex items-center justify-center flex-col gap-0">
-  <div className="flex items-center justify-center flex-col gap-0 relative">
-
-  <span className="flex items-center text-3xl gap-[2px] font-bold text-[#FFF] print:text-[#FFF] [print-color-adjust:exact] -webkit-print-color-adjust:exact">
-    {score} <span className="text-[14px] text-muted-foreground">/</span>
-  </span>
-<span className=" text-sm text-gray-700 pr-1 opacity-0">100</span> 
-<span className=" text-[15px] text-muted-foreground pr-2 absolute top-8">100</span> 
-
-  </div>
-</div>
-</div> */}
-
-{/* <div className="text-4xl md:text-6xl font-light text-gray-800 mb-6 md:mb-8 flex flex-col items-center">
-<span className="">
-{Math.round(parseInt(hugoScore.general.general_score))}/
- </span> <span className=" text-4xl text-muted-foreground">100</span> 
-</div> */}
-
 interface BusinessScoreCardProps {
-  title: string;  
+  title: string;
   data: {
     score: number;
     category_overview: string;
     category_summary: string;
-    strengths: { [key: string]: any }[];
-    weaknesses: { [key: string]: any }[];
+    strengths: { [key: string]: string }[];
+    weaknesses: { [key: string]: string }[];
     recommendations: string[];
   };
 }
@@ -83,20 +83,22 @@ export function BusinessScoreCard({ title, data }: BusinessScoreCardProps) {
 
   return (
     <div className="p-6 px-0 ">
-      <div className="flex items-start mb-6 space-y-4 ">
-        <div className="flex items-center justify-center">
+      <div className="flex items-start mb-6 space-y-4">
+        <div className="flex items-start justify-center p-2 pt-0">
           <ScoreCircle score={score} />
         </div>
-        <div className="flex-1">
+        <div className="flex-1 pt-2">
           <h2 className="text-4xl font-bold mb-1 flex items-center gap-2">
             {title}
           </h2>
-          <p className="text-muted-foreground">"{data.category_overview}"</p>
+          <p className="text-muted-foreground">
+            &quot;{data.category_overview}&quot;
+          </p>
         </div>
       </div>
 
       <div className="space-y-4 ">
-        <div >
+        <div>
           <h3 className="font-semibold text-lg mb-2">Sammendrag</h3>
           <p className="text-muted-foreground">{data.category_summary}</p>
         </div>

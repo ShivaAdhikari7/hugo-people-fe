@@ -10,22 +10,29 @@ import { generateCompanyReport } from "../api/generateCompanyReport";
 import LoadingQuotes from "./LoadingQuotes";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-} from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { generateBusinessCanvas } from "../api/generateBusinessCanvas";
 
-interface ReportResultType{
+type HugoScore = {
+  [key: string]: {
+    score: number;
+    category_overview: string;
+    category_summary: string;
+    strengths: { [key: string]: string }[];
+    weaknesses: { [key: string]: string }[];
+    recommendations: string[];
+  };
+} & GeneralScore;
+
+interface GeneralScore {
+  general: {
+    general_score: string;
+    general_analysis: string;
+  };
+}
+interface ReportResultType {
   data: {
-    hugo_score: {
-      general: {
-        general_score: string;
-        general_analysis: string;
-      };
-    };
+    hugo_score: HugoScore | GeneralScore;
   };
 }
 
@@ -80,7 +87,7 @@ export default function CompanyReport() {
     <div className="p-4 md:p-8 md:mt-16 max-w-4xl mx-auto font-thin">
       <div className="flex justify-between items-center w-full">
         <Button
-          // variant="print"
+          variant="print"
           onClick={() =>
             window.open("https://www.hugoassist.no/chat-med-hugo", "_blank")
           }
@@ -88,9 +95,7 @@ export default function CompanyReport() {
           <ChevronLeft className="h-6 w-6" />
           Tilbake
         </Button>
-        <Button size="icon"
-        //  variant="print" 
-         onClick={() => window.print()}>
+        <Button size="icon" variant="print" onClick={() => window.print()}>
           <Printer className="h-6 w-6" />
         </Button>
       </div>
@@ -106,12 +111,14 @@ export default function CompanyReport() {
           </p>
           <div className="flex w-full gap-4 items-center">
             <div className="text-4xl md:text-6xl font-light text-gray-800 mb-6 md:mb-8">
-            <math xmlns="http://www.w3.org/1998/Math/MathML">
-  <mfrac>
-    <mn>{Math.round(parseInt(hugoScore.general.general_score))}</mn>
-    <mn>100</mn>
-  </mfrac>
-</math>
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <mfrac>
+                  <mn>
+                    {Math.round(parseInt(hugoScore.general.general_score))}
+                  </mn>
+                  <mn>100</mn>
+                </mfrac>
+              </math>
             </div>
             <div className="text-sm md:text-base text-gray-600 mb-4">
               "{hugoScore.general.general_analysis}"
