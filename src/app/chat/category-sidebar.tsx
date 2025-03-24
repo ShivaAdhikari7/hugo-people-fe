@@ -78,7 +78,6 @@ export const CategorySidebar = ({
       setSelectedCategory(categoryName);
     }
   };
-
   if (isPending) {
     return (
       <div className="flex flex-col w-[150px] h-screen items-center space-y-2 bg-[#E8FBFF] p-2">

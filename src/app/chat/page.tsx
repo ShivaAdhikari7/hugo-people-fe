@@ -202,7 +202,6 @@ export default function Chat() {
     }
   };
 
-  if (typeof window === "undefined") return null;
   return (
     <div className="flex h-screen max-w-fit mx-auto">
       <CategorySidebar
