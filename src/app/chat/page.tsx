@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, BriefcaseBusiness, Printer } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import ChatInput from "@/components/ui/chat-input";
@@ -11,9 +11,10 @@ import { getCookie, removeCookie, setCookie } from "@/utils/cookieUtils";
 import { motion, AnimatePresence } from "framer-motion";
 import { CategorySidebar } from "./category-sidebar";
 import { useMutation } from "@tanstack/react-query";
+import { toast } from "sonner";
 interface Message {
   type: "hugo" | "user";
-  content: { text: string; question?: string } | string ;
+  content: { text: string; question?: string } | string;
 }
 export default function Chat() {
   const router = useRouter();
@@ -37,10 +38,8 @@ export default function Chat() {
   const placeholderRef = useRef<HTMLDivElement | null>(null);
 
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
-  const token = getCookie("inputToken");
-  const caseName = getCookie("ongoingUseCase");
 
-  interface Payload{
+  interface Payload {
     case_name: string;
     question?: string;
     user_input?: string;
@@ -68,14 +67,14 @@ export default function Chat() {
       if (isContextSwitch) {
         // Payload for category switch
         payload = {
-          case_name: caseName!,
+          case_name: ongoingCaseName!,
           switch_category_context: true,
           category: category,
         };
       } else {
         // Normal message payload
         payload = {
-          case_name: caseName!,
+          case_name: ongoingCaseName,
           question: recentQuestion,
           user_input: message,
         };
@@ -85,18 +84,22 @@ export default function Chat() {
           payload.category = category;
         }
       }
-
+      if (!loginToken) {
+        toast.error("Du må logge inn for å starte en ny case");
+        return;
+      }
       const response = await fetch(`${url}/api/start_talking/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${loginToken}`,
         },
         body: JSON.stringify(payload),
       });
 
       if (!response.ok) {
-        throw new Error("Failed to send message");
+        toast.error("Feil ved sending av melding");
+        return;
       }
 
       return response.json();
@@ -118,9 +121,8 @@ export default function Chat() {
     const checkCookies = () => {
       const token = getCookie("inputToken");
       const caseName = getCookie("ongoingUseCase");
-
-      token && setLoginToken(token);
-      caseName && setOngoingCaseName(caseName);
+      setLoginToken(token || "");
+      setOngoingCaseName(caseName || "");
     };
 
     checkCookies();
@@ -170,9 +172,9 @@ export default function Chat() {
 
   const handleSendMessage = async (message: string) => {
     if (!privacyAccepted) return;
-    setMessages([...messages, { type: "user", content: message}]);
+    setMessages([...messages, { type: "user", content: message }]);
     setChatStarted(true);
-    let recentQuestion =
+    const recentQuestion =
       question.length > 0 ? question[question.length - 1] : null;
 
     try {
@@ -200,10 +202,7 @@ export default function Chat() {
     }
   };
 
-  const handleCopy = (content: string) => {
-    navigator.clipboard.writeText(content);
-  };
-  if(typeof window === "undefined") return null;
+  if (typeof window === "undefined") return null;
   return (
     <div className="flex h-screen max-w-fit mx-auto">
       <CategorySidebar
@@ -211,24 +210,29 @@ export default function Chat() {
         setSelectedCategory={handleCategoryChange}
         isDisabled={startTalkingMutation.isPending}
         chatStarted={chatStarted}
+        token={loginToken}
+        caseName={ongoingCaseName}
       />
       <div className="flex flex-col items-center max-w-[20rem] sm:max-w-fit min-w-[16rem] sm:min-w-[28rem] mx-auto text-center h-screen space-y-6 bg-white p-4">
         <div className="flex items-center justify-between w-full">
-          <Button variant="ghost" className="flex justify-left pl-0" onClick={handleBack}>
+          <Button
+            variant="ghost"
+            className="flex justify-left pl-0"
+            onClick={handleBack}
+          >
             <ChevronLeft className="h-6 w-6" />
             Tilbake
           </Button>
-       
+
           <div className="flex gap-2">
-              <Button onClick={() => window.open("/company-report", "_blank")}>
-                Lag evaluering
-              </Button>
+            <Button onClick={() => window.open("/company-report", "_blank")}>
+              Lag evaluering
+            </Button>
           </div>
         </div>
         <div className="space-y-2 w-full">
           <div className="text-xl font-bold text-left text-secondary flex justify-between items-end">
-          
-             <span className="text-xl text-primary"> {caseName} Case</span>
+            <span className="text-xl text-primary">{ongoingCaseName} Case</span>
           </div>
           {messages.length === 0 && (
             <div className="text-muted-foreground text-sm text-left font-light">
@@ -280,16 +284,33 @@ export default function Chat() {
                         } break-words`}
                       >
                         {message.type === "user" ? (
-                        <span>  {message.content as string} </span>
+                          <span> {message.content as string} </span>
                         ) : (
                           <div>
-                            {(message.content as {text: string; question?: string}).text }
-                            {(message.content as {text: string; question?: string}) && (
+                            {
+                              (
+                                message.content as {
+                                  text: string;
+                                  question?: string;
+                                }
+                              ).text
+                            }
+                            {(message.content as {
+                              text: string;
+                              question?: string;
+                            }) && (
                               <>
                                 <br />
                                 <br />
                                 <span className="font-bold">
-                                  {(message.content as {text: string; question?: string}).question}
+                                  {
+                                    (
+                                      message.content as {
+                                        text: string;
+                                        question?: string;
+                                      }
+                                    ).question
+                                  }
                                 </span>
                               </>
                             )}

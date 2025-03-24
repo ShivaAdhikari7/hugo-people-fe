@@ -2,7 +2,6 @@
 import React, { useEffect, useRef } from "react";
 import { CategoryCard } from "./category-card";
 import { useQuery } from "@tanstack/react-query";
-import Cookies from "js-cookie";
 
 const SkeletonCard = () => (
   <div className="relative w-[120px] h-20  border border-gray-100 bg-gray-50 animate-pulse">
@@ -18,17 +17,18 @@ export const CategorySidebar = ({
   setSelectedCategory,
   isDisabled,
   chatStarted,
+  token,
+  caseName,
 }: {
   selectedCategory: string;
   setSelectedCategory: (category: string) => void;
   isDisabled: boolean;
   chatStarted: boolean;
+  token: string;
+  caseName: string;
 }) => {
   const isInitialMount = useRef(true);
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
-  const caseName = Cookies.get("ongoingUseCase");
-  const token = Cookies.get("inputToken");
-
   const {
     data: categoryData,
     isPending,
@@ -37,7 +37,7 @@ export const CategorySidebar = ({
     queryKey: ["categoryScores", caseName],
     queryFn: async () => {
       const response = await fetch(
-      // Fix casename exist check
+        // Fix casename exist check
         `${url}/api/category_score/?case_name=${encodeURIComponent(caseName!)}${
           isInitialMount.current ? "&first_question=true" : ""
         }`,
