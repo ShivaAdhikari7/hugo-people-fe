@@ -19,12 +19,12 @@ interface Message {
 export default function Chat() {
   const router = useRouter();
   const [messages, setMessages] = useState<Message[]>([
-    {
-      type: "hugo",
-      content: {
-        text: "Hei, jeg er Hugo, din AI-assistent! Først skal vi samle inn viktig informasjon om bedriften din, så jeg kan hjelpe deg med å bygge en sterk forretningsmodell. La oss komme i gang - skriv “Hei” og trykk Enter.",
-      },
-    },
+    // {
+    //   type: "hugo",
+    //   content: {
+    //     text: "Hei, jeg er Hugo, din AI-assistent! Først skal vi samle inn viktig informasjon om bedriften din, så jeg kan hjelpe deg med å bygge en sterk forretningsmodell. La oss komme i gang - skriv “Hei” og trykk Enter.",
+    //   },
+    // },
   ]);
   const [question, setQuestion] = useState<string[]>([]);
   const [loginToken, setLoginToken] = useState<string>("");
@@ -202,8 +202,50 @@ export default function Chat() {
     }
   };
 
+  useEffect(() => {
+    const conversation_in_progress_message = `Velkommen tilbake! Jeg er Hugo, AI-assistenten din! Fortsetter der vi slapp. Først samler vi inn viktig informasjon om bedriften din, slik at jeg kan hjelpe deg med å bygge en sterk forretningsmodell. La oss komme i gang - skriv "Hei" og trykk Enter.`;
+    const conversation_init_message = `Hei, jeg er Hugo, din digitale assistent i Vekstveilederen! Først
+              skal vi samle inn viktig informasjon om bedriften din, så jeg kan
+              hjelpe deg med å bygge en sterk forretningsmodell. La oss starte –
+              jeg er her for å guide deg gjennom hele prosessen`;
+    if (!loginToken) return;
+    const fetchData = async () => {
+      try {
+        console.log("loginToken", loginToken);
+        const response = await fetch(
+          `${url}/api/conversation_state?case_name=${ongoingCaseName}`,
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${loginToken}`,
+            },
+          }
+        );
+        const data = await response.json();
+        if (response.ok) {
+          setMessages((prevMessages) => [
+            ...prevMessages,
+            {
+              type: "hugo",
+              content: {
+                text:
+                  data.type === "conversation_in_progress"
+                    ? conversation_in_progress_message
+                    : conversation_init_message,
+              },
+            },
+          ]);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchData();
+  }, [loginToken, url, ongoingCaseName]);
+
   return (
-    <div className="flex h-screen max-w-fit mx-auto">
+    <div className="flex h-screen lg:max-w-[79%] mx-auto">
       <CategorySidebar
         selectedCategory={selectedCategory}
         setSelectedCategory={handleCategoryChange}
@@ -212,7 +254,8 @@ export default function Chat() {
         token={loginToken}
         caseName={ongoingCaseName}
       />
-      <div className="flex flex-col items-center max-w-[20rem] sm:max-w-fit min-w-[16rem] sm:min-w-[28rem] mx-auto text-center h-screen space-y-6 bg-white p-4">
+      {/* max-w-[20rem] sm:max-w-fit min-w-[16rem] sm:min-w-[28rem] mx-auto */}
+      <div className="flex flex-1 flex-col items-center  text-center h-screen space-y-6 bg-white p-4">
         <div className="flex items-center justify-between w-full">
           <Button
             variant="ghost"
@@ -233,14 +276,14 @@ export default function Chat() {
           <div className="text-xl font-bold text-left text-secondary flex justify-between items-end">
             <span className="text-xl text-primary">{ongoingCaseName} Case</span>
           </div>
-          {messages.length === 0 && (
+          {/* {messages.length === 0 && (
             <div className="text-muted-foreground text-sm text-left font-light">
               Hei, jeg er Hugo, din digitale assistent i Vekstveilederen! Først
               skal vi samle inn viktig informasjon om bedriften din, så jeg kan
               hjelpe deg med å bygge en sterk forretningsmodell. La oss starte –
               jeg er her for å guide deg gjennom hele prosessen
             </div>
-          )}
+          )} */}
         </div>
         <div
           ref={placeholderRef}
@@ -357,7 +400,7 @@ export default function Chat() {
             ))}
           </AnimatePresence>
           <AnimatePresence>
-            {startTalkingMutation.isPending && (
+            {(startTalkingMutation.isPending || messages.length === 0) && (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
