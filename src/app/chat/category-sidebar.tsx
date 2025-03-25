@@ -2,7 +2,7 @@
 import React, { useEffect, useRef } from "react";
 import { CategoryCard } from "./category-card";
 import { useQuery } from "@tanstack/react-query";
-
+import { CategoryData } from "@/types";
 const SkeletonCard = () => (
   <div className="relative w-[120px] h-20  border border-gray-100 bg-gray-50 animate-pulse">
     <div className="absolute inset-0 flex flex-col items-center justify-center">
