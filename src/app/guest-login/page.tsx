@@ -56,8 +56,8 @@ function GuestLogin() {
 
   const onSubmit = handleSubmit((data) => {
     setError("");
-    router.push(`/verify-otp?email=${encodeURIComponent(data.email)}`);
-    // verifyEmailMutation.mutate(data);
+    // router.push(`/verify-otp?email=${encodeURIComponent(data.email)}`);
+    verifyEmailMutation.mutate(data);
   });
 
   return (
