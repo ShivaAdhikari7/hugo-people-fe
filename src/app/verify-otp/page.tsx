@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -14,7 +14,7 @@ import { setCookie, removeCookie } from "@/utils/cookieUtils";
 function VerifyOTP() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const email = searchParams.get("email");
+  const email = searchParams.get("email") || "";
   const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
   const [resendCooldown, setResendCooldown] = useState(0);
@@ -37,7 +37,7 @@ function VerifyOTP() {
   }, [resendCooldown]);
 
   const verifyOtpMutation = useMutation({
-    mutationFn: async (data) => {
+    mutationFn: async (data: { email: string; otp: string }) => {
       const response = await fetch(`${url}/api/login/verify_otp/`, {
         method: "POST",
         headers: {
@@ -97,7 +97,7 @@ function VerifyOTP() {
     removeCookie("inputToken");
     router.push("/guest-login");
   };
-2
+
   useEffect(() => {
     if (otp.length === 6) {
       verifyOtpMutation.mutate({
@@ -107,7 +107,6 @@ function VerifyOTP() {
     }
   }, [otp, email]);
 
-  const ref = useRef<HTMLDivElement>(null);
   return (
     <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
       <div className="flex items-center justify-start w-full">

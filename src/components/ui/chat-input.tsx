@@ -1,11 +1,23 @@
 "use client";
 
-import React, { useState, useRef, useEffect, SyntheticEvent, KeyboardEvent } from "react";
+import React, {
+  useState,
+  useRef,
+  useEffect,
+  SyntheticEvent,
+  KeyboardEvent,
+} from "react";
 import { Loader2, ArrowUp } from "lucide-react";
 import { Button } from "./button";
 import { Textarea } from "./textarea";
 
-const ChatInput = ({ onSendMessage, disabled }: {onSendMessage: (message: string)=>Promise<void>, disabled: boolean}) => {
+const ChatInput = ({
+  onSendMessage,
+  disabled,
+}: {
+  onSendMessage: (message: string) => Promise<void>;
+  disabled: boolean;
+}) => {
   const [message, setMessage] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -55,6 +67,7 @@ const ChatInput = ({ onSendMessage, disabled }: {onSendMessage: (message: string
         placeholder="Skriv melding"
         className="pr-20 text-base bg-background border rounded-xl resize-none min-h-[80px] max-h-[240px] overflow-y-auto"
         rows={1}
+        disabled={disabled}
       />
       <Button
         type="submit"
