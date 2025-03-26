@@ -56,7 +56,7 @@ export const CategorySidebar = ({
       return data.data;
     },
     enabled: !!caseName && !!token,
-    refetchInterval: 5000,
+    // refetchInterval: 5000,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
     refetchOnMount: false,

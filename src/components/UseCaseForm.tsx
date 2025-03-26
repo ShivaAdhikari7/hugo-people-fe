@@ -74,8 +74,8 @@ export const UseCaseForm = ({
   onBack,
 }: {
   loginToken: string;
-  onUseCaseCreated: (useCaseName: string) => void;
-  createUseCaseFromButton: (useCaseName: string) => void;
+  onUseCaseCreated: (useCaseName: string, useCaseId: number) => void;
+  createUseCaseFromButton: (useCaseName: string, useCaseId: number) => void;
   onBack: () => void;
 }) => {
   const {
@@ -133,14 +133,13 @@ export const UseCaseForm = ({
         },
         body: JSON.stringify({ name: data.useCaseInput }),
       });
-
+      const responseData = await response.json();
       if (response.status === 201) {
-        onUseCaseCreated(data.useCaseInput);
-        createUseCaseFromButton(data.useCaseInput);
+        onUseCaseCreated(data.useCaseInput, responseData.id);
+        createUseCaseFromButton(data.useCaseInput, responseData.id);
 
         reset();
       } else {
-        const responseData = await response.json();
         throw new Error(
           responseData.error || responseData.name || "Failed to create use case"
         );
@@ -159,8 +158,8 @@ export const UseCaseForm = ({
 
   const handleUseCaseClick = (useCase: UseCaseType) => {
     return () => {
-      onUseCaseCreated(useCase.name);
-      createUseCaseFromButton(useCase.name);
+      onUseCaseCreated(useCase.name, useCase.id);
+      createUseCaseFromButton(useCase.name, useCase.id);
     };
   };
 

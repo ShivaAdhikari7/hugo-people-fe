@@ -20,20 +20,23 @@ export default function UseCasesPage() {
     }
   }, [router]);
 
-  const handleUseCaseCreated = (useCaseName: string) => {
+  const handleUseCaseCreated = (useCaseName: string, useCaseId: number) => {
     setCookie("ongoingUseCase", useCaseName);
+    setCookie("ongoingUseCaseId", useCaseId.toString());
     router.push("/chat");
   };
 
   const handleBack = () => {
     removeCookie("ongoingUseCase");
+    removeCookie("ongoingUseCaseId");
     removeCookie("inputToken");
     removeCookie("privacyConsent");
     router.push("/");
   };
 
-  const createUseCaseFromButton = (useCaseName: string) => {
+  const createUseCaseFromButton = (useCaseName: string, useCaseId: number) => {
     setCookie("ongoingUseCase", useCaseName);
+    setCookie("ongoingUseCaseId", useCaseId.toString());
     router.push("/chat");
   };
 
