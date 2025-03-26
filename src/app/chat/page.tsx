@@ -29,6 +29,7 @@ export default function Chat() {
   const [question, setQuestion] = useState<string[]>([]);
   const [loginToken, setLoginToken] = useState<string>("");
   const [ongoingCaseName, setOngoingCaseName] = useState<string>("");
+  const [ongoingCaseId, setOngoingCaseId] = useState<number>(0);
   const [showPrivacyWarning, setShowPrivacyWarning] = useState(false);
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
@@ -108,6 +109,7 @@ export default function Chat() {
 
   const handleBack = () => {
     removeCookie("ongoingUseCase");
+    removeCookie("ongoingUseCaseId");
     router.push("/use-cases");
   };
 
@@ -121,8 +123,10 @@ export default function Chat() {
     const checkCookies = () => {
       const token = getCookie("inputToken");
       const caseName = getCookie("ongoingUseCase");
+      const caseId = getCookie("ongoingUseCaseId");
       setLoginToken(token || "");
       setOngoingCaseName(caseName || "");
+      setOngoingCaseId(caseId ? parseInt(caseId) : 0);
     };
 
     checkCookies();
@@ -211,9 +215,8 @@ export default function Chat() {
     if (!loginToken) return;
     const fetchData = async () => {
       try {
-        console.log("loginToken", loginToken);
         const response = await fetch(
-          `${url}/api/conversation_state?case_name=${ongoingCaseName}`,
+          `${url}/api/conversation_state?case_name=${ongoingCaseName}&case_id=${ongoingCaseId}`,
           {
             method: "GET",
             headers: {
@@ -242,7 +245,7 @@ export default function Chat() {
       }
     };
     fetchData();
-  }, [loginToken, url, ongoingCaseName]);
+  }, [loginToken, url, ongoingCaseName, ongoingCaseId]);
 
   return (
     <div className="flex h-screen lg:max-w-[79%] mx-auto">
