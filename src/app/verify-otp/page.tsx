@@ -10,6 +10,7 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { setCookie, removeCookie } from "@/utils/cookieUtils";
+import { RenderProps, SlotProps } from "input-otp";
 
 function VerifyOTP() {
   const router = useRouter();
@@ -105,7 +106,7 @@ function VerifyOTP() {
         otp,
       });
     }
-  }, [otp, email]);
+  }, [otp, email, verifyOtpMutation]);
 
   return (
     <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
@@ -132,10 +133,14 @@ function VerifyOTP() {
             value={otp}
             onChange={setOtp}
             maxLength={6}
-            render={({ slots }) => (
+            render={({ slots }: RenderProps) => (
               <InputOTPGroup className="gap-4">
-                {slots.map((slot) => (
-                  <InputOTPSlot key={slot.index} {...slot} />
+                {slots.map((slot: SlotProps, index: number) => (
+                  <InputOTPSlot
+                    className="ring-secondary"
+                    key={index}
+                    {...slot}
+                  />
                 ))}
               </InputOTPGroup>
             )}

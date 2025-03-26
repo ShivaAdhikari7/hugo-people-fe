@@ -11,10 +11,6 @@ interface FormValues {
   email: string;
 }
 
-interface VerifyEmailResponse {
-  message: string;
-}
-
 function GuestLogin() {
   const router = useRouter();
   const {
@@ -47,7 +43,7 @@ function GuestLogin() {
     },
     onSuccess: (_, variables) => {
       // Fix variables types
-      router.push(`/verify-otp?email=${encodeURIComponent((variables as unknown as FormValues).email)}`);
+      router.push(`/verify-otp?email=${encodeURIComponent(variables.email)}`);
     },
     onError: (error) => {
       setError(error.message);
@@ -60,8 +56,9 @@ function GuestLogin() {
 
   const onSubmit = handleSubmit((data) => {
     setError("");
-    verifyEmailMutation.mutate(data);
-  }); 
+    router.push(`/verify-otp?email=${encodeURIComponent(data.email)}`);
+    // verifyEmailMutation.mutate(data);
+  });
 
   return (
     <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
