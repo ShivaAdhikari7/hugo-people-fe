@@ -19,6 +19,7 @@ export const CategorySidebar = ({
   chatStarted,
   token,
   caseName,
+  caseId,
 }: {
   selectedCategory: string;
   setSelectedCategory: (category: string) => void;
@@ -26,6 +27,7 @@ export const CategorySidebar = ({
   chatStarted: boolean;
   token: string;
   caseName: string;
+  caseId: number;
 }) => {
   const isInitialMount = useRef(true);
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
@@ -38,7 +40,7 @@ export const CategorySidebar = ({
     queryFn: async () => {
       const response = await fetch(
         // Fix casename exist check
-        `${url}/api/category_score/?case_name=${encodeURIComponent(caseName!)}${
+        `${url}/api/category_score/?case_id=${caseId}${
           isInitialMount.current ? "&first_question=true" : ""
         }`,
         {
@@ -56,7 +58,7 @@ export const CategorySidebar = ({
       return data.data;
     },
     enabled: !!caseName && !!token,
-    // refetchInterval: 5000,
+    refetchInterval: 5000,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
     refetchOnMount: false,

@@ -42,6 +42,7 @@ export default function Chat() {
 
   interface Payload {
     case_name: string;
+    case_id: number;
     question?: string;
     user_input?: string;
     text?: string;
@@ -69,6 +70,7 @@ export default function Chat() {
         // Payload for category switch
         payload = {
           case_name: ongoingCaseName!,
+          case_id: ongoingCaseId,
           switch_category_context: true,
           category: category,
         };
@@ -76,6 +78,7 @@ export default function Chat() {
         // Normal message payload
         payload = {
           case_name: ongoingCaseName,
+          case_id: ongoingCaseId,
           question: recentQuestion,
           user_input: message,
         };
@@ -216,7 +219,7 @@ export default function Chat() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `${url}/api/conversation_state?case_name=${ongoingCaseName}&case_id=${ongoingCaseId}`,
+          `${url}/api/conversation_state?case_id=${ongoingCaseId}`,
           {
             method: "GET",
             headers: {
@@ -255,6 +258,7 @@ export default function Chat() {
         isDisabled={startTalkingMutation.isPending}
         chatStarted={chatStarted}
         token={loginToken}
+        caseId={ongoingCaseId}
         caseName={ongoingCaseName}
       />
       {/* max-w-[20rem] sm:max-w-fit min-w-[16rem] sm:min-w-[28rem] mx-auto */}
