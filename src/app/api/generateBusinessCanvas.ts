@@ -1,10 +1,10 @@
 import Cookies from "js-cookie";
 
-export async function generateBusinessCanvas(caseName) {
+export async function generateBusinessCanvas(caseId: number) {
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
   const token = Cookies.get("inputToken");
   try {
-    const response = await fetch(`${url}/api/bmc?case_name=${caseName}`, {
+    const response = await fetch(`${url}/api/bmc?case_id=${caseId}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

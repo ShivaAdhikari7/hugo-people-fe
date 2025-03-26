@@ -15,12 +15,12 @@ import { generateBusinessCanvas } from "../api/generateBusinessCanvas";
 import { ReportResultType } from "@/types";
 
 export default function CompanyReport() {
+  const [caseId] = useState(getCookie("ongoingUseCaseId") || 0);
   const [caseName] = useState(getCookie("ongoingUseCase") || "");
-
   const { data, isPending, error } = useQuery<ReportResultType>({
     queryKey: ["companyReport"],
-    queryFn: () => generateCompanyReport(caseName),
-    enabled: !!caseName,
+    queryFn: () => generateCompanyReport(Number(caseId)),
+    enabled: !!caseId,
     // staleTime: Infinity,
   });
 
@@ -30,8 +30,8 @@ export default function CompanyReport() {
     error: businessCanvasError,
   } = useQuery({
     queryKey: ["businessCanvas"],
-    queryFn: () => generateBusinessCanvas(caseName),
-    enabled: !!caseName,
+    queryFn: () => generateBusinessCanvas(Number(caseId)),
+    enabled: !!caseId,
     staleTime: Infinity,
     // cacheTime: Infinity,
   });
