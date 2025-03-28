@@ -31,3 +31,7 @@ export interface ReportResultType {
     hugo_score: HugoScore;
   };
 }
+
+export interface BusinessCanvas {
+  [key: string]: string;
+}
