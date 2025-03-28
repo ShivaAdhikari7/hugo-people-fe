@@ -473,7 +473,7 @@ export default function Chat() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
+          className="fixed inset-0 flex items-center justify-center bg-black z-50 bg-opacity-50"
         >
           <motion.div
             initial={{ scale: 0.5, opacity: 0 }}
