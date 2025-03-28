@@ -1,6 +1,17 @@
 import Cookies from "js-cookie";
 
-export const setCookie = (name: string, value: string, options: any = {}) => {
+interface CookieOptions {
+  expires?: number;
+  sameSite?: "Lax" | "Strict" | "None";
+  secure?: boolean;
+  path?: string;
+}
+
+export const setCookie = (
+  name: string,
+  value: string,
+  options: CookieOptions = {}
+) => {
   try {
     // First try with standard secure options
     Cookies.set(name, value, {

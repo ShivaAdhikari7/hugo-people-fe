@@ -6,10 +6,9 @@ import hugo from "@/assets/hugo.png";
 import Image from "next/image";
 
 interface Quote {
-  quote: string;  
-  author: string; 
+  quote: string;
+  author: string;
 }
-
 
 export default function LoadingQuotes() {
   const [currentQuote, setCurrentQuote] = useState<Quote | null>(null);
@@ -52,7 +51,7 @@ export default function LoadingQuotes() {
               className="space-y-4"
             >
               <motion.p className="text-lg italic">
-                "{currentQuote.quote}"
+                &quot;{currentQuote.quote}&quot;
               </motion.p>
               <motion.p className="text-sm text-gray-600">
                 - {currentQuote.author}
