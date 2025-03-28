@@ -49,6 +49,7 @@ function VerifyOTP() {
       });
 
       const responseData = await response.json();
+      // fix the recurrence of this log
       console.log(responseData, "responseData");
 
       if (!response.ok) {

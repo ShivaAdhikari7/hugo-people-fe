@@ -79,7 +79,6 @@ interface BusinessScoreCardProps {
 }
 export function BusinessScoreCard({ title, data }: BusinessScoreCardProps) {
   const score = data.score;
-  // console.log(data, "data");
 
   return (
     <div className="p-6 px-0 ">
