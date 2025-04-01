@@ -139,6 +139,8 @@ export const UseCaseForm = ({
         createUseCaseFromButton(data.useCaseInput, responseData.id);
 
         reset();
+      } else if (response.status === 400) {
+        toast.error("casestudie med dette navnet eksisterer allerede.");
       } else {
         throw new Error(
           responseData.error || responseData.name || "Failed to create use case"
