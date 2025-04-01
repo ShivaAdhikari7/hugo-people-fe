@@ -69,13 +69,11 @@ function DropdownMenuComponent({ onBack }: { onBack: () => void }) {
 
 export const UseCaseForm = ({
   loginToken,
-  onUseCaseCreated,
-  createUseCaseFromButton,
   onBack,
+  setUseCase,
 }: {
   loginToken: string;
-  onUseCaseCreated: (useCaseName: string, useCaseId: number) => void;
-  createUseCaseFromButton: (useCaseName: string, useCaseId: number) => void;
+  setUseCase: (useCaseName: string, useCaseId: number) => void;
   onBack: () => void;
 }) => {
   const {
@@ -135,9 +133,7 @@ export const UseCaseForm = ({
       });
       const responseData = await response.json();
       if (response.status === 201) {
-        onUseCaseCreated(data.useCaseInput, responseData.id);
-        createUseCaseFromButton(data.useCaseInput, responseData.id);
-
+        setUseCase(data.useCaseInput, responseData.data.id);
         reset();
       } else if (response.status === 400) {
         toast.error("casestudie med dette navnet eksisterer allerede.");
@@ -160,8 +156,7 @@ export const UseCaseForm = ({
 
   const handleUseCaseClick = (useCase: UseCaseType) => {
     return () => {
-      onUseCaseCreated(useCase.name, useCase.id);
-      createUseCaseFromButton(useCase.name, useCase.id);
+      setUseCase(useCase.name, useCase.id);
     };
   };
 

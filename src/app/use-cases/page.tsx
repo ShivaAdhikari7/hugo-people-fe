@@ -20,7 +20,8 @@ export default function UseCasesPage() {
     }
   }, [router]);
 
-  const handleUseCaseCreated = (useCaseName: string, useCaseId: number) => {
+  const setUseCase = (useCaseName: string, useCaseId: number) => {
+    console.log("Setting use case:", useCaseName, useCaseId);
     setCookie("ongoingUseCase", useCaseName);
     setCookie("ongoingUseCaseId", useCaseId.toString());
     router.push("/chat");
@@ -34,17 +35,10 @@ export default function UseCasesPage() {
     router.push("/");
   };
 
-  const createUseCaseFromButton = (useCaseName: string, useCaseId: number) => {
-    setCookie("ongoingUseCase", useCaseName);
-    setCookie("ongoingUseCaseId", useCaseId.toString());
-    router.push("/chat");
-  };
-
   return (
     <UseCaseForm
       loginToken={loginToken}
-      onUseCaseCreated={handleUseCaseCreated}
-      createUseCaseFromButton={createUseCaseFromButton}
+      setUseCase={setUseCase}
       onBack={handleBack}
     />
   );
