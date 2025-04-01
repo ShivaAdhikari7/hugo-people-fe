@@ -211,10 +211,7 @@ export default function Chat() {
 
   useEffect(() => {
     const conversation_in_progress_message = `Velkommen tilbake! Jeg er Hugo, AI-assistenten din! Fortsetter der vi slapp. Først samler vi inn viktig informasjon om bedriften din, slik at jeg kan hjelpe deg med å bygge en sterk forretningsmodell. La oss komme i gang - skriv "Hei" og trykk Enter.`;
-    const conversation_init_message = `Hei, jeg er Hugo, din digitale assistent i Vekstveilederen! Først
-              skal vi samle inn viktig informasjon om bedriften din, så jeg kan
-              hjelpe deg med å bygge en sterk forretningsmodell. La oss starte –
-              jeg er her for å guide deg gjennom hele prosessen`;
+    const conversation_init_message = `Hei, jeg er Hugo, din AI-assistent som kan hjelpe deg bygge en robust forretningsmodell! Først vil jeg stille deg en del spørsmål for å forstå forretningsideen din, og så kan du velge å lage en evalueringsrapport med et Business Model Canvas. Si Hei i chaten for å begynne!`;
     if (!loginToken) return;
     const fetchData = async () => {
       try {
