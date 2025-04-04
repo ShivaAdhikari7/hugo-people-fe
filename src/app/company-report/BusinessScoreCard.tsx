@@ -154,7 +154,11 @@ export function BusinessScoreCard({ title, data }: BusinessScoreCardProps) {
             {data.recommendations.map((recommendation, index) => (
               <li key={index} className="flex gap-2 items-start min-h-[24px]">
                 <BulletIcon type="recommendation" size={24} />
-                <span className="flex-1 leading-6">{recommendation}</span>
+                <span className="flex-1 leading-6">
+                  {index == 2
+                    ? recommendation.replace("**[", "").replace("]**", "")
+                    : recommendation}
+                </span>
               </li>
             ))}
             {data.recommendations.length === 0 && (
