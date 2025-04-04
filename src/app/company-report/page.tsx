@@ -13,8 +13,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { generateBusinessCanvas } from "../api/generateBusinessCanvas";
 import { ReportResultType } from "@/types";
-import CircularProgress from "@/components/CircularProgress";
-import ScoreCircle from "@/components/ScoreCircle";
+// import CircularProgress from "@/components/CircularProgress";
+// import ScoreCircle from "@/components/ScoreCircle";
 import WaterProgress from "@/components/WaterProgress";
 export default function CompanyReport() {
   const [caseId] = useState(getCookie("ongoingUseCaseId") || 0);
