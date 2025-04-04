@@ -13,9 +13,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { generateBusinessCanvas } from "../api/generateBusinessCanvas";
 import { ReportResultType } from "@/types";
-// import CircularProgress from "@/components/CircularProgress";
+import CircularProgress from "@/components/CircularProgress";
 // import ScoreCircle from "@/components/ScoreCircle";
-import WaterProgress from "@/components/WaterProgress";
+// import WaterProgress from "@/components/WaterProgress";
 export default function CompanyReport() {
   const [caseId] = useState(getCookie("ongoingUseCaseId") || 0);
   const [caseName] = useState(getCookie("ongoingUseCase") || "");
@@ -91,16 +91,16 @@ export default function CompanyReport() {
             evaluering gitt en score på:
           </p>
           <div className="flex w-full gap-4">
-            {/* <CircularProgress
-              progress={
-                Math.round(parseInt(hugoScore.general.general_score)) / 100
-              }
-            /> */}
-            <WaterProgress
+            <CircularProgress
               progress={
                 Math.round(parseInt(hugoScore.general.general_score)) / 100
               }
             />
+            {/* <WaterProgress
+              progress={
+                Math.round(parseInt(hugoScore.general.general_score)) / 100
+              }
+            /> */}
             {/* <ScoreCircle
               score={Math.round(parseInt(hugoScore.general.general_score))}
               scale={3}

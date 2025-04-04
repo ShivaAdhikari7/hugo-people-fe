@@ -58,15 +58,13 @@ export default function CircularProgress({ progress }: { progress: number }) {
                   100% { stroke-dashoffset: ${251.2 * (1 - progress)}; }
                 }
                 
-                @keyframes count-up {
-                  0% { opacity: 0; transform: translateY(10px); }
-                  20% { opacity: 1; transform: translateY(0); }
-                  100% { opacity: 1; }
-                }
-                
                 @keyframes pulse {
                   0%, 100% { transform: scale(1); }
                   50% { transform: scale(1.05); }
+                }
+                @keyframes fade-in {
+                  0% { opacity: 0; }
+                  100% { opacity: 1; }
                 }
               `}
             </style>
@@ -75,13 +73,12 @@ export default function CircularProgress({ progress }: { progress: number }) {
 
         {/* Percentage display with animation */}
         <div
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-4xl font-bold text-primary"
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-4xl font-bold text-primary fade-in"
           style={{
-            animation:
-              "count-up 1.5s ease-out forwards, pulse 2s ease-in-out infinite",
+            animation: "fade-in 1s ease-out forwards",
           }}
         >
-          {Math.round(progress * 100)}%
+          {Math.round(progress * 100)}
         </div>
       </div>
     </div>
