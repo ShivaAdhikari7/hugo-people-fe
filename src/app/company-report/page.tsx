@@ -13,7 +13,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { generateBusinessCanvas } from "../api/generateBusinessCanvas";
 import { ReportResultType } from "@/types";
-
+import CircularProgress from "@/components/CircularProgress";
+import ScoreCircle from "@/components/ScoreCircle";
+import WaterProgress from "@/components/WaterProgress";
 export default function CompanyReport() {
   const [caseId] = useState(getCookie("ongoingUseCaseId") || 0);
   const [caseName] = useState(getCookie("ongoingUseCase") || "");
@@ -62,7 +64,7 @@ export default function CompanyReport() {
   const businessCanvas = businessCanvasData?.data.business_canvas;
 
   return (
-    <div className="p-4 md:p-8 md:mt-16 max-w-4xl mx-auto font-thin">
+    <div className="p-4 md:p-8 md:mt-16 max-w-5xl mx-auto font-thin ">
       <div className="flex justify-between items-center w-full">
         <Button
           variant="print"
@@ -77,6 +79,7 @@ export default function CompanyReport() {
           <Printer className="h-6 w-6" />
         </Button>
       </div>
+
       <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mt-8">
         <div className="col-span-1 md:col-span-5 order-2 md:order-1">
           <h1 className="text-xl md:text-3xl text-title mb-4 font-bold">
@@ -87,30 +90,26 @@ export default function CompanyReport() {
             Hugo har basert på bedriftens opplysninger og kriteriene for
             evaluering gitt en score på:
           </p>
-          <div className="flex w-full gap-4 items-center">
-            <div className="text-4xl md:text-6xl font-light text-gray-800 mb-6 md:mb-8">
-              {/* @ts-expect-error - MathML is not supported in Next.js */}
-              <math xmlns="http://www.w3.org/1998/Math/MathML">
-                {/* @ts-expect-error - MathML is not supported in Next.js */}
-                <mfrac style={{ fontFamily: "Questrial", fontSize: "4.5rem" }}>
-                  {/* @ts-expect-error - MathML is not supported in Next.js */}
-                  <mn>
-                    {Math.round(parseInt(hugoScore.general.general_score))}
-                    {/* @ts-expect-error - MathML is not supported in Next.js */}
-                  </mn>
-                  {/* @ts-expect-error - MathML is not supported in Next.js */}
-                  <mn>100</mn>
-                  {/* @ts-expect-error - MathML is not supported in Next.js */}
-                </mfrac>
-                {/* @ts-expect-error - MathML is not supported in Next.js */}
-              </math>
-            </div>
-            <div className="text-sm md:text-base text-gray-600 mb-4">
+          <div className="flex w-full gap-4">
+            {/* <CircularProgress
+              progress={
+                Math.round(parseInt(hugoScore.general.general_score)) / 100
+              }
+            /> */}
+            <WaterProgress
+              progress={
+                Math.round(parseInt(hugoScore.general.general_score)) / 100
+              }
+            />
+            {/* <ScoreCircle
+              score={Math.round(parseInt(hugoScore.general.general_score))}
+              scale={3}
+            /> */}
+            <div className="text-sm md:text-base text-gray-600 mb-4 text-justify">
               &quot;{hugoScore.general.general_analysis}&quot;
             </div>
           </div>
         </div>
-
         <div className="col-span-1 order-1 md:order-2 w-36 md:w-full mx-auto">
           <Image
             src={hugo}
