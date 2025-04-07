@@ -48,7 +48,7 @@ export default function Chat() {
     text?: string;
     message?: string;
     recentQuestion?: string;
-    category?: string;
+    category: string;
     isContextSwitch?: boolean;
     switch_category_context?: boolean;
   }
@@ -81,6 +81,7 @@ export default function Chat() {
           case_id: ongoingCaseId,
           question: recentQuestion,
           user_input: message,
+          category: category,
         };
 
         if (userSelectedCategory) {
