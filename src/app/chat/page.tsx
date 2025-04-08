@@ -52,6 +52,20 @@ export default function Chat() {
     isContextSwitch?: boolean;
     switch_category_context?: boolean;
   }
+  type MutationResponse =
+    | {
+        data: {
+          question: string;
+          text: string;
+          category: string;
+          type: string;
+        };
+        success: string;
+      }
+    | {
+        error: string;
+      };
+  // add types
   const startTalkingMutation = useMutation({
     mutationFn: async ({
       message,
@@ -106,8 +120,8 @@ export default function Chat() {
         toast.error("Feil ved sending av melding");
         return;
       }
-
-      return response.json();
+      const res: MutationResponse = await response.json();
+      return res;
     },
   });
 
@@ -158,7 +172,12 @@ export default function Chat() {
           category,
           isContextSwitch: true,
         });
-
+        if (!response) {
+          throw new Error("Feil ved sending av melding");
+        }
+        if ("error" in response) {
+          throw new Error(response.error);
+        }
         const data = response.data;
         const newQuestion = data.question;
         const text = data.text;
@@ -193,6 +212,12 @@ export default function Chat() {
         recentQuestion: recentQuestion || undefined,
         category: currentCategory,
       });
+      if (!response) {
+        throw new Error("Feil ved sending av melding");
+      }
+      if ("error" in response) {
+        throw new Error(response.error);
+      }
       const data = response.data;
       const newQuestion = data.question;
       const text = data.text;
