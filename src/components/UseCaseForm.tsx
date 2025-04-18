@@ -18,6 +18,7 @@ import {
 import { EllipsisVertical } from "lucide-react";
 import { LogOut } from "lucide-react";
 import { CircleX } from "lucide-react";
+import { CUSTOMER_TYPE } from "@/utils/constants";
 
 interface UseCaseType {
   case_complete: boolean;
@@ -129,7 +130,10 @@ export const UseCaseForm = ({
           "Content-Type": "application/json",
           Authorization: `Bearer ${loginToken}`,
         },
-        body: JSON.stringify({ name: data.useCaseInput }),
+        body: JSON.stringify({
+          name: data.useCaseInput,
+          customer_type: CUSTOMER_TYPE.DEFAULT,
+        }),
       });
       const responseData = await response.json();
       if (response.status === 201) {
