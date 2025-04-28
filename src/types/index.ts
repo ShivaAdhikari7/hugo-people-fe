@@ -1,12 +1,17 @@
 interface Category {
   category_name: string;
   completion_score: number;
-  current_category: string;
 }
 
 export interface CategoryData {
-  data: Category[];
   current_category: string;
+  current_category_group: string;
+  category_groups: {
+    [key: string]: {
+      categories: Category[];
+      category_group_score: number;
+    };
+  };
 }
 
 export type HugoScore = {

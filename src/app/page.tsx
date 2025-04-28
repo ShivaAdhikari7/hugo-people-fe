@@ -9,7 +9,7 @@ import { Button } from "../components/ui/button";
 import { useRouter } from "next/navigation";
 
 export default function Page() {
-  console.log("backend: ", process.env.NEXT_PUBLIC_BACKEND_URL)
+  console.log("backend: ", process.env.NEXT_PUBLIC_BACKEND_URL);
   const router = useRouter();
   const [cookieState, setCookieState] = useState<{
     showConsent: boolean;

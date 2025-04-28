@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { CategoryCard } from "./category-card";
 import { useQuery } from "@tanstack/react-query";
 import { CategoryData } from "@/types";
@@ -13,7 +13,6 @@ const SkeletonCard = () => (
 );
 
 export const CategorySidebar = ({
-  selectedCategory,
   setSelectedCategory,
   isDisabled,
   chatStarted,
@@ -21,7 +20,6 @@ export const CategorySidebar = ({
   caseName,
   caseId,
 }: {
-  selectedCategory: string;
   setSelectedCategory: (category: string) => void;
   isDisabled: boolean;
   chatStarted: boolean;
@@ -31,6 +29,9 @@ export const CategorySidebar = ({
 }) => {
   const isInitialMount = useRef(true);
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
+  const [selectedCategoryGroup, setSelectedCategoryGroup] = useState<
+    string | null
+  >(null);
   const {
     data: categoryData,
     isPending,
@@ -67,17 +68,30 @@ export const CategorySidebar = ({
   useEffect(() => {
     if (isInitialMount.current && categoryData?.current_category) {
       setSelectedCategory(categoryData.current_category);
+      setSelectedCategoryGroup(categoryData.current_category_group);
       isInitialMount.current = false;
     }
-  }, [categoryData?.current_category, setSelectedCategory]);
+  }, [
+    categoryData?.current_category,
+    categoryData?.current_category_group,
+    setSelectedCategory,
+  ]);
 
   useEffect(() => {
     isInitialMount.current = true;
   }, [caseName]);
 
-  const handleCategoryClick = (categoryName: string) => {
-    if (!isDisabled && chatStarted && categoryName !== selectedCategory) {
-      setSelectedCategory(categoryName);
+  const handleCategoryGroupClick = (categoryGroup: string) => {
+    if (!isDisabled && chatStarted && categoryGroup !== selectedCategoryGroup) {
+      setSelectedCategoryGroup(categoryGroup);
+      const newCategory = categoryData?.category_groups[
+        categoryGroup
+      ].categories.reduce((prev, current) => {
+        return prev.completion_score < current.completion_score
+          ? prev
+          : current;
+      });
+      setSelectedCategory(newCategory?.category_name || "");
     }
   };
   if (isPending) {
@@ -107,13 +121,15 @@ export const CategorySidebar = ({
   return (
     <div className="flex flex-col min-w-[150px] h-screen space-y-2 bg-[#E8FBFF]">
       <div className="text-md text-left font-semibold text-primary py-4"></div>
-      {categoryData?.data?.map((category) => (
+      {Object.keys(categoryData?.category_groups || {}).map((categoryGroup) => (
         <CategoryCard
-          key={category.category_name}
-          title={category.category_name}
-          value={category.completion_score}
-          isSelected={selectedCategory === category.category_name}
-          onClick={() => handleCategoryClick(category.category_name)}
+          key={categoryGroup}
+          title={categoryGroup}
+          value={
+            categoryData?.category_groups[categoryGroup].category_group_score
+          }
+          isSelected={selectedCategoryGroup === categoryGroup}
+          onClick={() => handleCategoryGroupClick(categoryGroup)}
           disabled={isDisabled || !chatStarted}
         />
       ))}
