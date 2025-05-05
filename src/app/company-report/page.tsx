@@ -23,7 +23,7 @@ export default function CompanyReport() {
     queryKey: ["companyReport"],
     queryFn: () => generateCompanyReport(Number(caseId)),
     enabled: !!caseId,
-    // staleTime: Infinity,
+    staleTime: Infinity,
   });
 
   const {
