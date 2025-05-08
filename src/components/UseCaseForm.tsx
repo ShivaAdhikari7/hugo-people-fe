@@ -90,16 +90,19 @@ export const UseCaseForm = ({
 
   // Replace the manual fetch with React Query
   const { data: useCases, isLoading } = useQuery<UseCaseType[]>({
-    queryKey: ["useCases", loginToken],
+    queryKey: ["useCases", loginToken, CUSTOMER_TYPE.DEFAULT],
     queryFn: async () => {
-      const response = await fetch(`${url}/api/case_study/`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${loginToken}`,
-        },
-        credentials: "include",
-      });
+      const response = await fetch(
+        `${url}/api/case_study/?customer_type=${CUSTOMER_TYPE.DEFAULT}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${loginToken}`,
+          },
+          credentials: "include",
+        }
+      );
       if (!response.ok) {
         throw new Error("Failed to fetch use cases");
       }
