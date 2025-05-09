@@ -61,6 +61,7 @@ function VerifyOTP() {
     },
     onSuccess: (data) => {
       setCookie("inputToken", data.access_token);
+      setCookie("refreshToken", data.refresh_token);
       router.push("/use-cases");
     },
     onError: (error) => {
@@ -107,7 +108,7 @@ function VerifyOTP() {
         otp,
       });
     }
-  }, [otp, email, verifyOtpMutation]);
+  }, [otp, email]); // should not add verifyOtpMutation as a dependency; useEffect will run multiple times
 
   return (
     <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
