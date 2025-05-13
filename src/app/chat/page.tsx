@@ -277,6 +277,7 @@ export default function Chat() {
     <div className="flex h-screen lg:max-w-[79%] mx-auto">
       <CategorySidebar
         setSelectedCategory={handleCategoryChange}
+        selectedCategory={selectedCategory}
         isDisabled={startTalkingMutation.isPending}
         chatStarted={chatStarted}
         token={loginToken}

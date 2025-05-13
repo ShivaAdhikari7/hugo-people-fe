@@ -14,6 +14,7 @@ const SkeletonCard = () => (
 
 export const CategorySidebar = ({
   setSelectedCategory,
+  selectedCategory,
   isDisabled,
   chatStarted,
   token,
@@ -21,6 +22,7 @@ export const CategorySidebar = ({
   caseId,
 }: {
   setSelectedCategory: (category: string) => void;
+  selectedCategory: string;
   isDisabled: boolean;
   chatStarted: boolean;
   token: string;
@@ -32,6 +34,88 @@ export const CategorySidebar = ({
   const [selectedCategoryGroup, setSelectedCategoryGroup] = useState<
     string | null
   >(null);
+  const [categoryToGroup, setCategoryToGroup] = useState<Map<string, string>>(
+    new Map()
+  );
+
+  /*
+      {
+        "category_groups": {
+            "Visjon og mål": {
+                "categories": [
+                    {
+                        "category_name": "Visjon og mål",
+                        "completion_score": 0.0
+                    }
+                ],
+                "category_group_score": 0.0
+            },
+            "Kunde": {
+                "categories": [
+                    {
+                        "category_name": "Kundebehov",
+                        "completion_score": 75.0
+                    },
+                    {
+                        "category_name": "Kundevekst",
+                        "completion_score": 0.0
+                    }
+                ],
+                "category_group_score": 37.5
+            },
+            "Produkter og tjenester": {
+                "categories": [
+                    {
+                        "category_name": "Produkter og tjenester",
+                        "completion_score": 65.0
+                    }
+                ],
+                "category_group_score": 65.0
+            },
+            "Markedet": {
+                "categories": [
+                    {
+                        "category_name": "Markedet",
+                        "completion_score": 40.0
+                    }
+                ],
+                "category_group_score": 40.0
+            },
+            "Team og ressurser": {
+                "categories": [
+                    {
+                        "category_name": "Team og ressurser",
+                        "completion_score": 10.0
+                    }
+                ],
+                "category_group_score": 10.0
+            },
+            "Økonomi og Risiko": {
+                "categories": [
+                    {
+                        "category_name": "Økonomi",
+                        "completion_score": 35.0
+                    }
+                ],
+                "category_group_score": 35.0
+            },
+            "Risiko og vekst": {
+                "categories": [
+                    {
+                        "category_name": "Risiko og vekst",
+                        "completion_score": 15.0
+                    }
+                ],
+                "category_group_score": 15.0
+            }
+        },
+        "current_category": "Kundevekst",
+        "current_category_group": "Kunde"
+    }
+
+
+  */
+
   const {
     data: categoryData,
     isPending,
@@ -69,17 +153,34 @@ export const CategorySidebar = ({
     if (isInitialMount.current && categoryData?.current_category) {
       setSelectedCategory(categoryData.current_category);
       setSelectedCategoryGroup(categoryData.current_category_group);
+      const newMap = new Map<string, string>();
+      for (const categoryGroup in categoryData?.category_groups) {
+        for (const category of categoryData?.category_groups[categoryGroup]
+          .categories) {
+          newMap.set(category.category_name, categoryGroup);
+        }
+      }
+      setCategoryToGroup(newMap);
       isInitialMount.current = false;
     }
   }, [
     categoryData?.current_category,
     categoryData?.current_category_group,
     setSelectedCategory,
+    categoryToGroup,
+    categoryData?.category_groups,
   ]);
 
   useEffect(() => {
     isInitialMount.current = true;
   }, [caseName]);
+
+  useEffect(() => {
+    if (selectedCategory) {
+      const categoryGroup = categoryToGroup.get(selectedCategory);
+      setSelectedCategoryGroup(categoryGroup || null);
+    }
+  }, [selectedCategory, categoryToGroup]);
 
   const handleCategoryGroupClick = (categoryGroup: string) => {
     if (!isDisabled && chatStarted && categoryGroup !== selectedCategoryGroup) {
