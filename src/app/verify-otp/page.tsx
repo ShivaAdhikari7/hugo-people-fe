@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/input-otp";
 import { setCookie, removeCookie } from "@/utils/cookieUtils";
 import { RenderProps, SlotProps } from "input-otp";
-
+import { toast } from "sonner";
 function VerifyOTP() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -102,6 +102,18 @@ function VerifyOTP() {
   };
 
   useEffect(() => {
+    toast.warning(
+      "Fikk du ingen kode på e-post? Sjekk om den har havnet i søppelpost!Fikk du ingen kode på e-post? Sjekk om den har havnet i søppelpost!",
+      {
+        style: {
+          width: "30rem",
+          // textAlign: "justify",
+        },
+      }
+    );
+  }, []);
+
+  useEffect(() => {
     if (otp.length === 6) {
       verifyOtpMutation.mutate({
         email,
@@ -119,7 +131,7 @@ function VerifyOTP() {
         </Button>
       </div>
       <div className="space-y-2">
-        <div className="text-xl font-bold text-left text-secondary">
+        <div className="text-xl font-bold text-left text-primary">
           Verifiser din e-post
         </div>
         <div className="text-muted-foreground text-sm text-left font-light">
