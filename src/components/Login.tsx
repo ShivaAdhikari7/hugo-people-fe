@@ -49,8 +49,8 @@ export const LoginForm = ({
             error: string;
           };
       if (response.status === 200 && "access_token" in responseData) {
-        setCookie("inputToken", responseData.access_token);
-        // setCookie("refreshToken", responseData.access_token);
+        setCookie("access_token", responseData.access_token);
+        setCookie("refresh_token", responseData.refresh_token);
         onLoginSuccess();
       } else {
         setError(

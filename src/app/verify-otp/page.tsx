@@ -67,8 +67,8 @@ function VerifyOTP() {
     },
     onSuccess: (data) => {
       if ("access_token" in data) {
-        setCookie("inputToken", data.access_token);
-        setCookie("refreshToken", data.refresh_token);
+        setCookie("access_token", data.access_token);
+        setCookie("refresh_token", data.refresh_token);
         router.push("/use-cases");
       }
     },
@@ -106,7 +106,8 @@ function VerifyOTP() {
   });
 
   const onBack = () => {
-    removeCookie("inputToken");
+    removeCookie("access_token");
+    removeCookie("refresh_token");
     router.push("/guest-login");
   };
 

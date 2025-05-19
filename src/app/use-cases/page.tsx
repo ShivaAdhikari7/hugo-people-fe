@@ -6,13 +6,11 @@ import { getCookie, setCookie, removeCookie } from "@/utils/cookieUtils";
 
 export default function UseCasesPage() {
   const router = useRouter();
-  const [loginToken, setLoginToken] = useState<string>(
-    getCookie("inputToken") || ""
-  );
+  const [loginToken, setLoginToken] = useState<string>("");
 
   useEffect(() => {
     // Check for token on component mount
-    const token = getCookie("inputToken");
+    const token = getCookie("access_token");
     if (!token) {
       router.push("/");
     } else {
@@ -30,7 +28,8 @@ export default function UseCasesPage() {
   const handleBack = () => {
     removeCookie("ongoingUseCase");
     removeCookie("ongoingUseCaseId");
-    removeCookie("inputToken");
+    removeCookie("access_token");
+    removeCookie("refresh_token");
     removeCookie("privacyConsent");
     router.push("/");
   };

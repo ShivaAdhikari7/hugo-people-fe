@@ -133,7 +133,7 @@ export default function Chat() {
 
   useEffect(() => {
     const checkCookies = () => {
-      const token = getCookie("inputToken");
+      const token = getCookie("access_token");
       const caseName = getCookie("ongoingUseCase");
       const caseId = getCookie("ongoingUseCaseId");
       setLoginToken(token || "");

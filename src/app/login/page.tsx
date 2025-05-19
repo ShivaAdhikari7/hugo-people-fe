@@ -13,7 +13,8 @@ export default function Login() {
   };
 
   const handleBack = () => {
-    removeCookie("inputToken");
+    removeCookie("access_token");
+    removeCookie("refresh_token");
     router.push("/"); // Navigate back to landing page
   };
 
