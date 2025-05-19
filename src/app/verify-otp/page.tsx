@@ -38,8 +38,13 @@ function VerifyOTP() {
 
   const verifyOtpMutation = useMutation({
     mutationFn: async (data: { email: string; otp: string }) => {
-      axiosInstance.defaults.headers.common["credentials"] = "include";
-      const response = await axiosInstance.post(`/api/login/verify_otp/`, data);
+      const response = await axiosInstance.post(
+        `/api/login/verify_otp/`,
+        data,
+        {
+          withCredentials: true,
+        }
+      );
       const responseData = response.data as
         | {
             error: string;
@@ -74,10 +79,15 @@ function VerifyOTP() {
 
   const resendOtpMutation = useMutation({
     mutationFn: async () => {
-      axiosInstance.defaults.headers.common["credentials"] = "include";
-      const response = await axiosInstance.post(`/api/login/verify_email/`, {
-        email,
-      });
+      const response = await axiosInstance.post(
+        `/api/login/verify_email/`,
+        {
+          email,
+        },
+        {
+          withCredentials: true,
+        }
+      );
 
       const responseData = response.data as { error: string };
       if (response.status !== 200) {

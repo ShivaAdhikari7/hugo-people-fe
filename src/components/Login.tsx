@@ -36,8 +36,9 @@ export const LoginForm = ({
     setIsLoading(true);
 
     try {
-      axiosInstance.defaults.headers.common["credentials"] = "include";
-      const response = await axiosInstance.post(`/api/login/`, data);
+      const response = await axiosInstance.post(`/api/login/`, data, {
+        withCredentials: true,
+      });
 
       const responseData = response.data as
         | {
