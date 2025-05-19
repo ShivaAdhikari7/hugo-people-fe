@@ -1,4 +1,5 @@
 import axiosInstance from "@/utils/axios";
+import { BusinessCanvasType } from "@/types";
 
 export async function generateBusinessCanvas(caseId: number) {
   try {
@@ -8,7 +9,7 @@ export async function generateBusinessCanvas(caseId: number) {
       throw new Error("Failed to fetch business canvas");
     }
 
-    const data = response.data;
+    const data = response.data as BusinessCanvasType;
     return data;
   } catch (error) {
     console.error("Error generating business canvas:", error);

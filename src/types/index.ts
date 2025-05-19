@@ -35,8 +35,16 @@ export interface ReportResultType {
   data: {
     hugo_score: HugoScore;
   };
+  success: string;
 }
 
 export interface BusinessCanvas {
-  [key: string]: string;
+  [key: string]: string[];
 }
+
+export type BusinessCanvasType = {
+  data: {
+    business_canvas: BusinessCanvas;
+  };
+  success: string;
+};
