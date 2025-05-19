@@ -10,7 +10,29 @@ const axiosInstance = axios.create({
   },
 });
 
-// Add interceptor
+// Add request interceptor
+axiosInstance.interceptors.request.use(
+  (config) => {
+    if (
+      config.url?.includes("/api/token/") ||
+      config.url?.includes("/api/login/") ||
+      config.url?.includes("/api/refresh/")
+    ) {
+      return config;
+    }
+    const token = Cookies.get("access_token");
+    if (token) {
+      config.headers = {
+        ...config.headers,
+        Authorization: `Bearer ${token}`,
+      };
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+// Add response interceptor
 axiosInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
