@@ -5,7 +5,7 @@ import { ChevronLeft } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { setCookie } from "../utils/cookieUtils";
-
+import axiosInstance from "@/utils/axios";
 interface FormData {
   email: string;
   password: string;
@@ -31,29 +31,32 @@ export const LoginForm = ({
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const url = process.env.NEXT_PUBLIC_BACKEND_URL;
-
   const onSubmit = async (data: FormData) => {
     setError("");
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${url}/api/login/`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-        credentials: "include",
-      });
+      // TODO: set credentials to include before sending the request
+      const response = await axiosInstance.post(`/api/login/`, data);
 
-      const responseData = await response.json();
-      if (response.status === 200) {
+      const responseData = response.data as
+        | {
+            access_token: string;
+            refresh_token: string;
+          }
+        | {
+            error: string;
+          };
+      if (response.status === 200 && "access_token" in responseData) {
         setCookie("inputToken", responseData.access_token);
         // setCookie("refreshToken", responseData.access_token);
         onLoginSuccess();
       } else {
-        setError(responseData.error || "Login failed. Please try again.");
+        setError(
+          "error" in responseData
+            ? responseData.error
+            : "Login failed. Please try again."
+        );
       }
     } catch (e) {
       console.error(e);

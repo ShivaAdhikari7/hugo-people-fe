@@ -19,7 +19,7 @@ import { EllipsisVertical } from "lucide-react";
 import { LogOut } from "lucide-react";
 import { CircleX } from "lucide-react";
 import { CUSTOMER_TYPE } from "@/utils/constants";
-
+import axiosInstance from "@/utils/axios";
 interface UseCaseType {
   case_complete: boolean;
   completion_percent: number;
@@ -86,27 +86,17 @@ export const UseCaseForm = ({
   const [isCreating, setIsCreating] = useState(false);
   const [showExistingUseCases, setShowExistingUseCases] = useState(false);
 
-  const url = process.env.NEXT_PUBLIC_BACKEND_URL;
-
   // Replace the manual fetch with React Query
   const { data: useCases, isLoading } = useQuery<UseCaseType[]>({
     queryKey: ["useCases", loginToken, CUSTOMER_TYPE.DEFAULT],
     queryFn: async () => {
-      const response = await fetch(
-        `${url}/api/case_study/?customer_type=${CUSTOMER_TYPE.DEFAULT}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${loginToken}`,
-          },
-          credentials: "include",
-        }
+      const response = await axiosInstance.get(
+        `/api/case_study/?customer_type=${CUSTOMER_TYPE.DEFAULT}`
       );
-      if (!response.ok) {
+      if (response.status !== 200) {
         throw new Error("Failed to fetch use cases");
       }
-      return response.json();
+      return response.data as UseCaseType[];
     },
     enabled: showExistingUseCases, // Only fetch when showing existing use cases
   });
@@ -127,27 +117,21 @@ export const UseCaseForm = ({
       return;
     }
     try {
-      const response = await fetch(`${url}/api/case_study/`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${loginToken}`,
-        },
-        body: JSON.stringify({
-          name: data.useCaseInput,
-          customer_type: CUSTOMER_TYPE.DEFAULT,
-        }),
+      const response = await axiosInstance.post(`/api/case_study/`, {
+        name: data.useCaseInput,
+        customer_type: CUSTOMER_TYPE.DEFAULT,
       });
-      const responseData = await response.json();
+      const responseData = response.data as {
+        data: { id: number } & { [key: string]: unknown };
+        error: string;
+      };
       if (response.status === 201) {
         setUseCase(data.useCaseInput, responseData.data.id);
         reset();
       } else if (response.status === 400) {
         toast.error("casestudie med dette navnet eksisterer allerede.");
       } else {
-        throw new Error(
-          responseData.error || responseData.name || "Failed to create use case"
-        );
+        throw new Error(responseData.error || "Failed to create use case");
       }
     } catch (e) {
       console.error(e);

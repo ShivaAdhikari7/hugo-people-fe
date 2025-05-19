@@ -1,22 +1,16 @@
-import Cookies from "js-cookie";
+import axiosInstance from "@/utils/axios";
 
 export async function generateCompanyReport(caseId: number) {
-  const url = process.env.NEXT_PUBLIC_BACKEND_URL;
-  const token = Cookies.get("inputToken");
   try {
-    const response = await fetch(`${url}/api/hugo_score?case_id=${caseId}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = await axiosInstance.get(
+      `/api/company_report?case_id=${caseId}`
+    );
 
-    if (!response.ok) {
+    if (response.status !== 200) {
       throw new Error("Failed to fetch company report");
     }
 
-    const data = await response.json();
+    const data = response.data;
     return data;
   } catch (error) {
     console.error("Error generating company report:", error);

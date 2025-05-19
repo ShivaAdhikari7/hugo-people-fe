@@ -12,6 +12,7 @@ import {
 import { setCookie, removeCookie } from "@/utils/cookieUtils";
 import { RenderProps, SlotProps } from "input-otp";
 import { toast } from "sonner";
+import axiosInstance from "@/utils/axios";
 function VerifyOTP() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -19,8 +20,6 @@ function VerifyOTP() {
   const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
   const [resendCooldown, setResendCooldown] = useState(0);
-
-  const url = process.env.NEXT_PUBLIC_BACKEND_URL;
 
   useEffect(() => {
     if (!email) {
@@ -39,30 +38,34 @@ function VerifyOTP() {
 
   const verifyOtpMutation = useMutation({
     mutationFn: async (data: { email: string; otp: string }) => {
-      const response = await fetch(`${url}/api/login/verify_otp/`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-        credentials: "include",
-      });
-
-      const responseData = await response.json();
+      // TODO: set credentials to include before sending the request
+      const response = await axiosInstance.post(`/api/login/verify_otp/`, data);
+      const responseData = response.data as
+        | {
+            error: string;
+          }
+        | {
+            access_token: string;
+            refresh_token: string;
+          };
       // fix the recurrence of this log
       console.log(responseData, "responseData");
 
-      if (!response.ok) {
+      if (response.status !== 200) {
         throw new Error(
-          responseData.error || "OTP verification failed. Please try again."
+          "error" in responseData
+            ? responseData.error
+            : "OTP verification failed. Please try again."
         );
       }
       return responseData;
     },
     onSuccess: (data) => {
-      setCookie("inputToken", data.access_token);
-      setCookie("refreshToken", data.refresh_token);
-      router.push("/use-cases");
+      if ("access_token" in data) {
+        setCookie("inputToken", data.access_token);
+        setCookie("refreshToken", data.refresh_token);
+        router.push("/use-cases");
+      }
     },
     onError: (error) => {
       setError(error.message);
@@ -71,17 +74,13 @@ function VerifyOTP() {
 
   const resendOtpMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch(`${url}/api/login/verify_email/`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email }),
-        credentials: "include",
+      // TODO: set credentials to include before sending the request
+      const response = await axiosInstance.post(`/api/login/verify_email/`, {
+        email,
       });
 
-      const responseData = await response.json();
-      if (!response.ok) {
+      const responseData = response.data as { error: string };
+      if (response.status !== 200) {
         throw new Error(
           responseData.error || "Could not resend OTP. Please try again."
         );

@@ -1,22 +1,14 @@
-import Cookies from "js-cookie";
+import axiosInstance from "@/utils/axios";
 
 export async function generateBusinessCanvas(caseId: number) {
-  const url = process.env.NEXT_PUBLIC_BACKEND_URL;
-  const token = Cookies.get("inputToken");
   try {
-    const response = await fetch(`${url}/api/bmc?case_id=${caseId}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = await axiosInstance.get(`/api/bmc?case_id=${caseId}`);
 
-    if (!response.ok) {
+    if (response.status !== 200) {
       throw new Error("Failed to fetch business canvas");
     }
 
-    const data = await response.json();
+    const data = response.data;
     return data;
   } catch (error) {
     console.error("Error generating business canvas:", error);

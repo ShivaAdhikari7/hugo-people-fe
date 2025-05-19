@@ -6,7 +6,7 @@ import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
-
+import axiosInstance from "@/utils/axios";
 interface FormValues {
   email: string;
 }
@@ -20,21 +20,14 @@ function GuestLogin() {
   } = useForm<FormValues>();
   const [error, setError] = useState("");
 
-  const url = process.env.NEXT_PUBLIC_BACKEND_URL;
-
   const verifyEmailMutation = useMutation({
     mutationFn: async (data: FormValues) => {
-      const response = await fetch(`${url}/api/login/verify_email/`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-        credentials: "include",
-      });
-
-      const responseData = await response.json();
-      if (!response.ok) {
+      const response = await axiosInstance.post(
+        `/api/login/verify_email/`,
+        data
+      );
+      const responseData = response.data as { error: string };
+      if (response.status !== 200) {
         throw new Error(
           responseData.error || "Login failed. Please try again."
         );
