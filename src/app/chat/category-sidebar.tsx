@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { CategoryCard } from "./category-card";
 import { useQuery } from "@tanstack/react-query";
 import { CategoryData } from "@/types";
+import axiosInstance from "@/utils/axios";
 const SkeletonCard = () => (
   <div className="relative w-[120px] h-20  border border-gray-100 bg-gray-50 animate-pulse">
     <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -30,7 +31,6 @@ export const CategorySidebar = ({
   caseId: number;
 }) => {
   const isInitialMount = useRef(true);
-  const url = process.env.NEXT_PUBLIC_BACKEND_URL;
   const [selectedCategoryGroup, setSelectedCategoryGroup] = useState<
     string | null
   >(null);
@@ -123,24 +123,19 @@ export const CategorySidebar = ({
   } = useQuery<CategoryData>({
     queryKey: ["categoryScores", caseName],
     queryFn: async () => {
-      const response = await fetch(
+      const response = await axiosInstance.get(
         // Fix casename exist check
-        `${url}/api/category_score/?case_id=${caseId}${
+        `/api/category_score/?case_id=${caseId}${
           isInitialMount.current ? "&first_question=true" : ""
-        }`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
+        }`
       );
 
-      if (!response.ok) {
+      if (response.status !== 200) {
         throw new Error("Failed to fetch category scores");
       }
 
-      const data = await response.json();
-      return data.data;
+      const data = response.data as { data: CategoryData };
+      return data["data"];
     },
     enabled: !!caseName && !!token,
     refetchInterval: 5000,

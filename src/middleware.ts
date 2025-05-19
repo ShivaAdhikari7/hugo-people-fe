@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export function middleware(request: NextRequest) {
-  const token = request.cookies.get("inputToken")?.value;
+  const token = request.cookies.get("access_token")?.value;
   const useCase = request.cookies.get("ongoingUseCase")?.value;
 
   // For all protected routes, redirect to landing if no token

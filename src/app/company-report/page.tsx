@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { generateBusinessCanvas } from "../api/generateBusinessCanvas";
-import { ReportResultType } from "@/types";
+import { ReportResultType, BusinessCanvasType } from "@/types";
 import CircularProgress from "@/components/CircularProgress";
 // import ScoreCircle from "@/components/ScoreCircle";
 // import WaterProgress from "@/components/WaterProgress";
@@ -21,7 +21,13 @@ export default function CompanyReport() {
   const [caseName] = useState(getCookie("ongoingUseCase") || "");
   const { data, isPending, error } = useQuery<ReportResultType>({
     queryKey: ["companyReport"],
-    queryFn: () => generateCompanyReport(Number(caseId)),
+    queryFn: async () => {
+      const data = await generateCompanyReport(Number(caseId));
+      if (!data) {
+        throw new Error("No Company Report data available");
+      }
+      return data;
+    },
     enabled: !!caseId,
     staleTime: Infinity,
   });
@@ -30,9 +36,15 @@ export default function CompanyReport() {
     data: businessCanvasData,
     isPending: businessCanvasPending,
     error: businessCanvasError,
-  } = useQuery({
+  } = useQuery<BusinessCanvasType>({
     queryKey: ["businessCanvas"],
-    queryFn: () => generateBusinessCanvas(Number(caseId)),
+    queryFn: async () => {
+      const data = await generateBusinessCanvas(Number(caseId));
+      if (!data) {
+        throw new Error("No Business Canvas data available");
+      }
+      return data;
+    },
     enabled: !!caseId,
     staleTime: Infinity,
     // cacheTime: Infinity,
@@ -133,7 +145,9 @@ export default function CompanyReport() {
               <BusinessScore hugoScore={hugoScore} />
             </TabsContent>
             <TabsContent value="canvas">
-              <BusinessCanvas businessCanvas={businessCanvas} />
+              {businessCanvas && (
+                <BusinessCanvas businessCanvas={businessCanvas} />
+              )}
             </TabsContent>
           </Tabs>
         </div>

@@ -12,6 +12,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { CategorySidebar } from "./category-sidebar";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
+import axiosInstance from "@/utils/axios";
 interface Message {
   type: "hugo" | "user";
   content: { text: string; question?: string } | string;
@@ -107,20 +108,13 @@ export default function Chat() {
         toast.error("Du må logge inn for å starte en ny case");
         return;
       }
-      const response = await fetch(`${url}/api/start_talking/`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${loginToken}`,
-        },
-        body: JSON.stringify(payload),
-      });
+      const response = await axiosInstance.post(`/api/start_talking/`, payload);
 
-      if (!response.ok) {
+      if (response.status !== 200) {
         toast.error("Feil ved sending av melding");
         return;
       }
-      const res: MutationResponse = await response.json();
+      const res: MutationResponse = response.data as MutationResponse;
       return res;
     },
   });
@@ -139,7 +133,7 @@ export default function Chat() {
 
   useEffect(() => {
     const checkCookies = () => {
-      const token = getCookie("inputToken");
+      const token = getCookie("access_token");
       const caseName = getCookie("ongoingUseCase");
       const caseId = getCookie("ongoingUseCaseId");
       setLoginToken(token || "");
@@ -241,18 +235,11 @@ export default function Chat() {
     if (!loginToken) return;
     const fetchData = async () => {
       try {
-        const response = await fetch(
-          `${url}/api/conversation_state?case_id=${ongoingCaseId}`,
-          {
-            method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${loginToken}`,
-            },
-          }
+        const response = await axiosInstance.get(
+          `/api/conversation_state?case_id=${ongoingCaseId}`
         );
-        const data = await response.json();
-        if (response.ok) {
+        const data = response.data as { type: string };
+        if (response.status === 200) {
           setMessages((prevMessages) => [
             ...prevMessages,
             {
