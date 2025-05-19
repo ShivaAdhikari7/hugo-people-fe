@@ -50,11 +50,11 @@ axiosInstance.interceptors.response.use(
         const response = await axios.post(`${baseURL}/api/token/refresh/`, {
           refresh: refreshToken,
         });
-
-        const { access_token, refresh_token } = response.data as {
-          access_token: string;
-          refresh_token: string;
-        };
+        const { access: access_token, refresh: refresh_token } =
+          response.data as {
+            access: string;
+            refresh: string;
+          };
         Cookies.set("access_token", access_token);
         Cookies.set("refresh_token", refresh_token);
 
