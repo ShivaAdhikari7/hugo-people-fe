@@ -38,7 +38,7 @@ function VerifyOTP() {
 
   const verifyOtpMutation = useMutation({
     mutationFn: async (data: { email: string; otp: string }) => {
-      // TODO: set credentials to include before sending the request
+      axiosInstance.defaults.headers.common["credentials"] = "include";
       const response = await axiosInstance.post(`/api/login/verify_otp/`, data);
       const responseData = response.data as
         | {
@@ -74,7 +74,7 @@ function VerifyOTP() {
 
   const resendOtpMutation = useMutation({
     mutationFn: async () => {
-      // TODO: set credentials to include before sending the request
+      axiosInstance.defaults.headers.common["credentials"] = "include";
       const response = await axiosInstance.post(`/api/login/verify_email/`, {
         email,
       });
