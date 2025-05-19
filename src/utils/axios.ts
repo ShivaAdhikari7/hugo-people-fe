@@ -25,16 +25,16 @@ axiosInstance.interceptors.response.use(
           refresh: refreshToken,
         });
 
-        const { access, refresh } = response.data as {
-          access: string;
-          refresh: string;
+        const { access_token, refresh_token } = response.data as {
+          access_token: string;
+          refresh_token: string;
         };
-        Cookies.set("access_token", access);
-        Cookies.set("refresh_token", refresh);
+        Cookies.set("access_token", access_token);
+        Cookies.set("refresh_token", refresh_token);
 
         axiosInstance.defaults.headers.common["Authorization"] =
-          "Bearer " + access;
-        originalRequest.headers["Authorization"] = "Bearer " + access;
+          "Bearer " + access_token;
+        originalRequest.headers["Authorization"] = "Bearer " + access_token;
 
         return axiosInstance(originalRequest);
       } catch (err) {
