@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
             key: "X-Frame-Options",
             value: "DENY",
           },
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self' https://hugoassist.no https://www.hugoassist.no https://*.hugoassist.no https://sakardroogie.wixsite.com",
+          },
         ],
       },
     ];
