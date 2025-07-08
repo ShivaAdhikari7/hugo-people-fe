@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Content-Security-Policy",
-            value: "frame-ancestors 'self' https://hugoassist.no https://www.hugoassist.no https://*.hugoassist.no https://sakardroogie.wixsite.com",
+            value: "frame-ancestors 'self' https://hugoassist.no https://www.hugoassist.no https://*.hugoassist.no https://sakardroogie.wixsite.com https://Startupfollo.no https://Startupromerike.no",
           },
         ],
       },
