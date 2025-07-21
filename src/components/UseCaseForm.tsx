@@ -88,10 +88,10 @@ export const UseCaseForm = ({
 
   // Replace the manual fetch with React Query
   const { data: useCases, isLoading } = useQuery<UseCaseType[]>({
-    queryKey: ["useCases", loginToken, CUSTOMER_TYPE.DEFAULT],
+    queryKey: ["useCases", loginToken, CUSTOMER_TYPE],
     queryFn: async () => {
       const response = await axiosInstance.get(
-        `/api/case_study/?customer_type=${CUSTOMER_TYPE.DEFAULT}`
+        `/api/case_study/?customer_type=${CUSTOMER_TYPE}`
       );
       if (response.status !== 200) {
         throw new Error("Failed to fetch use cases");
@@ -119,7 +119,7 @@ export const UseCaseForm = ({
     try {
       const response = await axiosInstance.post(`/api/case_study/`, {
         name: data.useCaseInput,
-        customer_type: CUSTOMER_TYPE.DEFAULT,
+        customer_type: CUSTOMER_TYPE,
       });
       const responseData = response.data as {
         data: { id: number } & { [key: string]: unknown };
