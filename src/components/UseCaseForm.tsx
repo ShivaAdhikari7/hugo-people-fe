@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { ChevronLeft } from "lucide-react";
 import { Input } from "./ui/input";
@@ -85,11 +85,13 @@ export const UseCaseForm = ({
   } = useForm<FormData>();
   const [isCreating, setIsCreating] = useState(false);
   const [showExistingUseCases, setShowExistingUseCases] = useState(false);
+  const fired = useRef(false);
 
   // Replace the manual fetch with React Query
   const { data: useCases, isLoading } = useQuery<UseCaseType[]>({
     queryKey: ["useCases", loginToken, CUSTOMER_TYPE],
     queryFn: async () => {
+      fired.current = true; // Set to true to prevent refetching
       const response = await axiosInstance.get(
         `/api/case_study/?customer_type=${CUSTOMER_TYPE}`
       );
@@ -98,7 +100,7 @@ export const UseCaseForm = ({
       }
       return response.data as UseCaseType[];
     },
-    enabled: showExistingUseCases, // Only fetch when showing existing use cases
+    enabled: !fired.current, // Only fetch when showing existing use cases
   });
 
   const onSubmit = async (data: FormData) => {
