@@ -5,15 +5,27 @@ import hugo from "@/assets/hugo.png";
 import Image from "next/image";
 import { getCookie } from "@/utils/cookieUtils";
 import { useState } from "react";
-import { ChevronLeft, Printer } from "lucide-react";
+import {
+  ChevronLeft,
+  DownloadIcon,
+  LoaderCircleIcon,
+  Printer,
+} from "lucide-react";
 import { generateCompanyReport } from "../api/generateCompanyReport";
 import LoadingQuotes from "./LoadingQuotes";
 import { Button } from "@/components/ui/button";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { generateBusinessCanvas } from "../api/generateBusinessCanvas";
 import { ReportResultType, BusinessCanvasType } from "@/types";
 import CircularProgress from "@/components/CircularProgress";
+import {
+  generateCompanyReportDocument,
+  GenerateReportDocumentResponse,
+} from "../api/generateReportDocument";
+import { motion } from "framer-motion";
+import { toast } from "sonner";
+
 // import ScoreCircle from "@/components/ScoreCircle";
 // import WaterProgress from "@/components/WaterProgress";
 export default function CompanyReport() {
@@ -49,6 +61,23 @@ export default function CompanyReport() {
     staleTime: Infinity,
     // cacheTime: Infinity,
   });
+
+  const { mutate: generateDocumentMutation, isPending: isDocumentGenerating } =
+    useMutation<GenerateReportDocumentResponse | null>({
+      mutationFn: () => generateCompanyReportDocument(Number(caseId)),
+      onSuccess: (data) => {
+        const url = data?.data.report_url;
+        if (url) {
+          window.open(url, "_blank");
+        } else {
+          toast.error("Failed to generate document");
+        }
+      },
+      onError: (error) => {
+        toast.error("Failed to generate document");
+        console.error("Mutation error:", error);
+      },
+    });
 
   if (isPending) {
     return <LoadingQuotes />;
@@ -87,9 +116,42 @@ export default function CompanyReport() {
           <ChevronLeft className="h-6 w-6" />
           Tilbake
         </Button>
-        <Button size="icon" variant="print" onClick={() => window.print()}>
-          <Printer className="h-6 w-6" />
-        </Button>
+        <div className="flex gap-2">
+          <Button size="icon" variant="print" onClick={() => window.print()}>
+            <Printer className="h-6 w-6" />
+          </Button>
+
+          <Button
+            variant="print"
+            className="flex gap-1 w-[180px]"
+            onClick={() => generateDocumentMutation()}
+          >
+            <div className="h-8 w-8 relative">
+              {isDocumentGenerating ? (
+                <motion.div
+                  key="loading"
+                  animate={{ rotate: 360 }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 1.2,
+                    ease: "linear",
+                  }}
+                  className="absolute inset-0 flex items-center justify-center"
+                >
+                  <LoaderCircleIcon className="h-5 w-5" />
+                </motion.div>
+              ) : (
+                <div
+                  key="download"
+                  className="absolute inset-0 flex items-center justify-center"
+                >
+                  <DownloadIcon className="h-5 w-5" />
+                </div>
+              )}
+            </div>
+            {isDocumentGenerating ? "Genererer..." : "Last ned dokument"}
+          </Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mt-8">
