@@ -68,7 +68,12 @@ export default function CompanyReport() {
       onSuccess: (data) => {
         const url = data?.data.report_url;
         if (url) {
-          window.open(url, "_blank");
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "report_document.pdf";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
         } else {
           toast.error("Failed to generate document");
         }
