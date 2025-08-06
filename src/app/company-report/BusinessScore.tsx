@@ -6,22 +6,21 @@ export default function BusinessScore({ hugoScore }: { hugoScore: HugoScore }) {
   const filteredScore = Object.fromEntries(
     Object.entries(hugoScore).filter(([key]) => key !== "general")
   );
-
   return (
     <div className="w-full">
       <h2 className="text-3xl text-title mb-6 font-bold">Hugo Report</h2>
-
       {Object.entries(filteredScore).map(([title, categoryData]) => (
         <BusinessScoreCard
           key={title}
           title={title}
+          hasData={!!categoryData}
           data={{
-            score: categoryData.score,
-            category_overview: categoryData.category_overview,
-            category_summary: categoryData.category_summary,
-            strengths: categoryData.strengths,
-            weaknesses: categoryData.weaknesses,
-            recommendations: categoryData.recommendations,
+            score: categoryData?.score,
+            category_overview: categoryData?.category_overview,
+            category_summary: categoryData?.category_summary,
+            strengths: categoryData?.strengths,
+            weaknesses: categoryData?.weaknesses,
+            recommendations: categoryData?.recommendations,
           }}
         />
       ))}

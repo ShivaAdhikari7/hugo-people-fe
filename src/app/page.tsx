@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { setCookie, getCookie } from "../utils/cookieUtils";
 import hugo from "../assets/hugo.png";
 
@@ -15,9 +15,17 @@ export default function Page() {
     showConsent: boolean;
     accepted: boolean;
   }>({
-    showConsent: getCookie("cookieConsent") !== "true",
-    accepted: getCookie("cookieConsent") === "true",
+    showConsent: false,
+    accepted: true,
   });
+
+  useEffect(() => {
+    setCookieState({
+      showConsent: getCookie("cookieConsent") !== "true",
+      accepted: getCookie("cookieConsent") === "true",
+    });
+  }, []);
+
   const [showWarning, setShowWarning] = useState(false);
   const [hasAttemptedAccept, setHasAttemptedAccept] = useState(false);
 
@@ -38,8 +46,6 @@ export default function Page() {
   const handleDeclineCookies = () => {
     setShowWarning(true);
   };
-
-  const shouldShowCookieConsent = cookieState.showConsent === true;
 
   return (
     <>
@@ -80,7 +86,7 @@ export default function Page() {
         </div>
       </div>
 
-      {shouldShowCookieConsent && (
+      {cookieState.showConsent && (
         <div className="fixed  inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
           <div className="bg-white p-6 rounded-lg shadow-lg max-w-xs">
             <h2 className="text-xl font-bold mb-4">
