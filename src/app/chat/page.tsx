@@ -473,7 +473,7 @@ export default function Chat() {
         <div className="mt-auto mb-4 w-full">
           <ChatInput
             onSendMessage={handleSendMessage}
-            disabled={!privacyAccepted}
+            disabled={!privacyAccepted || startTalkingMutation?.isPending}
           />
         </div>
       </div>
