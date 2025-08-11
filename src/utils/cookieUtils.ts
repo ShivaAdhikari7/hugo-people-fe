@@ -16,7 +16,7 @@ export const setCookie = (
     // First try with standard secure options
     Cookies.set(name, value, {
       expires: options.expires || 365,
-      sameSite: "Lax",
+      sameSite: "None",
       secure: true,
       path: "/",
     });
