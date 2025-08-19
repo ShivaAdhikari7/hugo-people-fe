@@ -145,11 +145,6 @@ export const CategorySidebar = ({
   });
 
   useEffect(() => {
-    console.debug(
-      "THIS WAS TRIGGERED",
-      isInitialMount.current,
-      categoryData?.current_category
-    );
     if (isInitialMount.current && categoryData?.current_category) {
       setSelectedCategory(categoryData.current_category);
       setSelectedCategoryGroup(categoryData.current_category_group);
