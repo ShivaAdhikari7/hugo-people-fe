@@ -51,6 +51,8 @@ export const LoginForm = ({
       if (response.status === 200 && "access_token" in responseData) {
         setCookie("access_token", responseData.access_token);
         setCookie("refresh_token", responseData.refresh_token);
+        setCookie("user_email", data.email);
+
         onLoginSuccess();
       } else {
         setError(
