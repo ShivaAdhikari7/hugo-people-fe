@@ -14,7 +14,7 @@ import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import axiosInstance from "@/utils/axios";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import Canvas from "@/components/Canvas";
+import CanvasComponent from "./canvas-component";
 interface Message {
   type: "hugo" | "user";
   content: { text: string; question?: string } | string;
@@ -547,7 +547,7 @@ export default function Chat() {
           </div>
         </TabsContent>
         <TabsContent value="canvas">
-          <Canvas />
+          <CanvasComponent caseId={ongoingCaseId} />
         </TabsContent>
       </Tabs>
     </div>
