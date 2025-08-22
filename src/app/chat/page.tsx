@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -36,6 +36,7 @@ export default function Chat() {
   const [selectedCategory, setSelectedCategory] = useState<string>("");
   const [userSelectedCategory, setUserSelectedCategory] = useState(false);
   const [chatStarted, setChatStarted] = useState(false);
+  const initChat = useRef(false);
 
   const placeholderRef = useRef<HTMLDivElement | null>(null);
 
@@ -191,6 +192,45 @@ export default function Chat() {
     }
   };
 
+  const getMessageResponse = useCallback(
+    async (message: string, recentQuestion?: string | null) => {
+      try {
+        const response = await startTalkingMutation.mutateAsync({
+          message,
+          recentQuestion: recentQuestion || undefined,
+          category: selectedCategory,
+        });
+        if (!response) {
+          throw new Error("Feil ved sending av melding");
+        }
+        if ("error" in response) {
+          throw new Error(response.error);
+        }
+        const data = response.data;
+        const newQuestion = data.question;
+        const text = data.text;
+        const category = data.category;
+
+        setQuestion([...question, newQuestion]);
+        setSelectedCategory(category);
+        setUserSelectedCategory(false);
+        setMessages((prevMessages) => [
+          ...prevMessages,
+          { type: "hugo", content: { text, question: newQuestion } },
+        ]);
+      } catch (error) {
+        console.error(error);
+      }
+    },
+    [
+      setQuestion,
+      setSelectedCategory,
+      question,
+      startTalkingMutation,
+      selectedCategory,
+    ]
+  );
+
   const handleSendMessage = async (message: string) => {
     if (!privacyAccepted) return;
     setMessages([...messages, { type: "user", content: message }]);
@@ -198,67 +238,28 @@ export default function Chat() {
     const recentQuestion =
       question.length > 0 ? question[question.length - 1] : null;
 
-    try {
-      const currentCategory = selectedCategory;
-      // console.log("Sending with category:", currentCategory);
-      const response = await startTalkingMutation.mutateAsync({
-        message,
-        recentQuestion: recentQuestion || undefined,
-        category: currentCategory,
-      });
-      if (!response) {
-        throw new Error("Feil ved sending av melding");
-      }
-      if ("error" in response) {
-        throw new Error(response.error);
-      }
-      const data = response.data;
-      const newQuestion = data.question;
-      const text = data.text;
-      const category = data.category;
-
-      setQuestion([...question, newQuestion]);
-      setSelectedCategory(category);
-      setUserSelectedCategory(false);
-      setMessages((prevMessages) => [
-        ...prevMessages,
-        { type: "hugo", content: { text, question: newQuestion } },
-      ]);
-    } catch (error) {
-      console.error(error);
-    }
+    getMessageResponse(message, recentQuestion);
   };
 
   useEffect(() => {
-    const conversation_in_progress_message = `Velkommen tilbake! Jeg er Hugo, AI-assistenten din! Fortsetter der vi slapp. Først samler vi inn viktig informasjon om bedriften din, slik at jeg kan hjelpe deg med å bygge en sterk forretningsmodell. La oss komme i gang - skriv "Hei" og trykk Enter.`;
-    const conversation_init_message = `Hei, jeg er Hugo, din AI-assistent som kan hjelpe deg bygge en robust forretningsmodell! Først vil jeg stille deg en del spørsmål for å forstå forretningsideen din, og så kan du velge å lage en evalueringsrapport med et Business Model Canvas. Si Hei i chaten for å begynne!`;
     if (!loginToken) return;
     const fetchData = async () => {
       try {
         const response = await axiosInstance.get(
           `/api/conversation_state?case_id=${ongoingCaseId}`
         );
-        const data = response.data as { type: string };
         if (response.status === 200) {
-          setMessages((prevMessages) => [
-            ...prevMessages,
-            {
-              type: "hugo",
-              content: {
-                text:
-                  data.type === "conversation_in_progress"
-                    ? conversation_in_progress_message
-                    : conversation_init_message,
-              },
-            },
-          ]);
+          await getMessageResponse("hei");
+          initChat.current = true;
         }
       } catch (error) {
         console.error(error);
       }
     };
-    fetchData();
-  }, [loginToken, url, ongoingCaseName, ongoingCaseId]);
+    if (!initChat.current && selectedCategory) {
+      fetchData();
+    }
+  }, [loginToken, url, ongoingCaseName, ongoingCaseId, selectedCategory]);
 
   return (
     <div className="flex h-screen lg:max-w-[79%] mx-auto">
@@ -473,7 +474,7 @@ export default function Chat() {
         <div className="mt-auto mb-4 w-full">
           <ChatInput
             onSendMessage={handleSendMessage}
-            disabled={!privacyAccepted}
+            disabled={!privacyAccepted || startTalkingMutation?.isPending}
           />
         </div>
       </div>

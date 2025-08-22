@@ -50,6 +50,12 @@ const ChatInput = ({
     }
   };
 
+  useEffect(() => {
+    if (!disabled) {
+      textareaRef.current?.focus();
+    }
+  }, [disabled]);
+
   const handleKeyDown = (e: KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
@@ -65,7 +71,9 @@ const ChatInput = ({
         onChange={(e) => setMessage(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder="Skriv melding"
-        className="pr-20 text-base bg-background border rounded-xl resize-none min-h-[80px] max-h-[240px] overflow-y-auto"
+        className={`pr-20 text-base bg-background border rounded-xl resize-none min-h-[80px] max-h-[240px] overflow-y-auto text-pretty ${
+          disabled ? "glass-hour-cursor" : ""
+        }`}
         rows={1}
         disabled={disabled}
       />

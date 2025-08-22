@@ -7,24 +7,24 @@ import { getCookie } from "@/utils/cookieUtils";
 import { useState } from "react";
 import {
   ChevronLeft,
-  DownloadIcon,
-  LoaderCircleIcon,
+  // DownloadIcon,
+  // LoaderCircleIcon,
   Printer,
 } from "lucide-react";
 import { generateCompanyReport } from "../api/generateCompanyReport";
 import LoadingQuotes from "./LoadingQuotes";
 import { Button } from "@/components/ui/button";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { generateBusinessCanvas } from "../api/generateBusinessCanvas";
 import { ReportResultType, BusinessCanvasType } from "@/types";
 import CircularProgress from "@/components/CircularProgress";
-import {
-  generateCompanyReportDocument,
-  GenerateReportDocumentResponse,
-} from "../api/generateReportDocument";
-import { motion } from "framer-motion";
-import { toast } from "sonner";
+// import {
+//   generateCompanyReportDocument,
+//   GenerateReportDocumentResponse,
+// } from "../api/generateReportDocument";
+// import { motion } from "framer-motion";
+// import { toast } from "sonner";
 
 // import ScoreCircle from "@/components/ScoreCircle";
 // import WaterProgress from "@/components/WaterProgress";
@@ -62,27 +62,27 @@ export default function CompanyReport() {
     // cacheTime: Infinity,
   });
 
-  const { mutate: generateDocumentMutation, isPending: isDocumentGenerating } =
-    useMutation<GenerateReportDocumentResponse | null>({
-      mutationFn: () => generateCompanyReportDocument(Number(caseId)),
-      onSuccess: (data) => {
-        const url = data?.data.report_url;
-        if (url) {
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = "report_document.pdf";
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-        } else {
-          toast.error("Failed to generate document");
-        }
-      },
-      onError: (error) => {
-        toast.error("Failed to generate document");
-        console.error("Mutation error:", error);
-      },
-    });
+  // const { mutate: generateDocumentMutation, isPending: isDocumentGenerating } =
+  //   useMutation<GenerateReportDocumentResponse | null>({
+  //     mutationFn: () => generateCompanyReportDocument(Number(caseId)),
+  //     onSuccess: (data) => {
+  //       const url = data?.data.report_url;
+  //       if (url) {
+  //         const link = document.createElement("a");
+  //         link.href = url;
+  //         link.download = "report_document.pdf";
+  //         document.body.appendChild(link);
+  //         link.click();
+  //         document.body.removeChild(link);
+  //       } else {
+  //         toast.error("Failed to generate document");
+  //       }
+  //     },
+  //     onError: (error) => {
+  //       toast.error("Failed to generate document");
+  //       console.error("Mutation error:", error);
+  //     },
+  //   });
 
   if (isPending) {
     return <LoadingQuotes />;
@@ -126,7 +126,7 @@ export default function CompanyReport() {
             <Printer className="h-6 w-6" />
           </Button>
 
-          <Button
+          {/* <Button
             variant="print"
             className="flex gap-1 w-[180px]"
             onClick={() => generateDocumentMutation()}
@@ -155,7 +155,7 @@ export default function CompanyReport() {
               )}
             </div>
             {isDocumentGenerating ? "Genererer..." : "Last ned dokument"}
-          </Button>
+          </Button> */}
         </div>
       </div>
 

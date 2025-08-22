@@ -48,7 +48,7 @@ export function BusinessScoreCard({
           {hasData ? (
             <p className="text-muted-foreground">{data.category_summary}</p>
           ) : (
-            <p>Not enough data available for {title}</p>
+            <p>Ikke nok data oppgitt ennå for å kunne evaluere {title}</p>
           )}
         </div>
         {hasData && (

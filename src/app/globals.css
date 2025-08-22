@@ -99,3 +99,9 @@
 .bg-opacity-50 {
   background-color: rgba(0, 0, 0, 0.5);
 }
+
+.glass-hour-cursor {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M6 2h12v4l-6 6 6 6v4H6v-4l6-6-6-6V2z' fill='%23333' stroke='%23fff' stroke-width='1'/><path d='M8 4h8v2l-4 4-4-4V4z' fill='%23666'/><path d='M8 18h8v2H8v-2z' fill='%23666'/><circle cx='12' cy='12' r='1' fill='%23999'/></svg>")
+      12 12,
+    wait;
+}
