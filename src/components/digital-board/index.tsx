@@ -31,7 +31,8 @@ function DigitalBoard({
   });
   console.log("room", roomId);
   const store = useSync({
-    uri: `http://localhost:5173/api/connect/${roomId}`,
+    uri: `https://hugo-tldraw-collaboration.animesh-f43.workers.dev/api/connect/${roomId}`,
+
     assets: multiplayerAssetStore,
     userInfo: userPreferences,
   });

@@ -29,7 +29,7 @@ export async function getBookmarkPreview({
   try {
     // try to fetch the preview data from the server
     const response = await fetch(`/api/unfurl?url=${encodeURIComponent(url)}`);
-    const data: any = await response.json();
+    const data = await response.json();
 
     // fill in our asset with whatever info we found
     asset.props.description = data?.description ?? "";
