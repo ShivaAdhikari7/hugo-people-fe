@@ -182,7 +182,13 @@ const bmcShapeGenerator = (
   return grouped as TLShape[];
 };
 
-const CanvasComponent = ({ caseId }: { caseId: number }) => {
+const CanvasComponent = ({
+  caseId,
+  caseName,
+}: {
+  caseId: number;
+  caseName: string;
+}) => {
   const [userPreferences, setUserPreferences] = useState<TLUserPreferences>({
     id: "user-" + Math.random(),
     name: "Guest",
@@ -218,7 +224,7 @@ const CanvasComponent = ({ caseId }: { caseId: number }) => {
   return (
     <>
       <DigitalBoard
-        roomId={caseId.toString()}
+        roomId={caseId.toString() + caseName.split(" ").join("")}
         editorRef={editorRef}
         userPreferences={userPreferences}
         setUserPreferences={setUserPreferences}

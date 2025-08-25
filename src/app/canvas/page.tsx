@@ -11,7 +11,6 @@ const CanvasPage = () => {
   const [userPreferences, setUserPreferences] = useState<TLUserPreferences>({
     id: "user-" + Math.random(),
     name: "Guest",
-    color: "palevioletred",
   });
   return (
     <DigitalBoard
@@ -19,6 +18,7 @@ const CanvasPage = () => {
       editorRef={editorRef}
       userPreferences={userPreferences}
       setUserPreferences={setUserPreferences}
+      isGuest={true}
     />
   );
 };

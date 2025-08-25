@@ -547,7 +547,7 @@ export default function Chat() {
           </div>
         </TabsContent>
         <TabsContent value="canvas">
-          <CanvasComponent caseId={ongoingCaseId} />
+          <CanvasComponent caseId={ongoingCaseId} caseName={ongoingCaseName} />
         </TabsContent>
       </Tabs>
     </div>
