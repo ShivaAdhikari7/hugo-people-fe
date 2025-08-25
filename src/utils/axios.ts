@@ -70,7 +70,9 @@ axiosInstance.interceptors.response.use(
         window.location.href = "/login";
       }
     }
-
+    if (error.response.status === 409) {
+      return Promise.resolve(error.response);
+    }
     return Promise.reject(error);
   }
 );
