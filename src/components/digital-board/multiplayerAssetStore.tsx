@@ -7,7 +7,7 @@ export const multiplayerAssetStore: TLAssetStore = {
     // ...create a unique name & URL...
     const id = uniqueId();
     const objectName = `${id}-${file.name}`.replace(/[^a-zA-Z0-9.]/g, "-");
-    const url = `/api/uploads/${objectName}`;
+    const url = `https://hugo-tldraw-collaboration.animesh-f43.workers.dev/api/uploads/${objectName}`;
 
     // ...POST it to out worker to upload it...
     const response = await fetch(url, {

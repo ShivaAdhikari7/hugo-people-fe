@@ -28,7 +28,11 @@ export async function getBookmarkPreview({
 
   try {
     // try to fetch the preview data from the server
-    const response = await fetch(`/api/unfurl?url=${encodeURIComponent(url)}`);
+    const response = await fetch(
+      `https://hugo-tldraw-collaboration.animesh-f43.workers.dev/api/unfurl?url=${encodeURIComponent(
+        url
+      )}`
+    );
     const data = await response.json();
 
     // fill in our asset with whatever info we found
