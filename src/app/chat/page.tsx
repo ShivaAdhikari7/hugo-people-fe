@@ -37,6 +37,7 @@ export default function Chat() {
   const [userSelectedCategory, setUserSelectedCategory] = useState(false);
   const [chatStarted, setChatStarted] = useState(false);
   const initChat = useRef(false);
+  const lastQuestionIdRef = useRef<number | null>(null);
 
   const placeholderRef = useRef<HTMLDivElement | null>(null);
 
@@ -53,6 +54,7 @@ export default function Chat() {
     category: string;
     isContextSwitch?: boolean;
     switch_category_context?: boolean;
+    question_id?: number | null;
   }
   type MutationResponse =
     | {
@@ -61,6 +63,7 @@ export default function Chat() {
           text: string;
           category: string;
           type: string;
+          question_id: number;
         };
         success: string;
       }
@@ -74,11 +77,13 @@ export default function Chat() {
       recentQuestion,
       category,
       isContextSwitch = false,
+      question_id,
     }: {
       message?: string;
       recentQuestion?: string;
       category: string;
       isContextSwitch?: boolean;
+      question_id?: number | null;
     }) => {
       let payload: Payload;
 
@@ -98,6 +103,7 @@ export default function Chat() {
           question: recentQuestion,
           user_input: message,
           category: category,
+          question_id,
         };
 
         if (userSelectedCategory) {
@@ -199,6 +205,7 @@ export default function Chat() {
           message,
           recentQuestion: recentQuestion || undefined,
           category: selectedCategory,
+          question_id: lastQuestionIdRef?.current,
         });
         if (!response) {
           throw new Error("Feil ved sending av melding");
@@ -210,6 +217,7 @@ export default function Chat() {
         const newQuestion = data.question;
         const text = data.text;
         const category = data.category;
+        lastQuestionIdRef.current = data.question_id;
 
         setQuestion([...question, newQuestion]);
         setSelectedCategory(category);
