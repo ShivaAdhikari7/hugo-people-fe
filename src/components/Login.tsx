@@ -6,7 +6,13 @@ import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { setCookie } from "../utils/cookieUtils";
 import axiosInstance from "@/utils/axios";
-import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
+import { useGoogleLogin } from "@react-oauth/google";
+import { googleLogin } from "@/app/api/googleLogin";
+import { useMutation } from "@tanstack/react-query";
+import { toast } from "sonner";
+import googleIcon from "../assets/google-icon.png";
+import Image from "next/image";
+
 interface FormData {
   email: string;
   password: string;
@@ -68,87 +74,119 @@ export const LoginForm = ({
     }
   };
 
+  const googleLoginMutation = useMutation({
+    mutationFn: googleLogin,
+    onSuccess: (responseData) => {
+      setCookie("access_token", responseData.access_token);
+      setCookie("refresh_token", responseData.refresh_token);
+      onLoginSuccess();
+    },
+    onError: () => {
+      toast.error("Failed to login using google");
+    },
+  });
+
+  const loginWithGoogle = useGoogleLogin({
+    onSuccess: (tokenResponse) => {
+      googleLoginMutation.mutate({
+        code: tokenResponse.code,
+        redirect_uri: window.location.origin,
+      });
+    },
+    onError: () => {
+      console.log("Login Failed");
+    },
+    flow: "auth-code",
+  });
   return (
-    <GoogleOAuthProvider clientId="<your_client_id>">
-      <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
-        <div className="flex items-center justify-start w-full">
-          <Button variant="ghost" onClick={onBack} size="sm">
-            <ChevronLeft className="h-6 w-6" />
-            Tilbake
-          </Button>
-        </div>
-        <div className="space-y-2 w-full">
-          <div className="text-xl font-bold text-left text-primary">
-            Kom i gang ved å logge på
-          </div>
-          <div className=" text-sm text-left font-light">
-            Skriv inn din epost-adresse og passord for å fortsette
-          </div>
-        </div>
-        <GoogleLogin
-          onSuccess={(credentialResponse) => {
-            console.log(credentialResponse);
-          }}
-          onError={() => {
-            console.log("Login Failed");
-          }}
-        />
-
-        <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-6">
-          {error && <p className="text-red-500 mb-4">{error}</p>}
-          <div className="mb-4">
-            <label htmlFor="email" className="sr-only">
-              e-post
-            </label>
-            <Input
-              type="email"
-              id="email"
-              {...register("email", { required: "E-post er påkrevd" })}
-              placeholder="Skriv inn din e-post"
-              className={`w-full p-4 border-none rounded-xl ${
-                errors.email
-                  ? "border-red-500 ring-1 ring-red-500"
-                  : "border-gray-300"
-              }`}
-            />
-            {errors.email && (
-              <p className="text-red-500 text-sm mt-1">
-                {errors.email.message as string}
-              </p>
-            )}
-          </div>
-
-          <div className="mb-4">
-            <label htmlFor="password" className="sr-only">
-              passord
-            </label>
-            <Input
-              type="password"
-              id="password"
-              {...register("password", { required: "Passord er påkrevd" })}
-              placeholder="Skriv inn ditt passord"
-              className={`w-full p-4 border-none rounded-xl ${
-                errors.password
-                  ? "border-red-500 ring-1 ring-red-500"
-                  : "border-gray-300"
-              }`}
-            />
-            {errors.password && (
-              <p className="text-red-500 text-sm mt-1">
-                {errors.password.message as string}
-              </p>
-            )}
-          </div>
-
-          <Button
-            type="submit"
-            className="w-full rounded-xl"
-            disabled={isLoading}
-          >
-            {isLoading ? "Logger inn..." : "Logg på"}
-          </Button>
-        </form>
+    <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
+      <div className="flex items-center justify-start w-full">
+        <Button variant="ghost" onClick={onBack} size="sm">
+          <ChevronLeft className="h-6 w-6" />
+          Tilbake
+        </Button>
       </div>
-    </GoogleOAuthProvider>
+      <div className="space-y-2 w-full">
+        <div className="text-xl font-bold text-left text-primary">
+          Kom i gang ved å logge på
+        </div>
+        <div className=" text-sm text-left font-light">
+          Skriv inn din epost-adresse og passord for å fortsette
+        </div>
+      </div>
+      <Button
+        className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white flex gap-2"
+        onClick={() => loginWithGoogle()}
+      >
+        <Image
+          src={googleIcon}
+          alt="Create Use Case"
+          objectFit="contain"
+          className="h-5 w-5"
+        />
+        Fortsett med Google
+      </Button>
+
+      <div className="relative flex items-center py-1 w-full">
+        <div className="flex-grow border-t border-gray-300"></div>
+        <span className="flex-shrink mx-2 text-gray-500">or</span>
+        <div className="flex-grow border-t border-gray-300"></div>
+      </div>
+
+      <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-6">
+        {error && <p className="text-red-500 mb-4">{error}</p>}
+        <div className="mb-4">
+          <label htmlFor="email" className="sr-only">
+            e-post
+          </label>
+          <Input
+            type="email"
+            id="email"
+            {...register("email", { required: "E-post er påkrevd" })}
+            placeholder="Skriv inn din e-post"
+            className={`w-full p-4 border-none rounded-xl ${
+              errors.email
+                ? "border-red-500 ring-1 ring-red-500"
+                : "border-gray-300"
+            }`}
+          />
+          {errors.email && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.email.message as string}
+            </p>
+          )}
+        </div>
+
+        <div className="mb-4">
+          <label htmlFor="password" className="sr-only">
+            passord
+          </label>
+          <Input
+            type="password"
+            id="password"
+            {...register("password", { required: "Passord er påkrevd" })}
+            placeholder="Skriv inn ditt passord"
+            className={`w-full p-4 border-none rounded-xl ${
+              errors.password
+                ? "border-red-500 ring-1 ring-red-500"
+                : "border-gray-300"
+            }`}
+          />
+          {errors.password && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.password.message as string}
+            </p>
+          )}
+        </div>
+
+        <Button
+          type="submit"
+          className="w-full rounded-xl"
+          disabled={isLoading}
+        >
+          {isLoading ? "Logger inn..." : "Logg på"}
+        </Button>
+      </form>
+    </div>
   );
 };
