@@ -11,6 +11,9 @@ import { googleLogin } from "@/app/api/googleLogin";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import googleIcon from "../assets/google-icon.png";
+import linkedinIcon from "../assets/linkedin-icon.png";
+import appleIcon from "../assets/apple-icon.png";
+
 import Image from "next/image";
 
 interface FormData {
@@ -114,19 +117,44 @@ export const LoginForm = ({
           Skriv inn din epost-adresse og passord for å fortsette
         </div>
       </div>
-      <Button
-        className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white flex gap-2"
-        onClick={() => loginWithGoogle()}
-      >
-        <Image
-          src={googleIcon}
-          alt="Create Use Case"
-          objectFit="contain"
-          className="h-5 w-5"
-        />
-        Fortsett med Google
-      </Button>
-
+      <div className="w-full flex flex-col gap-2">
+        <Button
+          className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white flex gap-2"
+          onClick={() => loginWithGoogle()}
+        >
+          <Image
+            src={googleIcon}
+            alt="google"
+            objectFit="contain"
+            className="h-5 w-5"
+          />
+          <span className="w-36">Fortsett med Google</span>
+        </Button>
+        <Button
+          className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white flex gap-2"
+          onClick={() => loginWithGoogle()}
+        >
+          <Image
+            src={appleIcon}
+            alt="apple"
+            objectFit="contain"
+            className="h-5 w-5"
+          />
+          <span className="w-36">Fortsett med Apple</span>
+        </Button>
+        <Button
+          className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white flex gap-2"
+          onClick={() => loginWithGoogle()}
+        >
+          <Image
+            src={linkedinIcon}
+            alt="linkedin"
+            objectFit="contain"
+            className="h-5 w-5"
+          />
+          <span className="w-36">Fortsett med LinkedIn</span>
+        </Button>
+      </div>
       <div className="relative flex items-center py-1 w-full">
         <div className="flex-grow border-t border-gray-300"></div>
         <span className="flex-shrink mx-2 text-gray-500">or</span>
