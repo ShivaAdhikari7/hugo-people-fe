@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useCallback, useEffect } from "react";
 import { setCookie, getCookie } from "../utils/cookieUtils";
-import hugo from "../assets/hugo.png";
+import hugo from "../assets/hugo-welcome.png";
 
 import Image from "next/image";
 import { Ellipsis } from "lucide-react";
@@ -49,16 +49,16 @@ export default function Page() {
 
   return (
     <>
-      <div className="flex flex-col items-center max-w-md mx-auto text-center h-screen space-y-6 bg-[#E8FBFF] relative ">
+      <div className="flex flex-col items-center max-w-md mx-auto text-center h-screen space-y-6 relative ">
         {/* Main Content */}
-        <div className="bg-[#E8FBFF] h-1/3  mt-16 p-4">
+        <div className="h-1/3  mt-10 p-4">
           <Image
             src={hugo}
             alt="hugo logo"
             className="h-48 w-48 sm:size-full"
           />
         </div>
-        <div className="flex flex-col space-y-2 h-2/3 sm:h-2/2 bg-white p-4 pt-16 justify-between items-center pb-12">
+        <div className="flex flex-col space-y-2 h-2/3 sm:h-2/2 bg-white p-4 pt-8 gap-2 items-center pb-12">
           <div className="text-2xl font-bold text-primary">
             Hei - jeg heter Hugo
           </div>

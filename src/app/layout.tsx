@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Questrial } from "next/font/google";
 import "./globals.css";
@@ -18,6 +18,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const [queryClient] = useState(() => new QueryClient());
+  useEffect(() => {
+    document.title = "Hugo Assist";
+  }, []);
 
   return (
     <html lang="en" className={questrial.className}>
