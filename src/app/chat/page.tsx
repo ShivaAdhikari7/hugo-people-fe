@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import ChatInput from "@/components/ui/chat-input";
@@ -38,6 +38,11 @@ export default function Chat() {
   const [chatStarted, setChatStarted] = useState(false);
   const initChat = useRef(false);
   const lastQuestionIdRef = useRef<number | null>(null);
+  const lastSentRequestRef = useRef<{
+    message: string | null;
+    recentQuestion: string | null;
+  } | null>(null);
+  const [showRetry, setShowRetry] = useState<boolean>(false);
 
   const placeholderRef = useRef<HTMLDivElement | null>(null);
 
@@ -201,6 +206,7 @@ export default function Chat() {
   const getMessageResponse = useCallback(
     async (message: string, recentQuestion?: string | null) => {
       try {
+        setShowRetry(false);
         const response = await startTalkingMutation.mutateAsync({
           message,
           recentQuestion: recentQuestion || undefined,
@@ -228,6 +234,7 @@ export default function Chat() {
         ]);
       } catch (error) {
         console.error(error);
+        setShowRetry(true);
       }
     },
     [
@@ -245,7 +252,7 @@ export default function Chat() {
     setChatStarted(true);
     const recentQuestion =
       question.length > 0 ? question[question.length - 1] : null;
-
+    lastSentRequestRef.current = { message, recentQuestion };
     getMessageResponse(message, recentQuestion);
   };
 
@@ -478,7 +485,23 @@ export default function Chat() {
             )}
           </AnimatePresence>
         </div>
-
+        {showRetry && (
+          <div className=" absolute bottom-24 flex gap-4 items-center bg-red-50 text-red-500 px-6 py-4 border-1 border-red-500 rounded-lg">
+            Oj, der datt jeg ut litt..{" "}
+            <Button
+              className="gap-2 text-black "
+              variant="outline"
+              onClick={() =>
+                getMessageResponse(
+                  lastSentRequestRef.current?.message || "",
+                  lastSentRequestRef.current?.recentQuestion
+                )
+              }
+            >
+              <RotateCcw className="w-5 h-5" /> Prøv på nytt
+            </Button>
+          </div>
+        )}
         <div className="mt-auto mb-4 w-full">
           <ChatInput
             onSendMessage={handleSendMessage}
