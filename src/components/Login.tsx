@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { ChevronLeft } from "lucide-react";
 import { Input } from "./ui/input";
@@ -15,6 +15,8 @@ import linkedinIcon from "../assets/linkedin-icon.png";
 import appleIcon from "../assets/apple-icon.png";
 
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import { linkedinLogin } from "@/app/api/linkedinLogin";
 
 interface FormData {
   email: string;
@@ -41,6 +43,10 @@ export const LoginForm = ({
   });
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const searchParams = useSearchParams()
+
+  const linkedinLoginCode = searchParams.get('code')
+
 
   const onSubmit = async (data: FormData) => {
     setError("");
@@ -89,6 +95,17 @@ export const LoginForm = ({
       toast.error("Failed to login using google");
     },
   });
+  const linkedInLoginMutation = useMutation({
+    mutationFn: linkedinLogin,
+    onSuccess: (responseData) => {
+      setCookie("access_token", responseData.access_token);
+      setCookie("refresh_token", responseData.refresh_token);
+      onLoginSuccess();
+    },
+    onError: () => {
+      toast.error("Failed to login using linkedin");
+    },
+  })
 
   const loginWithGoogle = useGoogleLogin({
     onSuccess: (tokenResponse) => {
@@ -104,10 +121,17 @@ export const LoginForm = ({
   });
 
   const loginWithLinkedin = () => {
-    const redirectUri = window.location.origin
-    const linkedinRedirectUrl = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${linkedinClient}&state=123sfsf&redirect_uri=${redirectUri}&scope=r_liteprofile,r_emailaddress`
+    const redirectUri = `${window.location.origin}/login`
+    const linkedinRedirectUrl = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${linkedinClient}&redirect_uri=${redirectUri}&scope=email,openid,profile`
     window.location.href = linkedinRedirectUrl
   }
+
+  useEffect(() => {
+    if (linkedinLoginCode) {
+      linkedInLoginMutation.mutate({ code: linkedinLoginCode, redirect_uri: `${window.location.origin}/login` })
+    }
+
+  }, [])
 
   return (
     <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
