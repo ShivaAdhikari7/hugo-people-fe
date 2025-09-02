@@ -20,6 +20,7 @@ interface FormData {
   email: string;
   password: string;
 }
+const linkedinClient = process.env.NEXT_PUBLIC_LINKEDIN_CLIENT_ID || "";
 
 export const LoginForm = ({
   onLoginSuccess,
@@ -52,12 +53,12 @@ export const LoginForm = ({
 
       const responseData = response.data as
         | {
-            access_token: string;
-            refresh_token: string;
-          }
+          access_token: string;
+          refresh_token: string;
+        }
         | {
-            error: string;
-          };
+          error: string;
+        };
       if (response.status === 200 && "access_token" in responseData) {
         setCookie("access_token", responseData.access_token);
         setCookie("refresh_token", responseData.refresh_token);
@@ -101,6 +102,13 @@ export const LoginForm = ({
     },
     flow: "auth-code",
   });
+
+  const loginWithLinkedin = () => {
+    const redirectUri = window.location.origin
+    const linkedinRedirectUrl = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${linkedinClient}&state=123sfsf&redirect_uri=${redirectUri}&scope=r_liteprofile,r_emailaddress`
+    window.location.href = linkedinRedirectUrl
+  }
+
   return (
     <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
       <div className="flex items-center justify-start w-full">
@@ -144,7 +152,7 @@ export const LoginForm = ({
         </Button>
         <Button
           className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white flex gap-2"
-          onClick={() => loginWithGoogle()}
+          onClick={() => loginWithLinkedin()}
         >
           <Image
             src={linkedinIcon}
@@ -172,11 +180,10 @@ export const LoginForm = ({
             id="email"
             {...register("email", { required: "E-post er påkrevd" })}
             placeholder="Skriv inn din e-post"
-            className={`w-full p-4 border-none rounded-xl ${
-              errors.email
-                ? "border-red-500 ring-1 ring-red-500"
-                : "border-gray-300"
-            }`}
+            className={`w-full p-4 border-none rounded-xl ${errors.email
+              ? "border-red-500 ring-1 ring-red-500"
+              : "border-gray-300"
+              }`}
           />
           {errors.email && (
             <p className="text-red-500 text-sm mt-1">
@@ -194,11 +201,10 @@ export const LoginForm = ({
             id="password"
             {...register("password", { required: "Passord er påkrevd" })}
             placeholder="Skriv inn ditt passord"
-            className={`w-full p-4 border-none rounded-xl ${
-              errors.password
-                ? "border-red-500 ring-1 ring-red-500"
-                : "border-gray-300"
-            }`}
+            className={`w-full p-4 border-none rounded-xl ${errors.password
+              ? "border-red-500 ring-1 ring-red-500"
+              : "border-gray-300"
+              }`}
           />
           {errors.password && (
             <p className="text-red-500 text-sm mt-1">
