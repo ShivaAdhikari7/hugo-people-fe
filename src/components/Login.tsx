@@ -7,13 +7,18 @@ import { Button } from "./ui/button";
 import { setCookie } from "../utils/cookieUtils";
 import axiosInstance from "@/utils/axios";
 import { useGoogleLogin } from "@react-oauth/google";
-import { googleLogin } from "@/app/api/googleLogin";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
+
 import googleIcon from "../assets/google-icon.png";
 import linkedinIcon from "../assets/linkedin-icon.png";
 import appleIcon from "../assets/apple-icon.png";
 
+import { googleLogin } from "@/app/api/googleLogin";
+import { appleLogin } from "@/app/api/appleLogin";
+import { linkedinLogin } from "@/app/api/linkedinLogin";
+
+import AppleSignin from 'react-apple-signin-auth';
 import Image from "next/image";
 
 interface FormData {
@@ -89,6 +94,30 @@ export const LoginForm = ({
     },
   });
 
+  const appleLoginMutation = useMutation({
+    mutationFn: appleLogin,
+    onSuccess: (responseData) => {
+      setCookie("access_token", responseData.access_token);
+      setCookie("refresh_token", responseData.refresh_token);
+      onLoginSuccess();
+    },
+    onError: () => {
+      toast.error("Failed to login using Apple");
+    },
+  });
+
+  const linkedinLoginMutation = useMutation({
+    mutationFn: linkedinLogin,
+    onSuccess: (responseData) => {
+      setCookie("access_token", responseData.access_token);
+      setCookie("refresh_token", responseData.refresh_token);
+      onLoginSuccess();
+    },
+    onError: () => {
+      toast.error("Failed to login using LinkedIn");
+    },
+  });
+
   const loginWithGoogle = useGoogleLogin({
     onSuccess: (tokenResponse) => {
       googleLoginMutation.mutate({
@@ -97,10 +126,17 @@ export const LoginForm = ({
       });
     },
     onError: () => {
-      console.log("Login Failed");
+      console.log("Google Login Failed");
+      toast.error("Google login failed");
     },
     flow: "auth-code",
   });
+
+  const handleLinkedInLogin = () => {
+    console.log("LinkedIn login not implemented yet");
+    toast.error("LinkedIn login not implemented yet");
+  };
+
   return (
     <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
       <div className="flex items-center justify-start w-full">
@@ -121,6 +157,7 @@ export const LoginForm = ({
         <Button
           className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white flex gap-2"
           onClick={() => loginWithGoogle()}
+          disabled={googleLoginMutation.isPending}
         >
           <Image
             src={googleIcon}
@@ -128,23 +165,68 @@ export const LoginForm = ({
             objectFit="contain"
             className="h-5 w-5"
           />
-          <span className="w-36">Fortsett med Google</span>
+          <span className="w-36">
+            {googleLoginMutation.isPending ? "Logging in..." : "Fortsett med Google"}
+          </span>
         </Button>
+
         <Button
-          className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white flex gap-2"
-          onClick={() => loginWithGoogle()}
+          className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white p-0"
+          disabled={appleLoginMutation.isPending}
         >
-          <Image
-            src={appleIcon}
-            alt="apple"
-            objectFit="contain"
-            className="h-5 w-5"
+          <AppleSignin
+            authOptions={{
+              clientId: process.env.NEXT_PUBLIC_APPLE_CLIENT_ID || "",
+              scope: "email name",
+              redirectURI: window.location.origin,
+              state: "apple-login-state",
+              usePopup: true,
+            }}
+            uiType="light"
+            className="apple-auth-btn w-full"
+            onSuccess={(response: any) => {
+              console.log("Apple login success:", response);
+              const authCode = response.authorization?.code || response.code;
+              if (authCode) {
+                appleLoginMutation.mutate({
+                  code: authCode,
+                  redirect_uri: typeof window !== 'undefined' ? window.location.origin : "",
+                });
+              } else {
+                console.error("No authorization code received:", response);
+                toast.error("Apple login failed - no authorization code");
+              }
+            }}
+            onError={(error: any) => {
+              console.error("Apple login error:", error);
+              toast.error("Failed to login using Apple");
+            }}
+            render={(props: any) => (
+              <div 
+                {...props} 
+                className="flex gap-2 items-center justify-center w-full p-2 cursor-pointer"
+                style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}
+              >
+                <Image
+                  src={appleIcon}
+                  alt="apple"
+                  className="h-5 w-5"
+                  width={20}
+                  height={20}
+                />
+                <span className="w-36">
+                  {appleLoginMutation.isPending ? "Logging in..." : "Fortsett med Apple"}
+                </span>
+              </div>
+            )}
           />
-          <span className="w-36">Fortsett med Apple</span>
         </Button>
+
+        {/* LinkedIn Login Button */}
         <Button
           className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white flex gap-2"
-          onClick={() => loginWithGoogle()}
+          onClick={handleLinkedInLogin}
+          disabled={linkedinLoginMutation.isPending}
         >
           <Image
             src={linkedinIcon}
@@ -152,9 +234,12 @@ export const LoginForm = ({
             objectFit="contain"
             className="h-5 w-5"
           />
-          <span className="w-36">Fortsett med LinkedIn</span>
+          <span className="w-36">
+            {linkedinLoginMutation.isPending ? "Logging in..." : "Fortsett med LinkedIn"}
+          </span>
         </Button>
       </div>
+
       <div className="relative flex items-center py-1 w-full">
         <div className="flex-grow border-t border-gray-300"></div>
         <span className="flex-shrink mx-2 text-gray-500">or</span>
