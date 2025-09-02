@@ -6,7 +6,7 @@ import Image from "next/image";
 import { getCookie } from "@/utils/cookieUtils";
 import { useState } from "react";
 import {
-  ChevronLeft,
+  // ChevronLeft,
   // DownloadIcon,
   // LoaderCircleIcon,
   Printer,
