@@ -6,7 +6,7 @@ import Image from "next/image";
 import { getCookie } from "@/utils/cookieUtils";
 import { useState } from "react";
 import {
-  ChevronLeft,
+  // ChevronLeft,
   // DownloadIcon,
   // LoaderCircleIcon,
   Printer,
@@ -111,8 +111,8 @@ export default function CompanyReport() {
 
   return (
     <div className="p-4 md:p-8 md:mt-16 max-w-5xl mx-auto font-thin ">
-      <div className="flex justify-between items-center w-full">
-        <Button
+      <div className="flex items-center w-full">
+        {/* <Button
           variant="print"
           onClick={() =>
             window.open("https://www.hugoassist.no/chat-med-hugo", "_blank")
@@ -120,8 +120,8 @@ export default function CompanyReport() {
         >
           <ChevronLeft className="h-6 w-6" />
           Tilbake
-        </Button>
-        <div className="flex gap-2">
+        </Button> */}
+        <div className="flex gap-2 ms-auto">
           <Button size="icon" variant="print" onClick={() => window.print()}>
             <Printer className="h-6 w-6" />
           </Button>
