@@ -1,154 +1,39 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { ChevronLeft } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
-import { setCookie } from "../utils/cookieUtils";
-import axiosInstance from "@/utils/axios";
-import { useGoogleLogin } from "@react-oauth/google";
-import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import googleIcon from "../assets/google-icon.png";
 import linkedinIcon from "../assets/linkedin-icon.png";
 import appleIcon from "../assets/apple-icon.png";
-
-import { googleLogin } from "@/app/api/googleLogin";
-import { appleLogin } from "@/app/api/appleLogin";
-import { linkedinLogin } from "@/app/api/linkedinLogin";
-
 import AppleSignin from 'react-apple-signin-auth';
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { linkedinLogin } from "@/app/api/linkedinLogin";
+import useLogin, { LoginFormData } from "@/hooks/useLogin";
 
-interface FormData {
-  email: string;
-  password: string;
-}
 const linkedinClient = process.env.NEXT_PUBLIC_LINKEDIN_CLIENT_ID || "";
 
 export const LoginForm = ({
-  onLoginSuccess,
   onBack,
 }: {
-  onLoginSuccess: () => void;
   onBack: () => void;
 }) => {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormData>({
+  } = useForm<LoginFormData>({
     defaultValues: {
       email: "",
       password: "",
     },
   });
-  const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
   const searchParams = useSearchParams()
-
   const linkedinLoginCode = searchParams.get('code')
-
-
-  const onSubmit = async (data: FormData) => {
-    setError("");
-    setIsLoading(true);
-
-    try {
-      const response = await axiosInstance.post(`/api/login/`, data, {
-        withCredentials: true,
-      });
-
-      const responseData = response.data as
-        | {
-          access_token: string;
-          refresh_token: string;
-        }
-        | {
-          error: string;
-        };
-      if (response.status === 200 && "access_token" in responseData) {
-        setCookie("access_token", responseData.access_token);
-        setCookie("refresh_token", responseData.refresh_token);
-        onLoginSuccess();
-      } else {
-        setError(
-          "error" in responseData
-            ? responseData.error
-            : "Login failed. Please try again."
-        );
-      }
-    } catch (e) {
-      console.error(e);
-      setError("An unexpected error occurred. Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const googleLoginMutation = useMutation({
-    mutationFn: googleLogin,
-    onSuccess: (responseData) => {
-      setCookie("access_token", responseData.access_token);
-      setCookie("refresh_token", responseData.refresh_token);
-      onLoginSuccess();
-    },
-    onError: () => {
-      toast.error("Failed to login using google");
-    },
-  });
-  const linkedInLoginMutation = useMutation({
-    mutationFn: linkedinLogin,
-    onSuccess: (responseData) => {
-      setCookie("access_token", responseData.access_token);
-      setCookie("refresh_token", responseData.refresh_token);
-      onLoginSuccess();
-    },
-    onError: () => {
-      toast.error("Failed to login using linkedin");
-    },
-  })
-
-  const appleLoginMutation = useMutation({
-    mutationFn: appleLogin,
-    onSuccess: (responseData) => {
-      setCookie("access_token", responseData.access_token);
-      setCookie("refresh_token", responseData.refresh_token);
-      onLoginSuccess();
-    },
-    onError: () => {
-      toast.error("Failed to login using Apple");
-    },
-  });
-
-  const linkedinLoginMutation = useMutation({
-    mutationFn: linkedinLogin,
-    onSuccess: (responseData) => {
-      setCookie("access_token", responseData.access_token);
-      setCookie("refresh_token", responseData.refresh_token);
-      onLoginSuccess();
-    },
-    onError: () => {
-      toast.error("Failed to login using LinkedIn");
-    },
-  });
-
-  const loginWithGoogle = useGoogleLogin({
-    onSuccess: (tokenResponse) => {
-      googleLoginMutation.mutate({
-        code: tokenResponse.code,
-        redirect_uri: window.location.origin,
-      });
-    },
-    onError: () => {
-      console.log("Google Login Failed");
-      toast.error("Google login failed");
-    },
-    flow: "auth-code",
-  });
+  const { onLoginSubmit, loginLoading, loginError, appleLoginMutation, loginWithGoogle, linkedinLoginMutation, googleLoginMutation } = useLogin()
 
   const loginWithLinkedin = () => {
     const redirectUri = `${window.location.origin}/login`
@@ -158,10 +43,11 @@ export const LoginForm = ({
 
   useEffect(() => {
     if (linkedinLoginCode) {
-      linkedInLoginMutation.mutate({ code: linkedinLoginCode, redirect_uri: `${window.location.origin}/login` })
+      linkedinLoginMutation.mutateAsync({ code: linkedinLoginCode, redirect_uri: `${window.location.origin}/login` })
     }
-
   }, [])
+
+  const isOIDLoading = linkedinLoginMutation.isPending || appleLoginMutation.isPending || googleLoginMutation.isPending
 
   return (
     <div className="flex flex-col items-center max-w-md mx-auto p-4 text-center h-screen space-y-6 bg-white">
@@ -183,7 +69,7 @@ export const LoginForm = ({
         <Button
           className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white flex gap-2"
           onClick={() => loginWithGoogle()}
-          disabled={googleLoginMutation.isPending}
+          disabled={isOIDLoading}
         >
           <Image
             src={googleIcon}
@@ -198,20 +84,19 @@ export const LoginForm = ({
 
         <Button
           className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white p-0"
-          disabled={appleLoginMutation.isPending}
+          disabled={isOIDLoading}
         >
           <AppleSignin
             authOptions={{
               clientId: process.env.NEXT_PUBLIC_APPLE_CLIENT_ID || "",
               scope: "email name",
-              redirectURI: window.location.origin,
+              redirectURI: typeof window !== 'undefined' ? window.location.origin : "",
               state: "apple-login-state",
               usePopup: true,
             }}
             uiType="light"
             className="apple-auth-btn w-full"
             onSuccess={(response: any) => {
-              console.log("Apple login success:", response);
               const authCode = response.authorization?.code || response.code;
               if (authCode) {
                 appleLoginMutation.mutate({
@@ -248,10 +133,10 @@ export const LoginForm = ({
           />
         </Button>
 
-        {/* LinkedIn Login Button */}
         <Button
           className="w-full bg-white text-[#5292A7] border-[#5292A7] border-1 hover:bg-white flex gap-2"
           onClick={() => loginWithLinkedin()}
+          disabled={isOIDLoading}
         >
           <Image
             src={linkedinIcon}
@@ -271,8 +156,8 @@ export const LoginForm = ({
         <div className="flex-grow border-t border-gray-300"></div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-6">
-        {error && <p className="text-red-500 mb-4">{error}</p>}
+      <form onSubmit={handleSubmit(onLoginSubmit)} className="w-full space-y-6">
+        {loginError && <p className="text-red-500 mb-4">{loginError}</p>}
         <div className="mb-4">
           <label htmlFor="email" className="sr-only">
             e-post
@@ -318,9 +203,9 @@ export const LoginForm = ({
         <Button
           type="submit"
           className="w-full rounded-xl"
-          disabled={isLoading}
+          disabled={loginLoading || isOIDLoading}
         >
-          {isLoading ? "Logger inn..." : "Logg på"}
+          {loginLoading ? "Logger inn..." : "Logg på"}
         </Button>
       </form>
     </div>
