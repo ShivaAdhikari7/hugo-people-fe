@@ -4,11 +4,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Questrial } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "../components/ui/sonner";
+import { GoogleOAuthProvider } from "@react-oauth/google";
 const questrial = Questrial({
   weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
+const googleClient = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "";
 
 export default function RootLayout({
   children,
@@ -24,9 +26,11 @@ export default function RootLayout({
     <html lang="en" className={questrial.className}>
       <body>
         <QueryClientProvider client={queryClient}>
-          <div id="root" className="flex flex-col h-screen font-satoshi">
-            <div className="">{children}</div>
-          </div>
+          <GoogleOAuthProvider clientId={googleClient}>
+            <div id="root" className="flex flex-col h-screen font-satoshi">
+              <div className="">{children}</div>
+            </div>
+          </GoogleOAuthProvider>
           <Toaster />
         </QueryClientProvider>
       </body>
