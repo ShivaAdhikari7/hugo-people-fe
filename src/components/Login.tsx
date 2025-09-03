@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import googleIcon from "../assets/google-icon.png";
 import linkedinIcon from "../assets/linkedin-icon.png";
 import appleIcon from "../assets/apple-icon.png";
-import AppleSignin from 'react-apple-signin-auth';
+import AppleSignin, { AppleAuthResponse } from 'react-apple-signin-auth';
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import useLogin, { LoginFormData } from "@/hooks/useLogin";
@@ -96,8 +96,8 @@ export const LoginForm = ({
             }}
             uiType="light"
             className="apple-auth-btn w-full"
-            onSuccess={(response: any) => {
-              const authCode = response.authorization?.code || response.code;
+            onSuccess={(response: AppleAuthResponse) => {
+              const authCode = response?.authorization?.code
               if (authCode) {
                 appleLoginMutation.mutate({
                   code: authCode,
@@ -108,13 +108,12 @@ export const LoginForm = ({
                 toast.error("Apple login failed - no authorization code");
               }
             }}
-            onError={(error: any) => {
+            onError={(error: Error) => {
               console.error("Apple login error:", error);
               toast.error("Failed to login using Apple");
             }}
-            render={(props: any) => (
+            render={() => (
               <div
-                {...props}
                 className="flex gap-2 items-center justify-center w-full p-2 cursor-pointer"
                 style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}
               >
