@@ -112,8 +112,9 @@ export const LoginForm = ({
               console.error("Apple login error:", error);
               toast.error("Failed to login using Apple");
             }}
-            render={() => (
+            render={(props: { onClick: () => void }) => (
               <div
+                {...props}
                 className="flex gap-2 items-center justify-center w-full p-2 cursor-pointer"
                 style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}
               >
