@@ -60,7 +60,7 @@ const bmcShapeGenerator = (
   while (
     shapeAtPosition(
       shapes,
-      920 + 100 * generatedItems,
+      1120 + 100 * generatedItems,
       0 - 100 * generatedItems
     )
   ) {
