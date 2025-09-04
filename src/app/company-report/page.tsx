@@ -32,7 +32,7 @@ export default function CompanyReport() {
   const [caseId] = useState(getCookie("ongoingUseCaseId") || 0);
   const [caseName] = useState(getCookie("ongoingUseCase") || "");
   const { data, isPending, error } = useQuery<ReportResultType>({
-    queryKey: ["companyReport"],
+    queryKey: ["companyReport", caseId],
     queryFn: async () => {
       const data = await generateCompanyReport(Number(caseId));
       if (!data) {
@@ -49,7 +49,7 @@ export default function CompanyReport() {
     isPending: businessCanvasPending,
     error: businessCanvasError,
   } = useQuery<BusinessCanvasType>({
-    queryKey: ["businessCanvas"],
+    queryKey: ["businessCanvas", caseId],
     queryFn: async () => {
       const data = await generateBusinessCanvas(Number(caseId));
       if (!data) {
@@ -110,9 +110,9 @@ export default function CompanyReport() {
   const businessCanvas = businessCanvasData?.data.business_canvas;
 
   return (
-    <div className="p-4 md:p-8 md:mt-16 max-w-5xl mx-auto font-thin ">
+    <div className="p-4 md:p-6 md:mt-16 max-w-6xl mx-auto font-thin ">
       <div className="flex justify-between items-center w-full">
-        <Button
+        {/* <Button
           variant="print"
           onClick={() =>
             window.open("https://www.hugoassist.no/chat-med-hugo", "_blank")
@@ -120,8 +120,8 @@ export default function CompanyReport() {
         >
           <ChevronLeft className="h-6 w-6" />
           Tilbake
-        </Button>
-        <div className="flex gap-2">
+        </Button> */}
+        <div className="flex gap-2 ms-auto">
           <Button size="icon" variant="print" onClick={() => window.print()}>
             <Printer className="h-6 w-6" />
           </Button>

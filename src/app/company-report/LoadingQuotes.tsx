@@ -34,7 +34,7 @@ export default function LoadingQuotes() {
   }, []);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4">
+    <div className="flex flex-col items-center justify-center h-[93vh] p-4">
       <div className="flex flex-col items-center justify-center max-w-md w-full space-y-8 text-center">
         <Image src={hugo} alt="Hugo" width={100} height={100} />
         <h2 className="text-2xl font-semibold mb-8">
