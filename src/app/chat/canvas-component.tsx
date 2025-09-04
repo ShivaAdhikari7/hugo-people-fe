@@ -134,6 +134,19 @@ const bmcShapeGenerator = (
   shapesArray.push(dateText);
 
   entries.forEach(([title]) => {
+    const titleparser = () => {
+      switch (title) {
+        case "Partnere":
+          return "Nøkkelpartnere"
+        case "Verdiforslag":
+          return "Verdiløfte"
+        case "Bærekraftig effekt":
+          return "Bærekraftig påvirkning"
+        default:
+          return title
+
+      }
+    }
     const richText = {
       type: "doc",
       content: [
@@ -142,7 +155,7 @@ const bmcShapeGenerator = (
           attrs: { level: 3 },
           content: [{ type: "text", text: title }],
         },
-        toBulletList((bmcData?.[title] || []) as string[]),
+        toBulletList((bmcData?.[titleparser()] || []) as string[]),
       ],
     };
     const card: TLShape = {
