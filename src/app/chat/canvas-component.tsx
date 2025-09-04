@@ -15,17 +15,16 @@ import {
 import { getCookie } from "@/utils/cookieUtils";
 
 const bmcTemplateConstraints = {
-  Partnere: { height: 600, width: 400, x: 10, y: 50 },
-  Nøkkelaktiviteter: { height: 300, width: 400, x: 410, y: 50 },
-  Nøkkelressurser: { height: 300, width: 400, x: 410, y: 350 },
-  Verdiforslag: { height: 350, width: 400, x: 810, y: 50 },
-  "Bærekraftig effekt": { height: 250, width: 400, x: 810, y: 400 },
-  Kunderelasjoner: { height: 300, width: 400, x: 1210, y: 50 },
-  Kanaler: { height: 300, width: 400, x: 1210, y: 350 },
-  Kundesegmenter: { height: 900, width: 400, x: 1610, y: 50 },
-
-  Kostnadsstruktur: { height: 300, width: 800, x: 10, y: 650 },
-  Inntektsstrømmer: { height: 300, width: 800, x: 810, y: 650 },
+  Partnere: { height: 800, width: 500, x: 10, y: 50 },
+  Nøkkelaktiviteter: { height: 400, width: 500, x: 510, y: 50 },
+  Nøkkelressurser: { height: 400, width: 500, x: 510, y: 450 },
+  Verdiforslag: { height: 450, width: 500, x: 1010, y: 50 },
+  "Bærekraftig effekt": { height: 350, width: 500, x: 1010, y: 500 },
+  Kunderelasjoner: { height: 400, width: 500, x: 1510, y: 50 },
+  Kanaler: { height: 400, width: 500, x: 1510, y: 450 },
+  Kundesegmenter: { height: 1200, width: 500, x: 2010, y: 50 },
+  Kostnadsstruktur: { height: 400, width: 1000, x: 10, y: 850 },
+  Inntektsstrømmer: { height: 400, width: 1000, x: 1010, y: 850 },
 };
 
 const toBulletList = (items: string[]) => ({
@@ -83,8 +82,8 @@ const bmcShapeGenerator = (
     opacity: 1,
     isLocked: false,
     props: {
-      w: 2068,
-      h: 1028,
+      w: 2568,
+      h: 1328,
       geo: "rectangle",
       fill: "solid",
       color: "white",
@@ -96,7 +95,7 @@ const bmcShapeGenerator = (
   const titleShape: TLShape = {
     id: createShapeId(),
     type: "text",
-    x: 920 + 100 * generatedItems,
+    x: 1120 + 100 * generatedItems,
     y: 0 - 100 * generatedItems,
     rotation: 0,
     typeName: "shape",
@@ -117,7 +116,7 @@ const bmcShapeGenerator = (
     id: createShapeId(),
     type: "text",
     x: 10 + 100 * generatedItems,
-    y: 960 - 100 * generatedItems,
+    y: 1260 - 100 * generatedItems,
     rotation: 0,
     typeName: "shape",
     index: "" as IndexKey,
