@@ -33,14 +33,12 @@ function DigitalBoard({
     setUserPreferences,
   });
   const [copied, setCopied] = useState(false);
-  console.log("roomID", roomId);
   const store = useSync({
-    uri: `https://hugo-tldraw-collaboration.animesh-f43.workers.dev/api/connect/${roomId}`,
+    uri: `${process.env.NEXT_PUBLIC_TLDRAW_COLLABORATION_URL}/${roomId}`,
 
     assets: multiplayerAssetStore,
     userInfo: userPreferences,
   });
-  console.log(editorRef?.current?.getCamera());
 
   const handleCopy = async () => {
     const link = `${window.location.origin}/canvas?case=${roomId}`;
