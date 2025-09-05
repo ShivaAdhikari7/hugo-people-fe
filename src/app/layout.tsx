@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Questrial } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "../components/ui/sonner";
+import { Toaster } from "sonner";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 const questrial = Questrial({
   weight: "400",
@@ -31,7 +31,7 @@ export default function RootLayout({
               <div className="">{children}</div>
             </div>
           </GoogleOAuthProvider>
-          <Toaster />
+          <Toaster richColors />
         </QueryClientProvider>
       </body>
     </html>

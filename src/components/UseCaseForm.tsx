@@ -20,6 +20,7 @@ import { LogOut } from "lucide-react";
 import { CircleX } from "lucide-react";
 import { CUSTOMER_TYPE } from "@/utils/constants";
 import axiosInstance from "@/utils/axios";
+import { AxiosError } from "axios";
 interface UseCaseType {
   case_complete: boolean;
   completion_percent: number;
@@ -34,6 +35,11 @@ interface UseCaseType {
 
 interface FormData {
   useCaseInput: string;
+}
+
+interface ResponseData {
+  data: { id: number } & { [key: string]: unknown };
+  error?: string; // Make `error` optional in the response
 }
 
 function DropdownMenuComponent({ onBack }: { onBack: () => void }) {
@@ -120,10 +126,7 @@ export const UseCaseForm = ({
         name: data.useCaseInput,
         customer_type: CUSTOMER_TYPE,
       });
-      const responseData = response.data as {
-        data: { id: number } & { [key: string]: unknown };
-        error: string;
-      };
+      const responseData = response.data as ResponseData
       if (response.status === 201) {
         setUseCase(data.useCaseInput, responseData.data.id);
         reset();
@@ -133,8 +136,12 @@ export const UseCaseForm = ({
         throw new Error(responseData.error || "Failed to create use case");
       }
     } catch (e) {
-      console.error(e);
-      toast.error(e || "An unexpected error occurred. Please try again.")
+      const error = e as AxiosError<ResponseData>
+      if (error?.response?.data.error) {
+        toast.error(error.response.data.error);
+      } else {
+        toast.error("An unexpected error occurred. Please try again.");
+      }
     } finally {
       setIsCreating(false);
     }
