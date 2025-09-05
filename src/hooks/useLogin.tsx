@@ -65,7 +65,7 @@ const useLogin = () => {
     const appleLoginMutation = useMutation({
         mutationFn: appleLogin,
         onSuccess: (responseData) => {
-            handleLoginSuccess(responseData.access_token, responseData.refresh_token);
+            handleLoginSuccess(responseData.access_token, responseData.refresh_token, responseData.email);
 
         },
         onError: () => {
@@ -76,7 +76,7 @@ const useLogin = () => {
     const googleLoginMutation = useMutation({
         mutationFn: googleLogin,
         onSuccess: (responseData) => {
-            handleLoginSuccess(responseData.access_token, responseData.refresh_token);
+            handleLoginSuccess(responseData.access_token, responseData.refresh_token, responseData.email);
         },
         onError: () => {
             toast.error("Failed to login using Google. Please try again.");
@@ -86,7 +86,7 @@ const useLogin = () => {
     const linkedinLoginMutation = useMutation({
         mutationFn: linkedinLogin,
         onSuccess: (responseData) => {
-            handleLoginSuccess(responseData.access_token, responseData.refresh_token);
+            handleLoginSuccess(responseData.access_token, responseData.refresh_token, responseData.email);
         },
         onError: () => {
             toast.error("Failed to login using LinkedIn. Please try again.");

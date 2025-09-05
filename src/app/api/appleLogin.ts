@@ -4,6 +4,7 @@ interface AppleLoginResponse {
   success: string;
   refresh_token: string;
   access_token: string;
+  email: string
 }
 
 export async function appleLogin({
