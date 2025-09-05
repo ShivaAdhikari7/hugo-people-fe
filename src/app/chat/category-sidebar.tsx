@@ -192,7 +192,7 @@ export const CategorySidebar = ({
   };
   if (isPending) {
     return (
-      <div className="flex flex-col w-[150px] h-screen items-center space-y-2 bg-[#E8FBFF] p-2">
+      <div className="flex flex-col w-[150px] h-[93vh] items-center space-y-2 bg-[#E8FBFF] p-2">
         <div className="text-md text-left font-semibold text-primary py-4"></div>
         {Array.from({ length: 8 }).map((_, index) => (
           <SkeletonCard key={index} />
@@ -203,7 +203,7 @@ export const CategorySidebar = ({
 
   if (isError) {
     return (
-      <div className="flex flex-col w-[150px] h-screen items-center space-y-2 bg-[#E8FBFF] p-2">
+      <div className="flex flex-col w-[150px] h-[93vh] items-center space-y-2 bg-[#E8FBFF] p-2">
         <div className="text-md text-left font-semibold text-primary py-4">
           Error fetching category scores
         </div>
@@ -215,7 +215,7 @@ export const CategorySidebar = ({
   }
 
   return (
-    <div className="flex flex-col min-w-[150px] h-screen space-y-2 bg-[#E8FBFF]">
+    <div className="flex flex-col min-w-[150px] h-[93vh] space-y-2 bg-[#E8FBFF]">
       <div className="text-md text-left font-semibold text-primary py-4"></div>
       {Object.keys(categoryData?.category_groups || {}).map((categoryGroup) => (
         <CategoryCard
