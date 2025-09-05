@@ -19,9 +19,12 @@ const useLogin = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
 
-    const handleLoginSuccess = (accessToken: string, refresh_token: string) => {
+    const handleLoginSuccess = (accessToken: string, refresh_token: string, email?: string) => {
         setCookie("access_token", accessToken);
         setCookie("refresh_token", refresh_token);
+        if (email) {
+            setCookie("user_email", email);
+        }
         router.push("/use-cases");
     };
 
@@ -42,7 +45,7 @@ const useLogin = () => {
                     error: string;
                 };
             if (response.status === 200 && "access_token" in responseData) {
-                handleLoginSuccess(responseData.access_token, responseData.refresh_token);
+                handleLoginSuccess(responseData.access_token, responseData.refresh_token, data.email);
             } else {
                 setError(
                     "error" in responseData
@@ -62,7 +65,7 @@ const useLogin = () => {
     const appleLoginMutation = useMutation({
         mutationFn: appleLogin,
         onSuccess: (responseData) => {
-            handleLoginSuccess(responseData.access_token, responseData.refresh_token);
+            handleLoginSuccess(responseData.access_token, responseData.refresh_token, responseData.email);
 
         },
         onError: () => {
@@ -73,7 +76,7 @@ const useLogin = () => {
     const googleLoginMutation = useMutation({
         mutationFn: googleLogin,
         onSuccess: (responseData) => {
-            handleLoginSuccess(responseData.access_token, responseData.refresh_token);
+            handleLoginSuccess(responseData.access_token, responseData.refresh_token, responseData.email);
         },
         onError: () => {
             toast.error("Failed to login using Google. Please try again.");
@@ -83,7 +86,7 @@ const useLogin = () => {
     const linkedinLoginMutation = useMutation({
         mutationFn: linkedinLogin,
         onSuccess: (responseData) => {
-            handleLoginSuccess(responseData.access_token, responseData.refresh_token);
+            handleLoginSuccess(responseData.access_token, responseData.refresh_token, responseData.email);
         },
         onError: () => {
             toast.error("Failed to login using LinkedIn. Please try again.");
