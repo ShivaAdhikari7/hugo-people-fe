@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import ChatInput from "@/components/ui/chat-input";
@@ -40,6 +40,12 @@ export default function Chat() {
   const [userSelectedCategory, setUserSelectedCategory] = useState(false);
   const [chatStarted, setChatStarted] = useState(false);
   const initChat = useRef(false);
+  const lastQuestionIdRef = useRef<number | null>(null);
+  const lastSentRequestRef = useRef<{
+    message: string | null;
+    recentQuestion: string | null;
+  } | null>(null);
+  const [showRetry, setShowRetry] = useState<boolean>(false);
 
   const placeholderRef = useRef<HTMLDivElement | null>(null);
 
@@ -56,6 +62,7 @@ export default function Chat() {
     category: string;
     isContextSwitch?: boolean;
     switch_category_context?: boolean;
+    question_id?: number | null;
   }
   type MutationResponse =
     | {
@@ -64,6 +71,7 @@ export default function Chat() {
         text: string;
         category: string;
         type: string;
+        question_id: number;
       };
       success: string;
     }
@@ -77,11 +85,13 @@ export default function Chat() {
       recentQuestion,
       category,
       isContextSwitch = false,
+      question_id,
     }: {
       message?: string;
       recentQuestion?: string;
       category: string;
       isContextSwitch?: boolean;
+      question_id?: number | null;
     }) => {
       let payload: Payload;
 
@@ -101,6 +111,7 @@ export default function Chat() {
           question: recentQuestion,
           user_input: message,
           category: category,
+          question_id,
         };
 
         if (userSelectedCategory) {
@@ -198,10 +209,12 @@ export default function Chat() {
   const getMessageResponse = useCallback(
     async (message: string, recentQuestion?: string | null) => {
       try {
+        setShowRetry(false);
         const response = await startTalkingMutation.mutateAsync({
           message,
           recentQuestion: recentQuestion || undefined,
           category: selectedCategory,
+          question_id: lastQuestionIdRef?.current,
         });
         if (!response) {
           throw new Error("Feil ved sending av melding");
@@ -213,6 +226,7 @@ export default function Chat() {
         const newQuestion = data.question;
         const text = data.text;
         const category = data.category;
+        lastQuestionIdRef.current = data.question_id;
 
         setQuestion([...question, newQuestion]);
         setSelectedCategory(category);
@@ -223,6 +237,7 @@ export default function Chat() {
         ]);
       } catch (error) {
         console.error(error);
+        setShowRetry(true);
       }
     },
     [
@@ -240,7 +255,7 @@ export default function Chat() {
     setChatStarted(true);
     const recentQuestion =
       question.length > 0 ? question[question.length - 1] : null;
-
+    lastSentRequestRef.current = { message, recentQuestion };
     getMessageResponse(message, recentQuestion);
   };
 
@@ -438,60 +453,75 @@ export default function Chat() {
                   ))}
                 </AnimatePresence>
                 <AnimatePresence>
-                  {(startTalkingMutation.isPending ||
-                    messages.length === 0) && (
-                      <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        className="flex items-start mb-4"
-                      >
-                        <Image
-                          src={hugo}
-                          alt="hugo avatar"
-                          width={40}
-                          height={40}
-                          className="rounded-full flex-shrink-0"
-                        />
-                        <div className="flex flex-col">
-                          <div className="mx-2 p-3 max-w-full rounded-lg bg-gray-200">
-                            <div className="flex items-center space-x-2">
-                              <motion.div
-                                className="w-2 h-2 bg-gray-500 rounded-full"
-                                animate={{ y: [-3, 0, -3] }}
-                                transition={{
-                                  duration: 1,
-                                  repeat: Infinity,
-                                  ease: "easeInOut",
-                                }}
-                              />
-                              <motion.div
-                                className="w-2 h-2 bg-gray-500 rounded-full"
-                                animate={{ y: [-3, 0, -3] }}
-                                transition={{
-                                  duration: 1,
-                                  repeat: Infinity,
-                                  ease: "easeInOut",
-                                  delay: 0.2,
-                                }}
-                              />
-                              <motion.div
-                                className="w-2 h-2 bg-gray-500 rounded-full"
-                                animate={{ y: [-3, 0, -3] }}
-                                transition={{
-                                  duration: 1,
-                                  repeat: Infinity,
-                                  ease: "easeInOut",
-                                  delay: 0.4,
-                                }}
-                              />
-                            </div>
+                  {(startTalkingMutation.isPending || messages.length === 0) && (
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      className="flex items-start mb-4"
+                    >
+                      <Image
+                        src={hugo}
+                        alt="hugo avatar"
+                        width={40}
+                        height={40}
+                        className="rounded-full flex-shrink-0"
+                      />
+                      <div className="flex flex-col">
+                        <div className="mx-2 p-3 max-w-full rounded-lg bg-gray-200">
+                          <div className="flex items-center space-x-2">
+                            <motion.div
+                              className="w-2 h-2 bg-gray-500 rounded-full"
+                              animate={{ y: [-3, 0, -3] }}
+                              transition={{
+                                duration: 1,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                              }}
+                            />
+                            <motion.div
+                              className="w-2 h-2 bg-gray-500 rounded-full"
+                              animate={{ y: [-3, 0, -3] }}
+                              transition={{
+                                duration: 1,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                                delay: 0.2,
+                              }}
+                            />
+                            <motion.div
+                              className="w-2 h-2 bg-gray-500 rounded-full"
+                              animate={{ y: [-3, 0, -3] }}
+                              transition={{
+                                duration: 1,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                                delay: 0.4,
+                              }}
+                            />
                           </div>
                         </div>
-                      </motion.div>
-                    )}
+                      </div>
+                    </motion.div>
+                  )}
                 </AnimatePresence>
               </div>
-
+              {showRetry && (
+                <div className=" absolute bottom-24 flex gap-4 items-center bg-red-50 text-red-500 px-6 py-4 border-1 border-red-500 rounded-lg">
+                  Oj, der datt jeg ut litt..{" "}
+                  <Button
+                    className="gap-2 text-black "
+                    variant="outline"
+                    onClick={() =>
+                      getMessageResponse(
+                        lastSentRequestRef.current?.message || "",
+                        lastSentRequestRef.current?.recentQuestion
+                      )
+                    }
+                  >
+                    <RotateCcw className="w-5 h-5" /> Prøv på nytt
+                  </Button>
+                </div>
+              )}
               <div className="mt-auto mb-4 w-full">
                 <ChatInput
                   onSendMessage={handleSendMessage}
