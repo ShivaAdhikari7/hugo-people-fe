@@ -54,7 +54,7 @@ function DigitalBoard({
 
   return (
     <div className="relative">
-      {handleGenerateBMC && (
+      {store?.status === 'synced-remote' && handleGenerateBMC && (
         <>
           <Button
             className="absolute top-0 left-77 z-10 w-[160] h-[40px] rounded-tl-none rounded-tr-none transition-all transition-slowest ease"
