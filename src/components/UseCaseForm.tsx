@@ -57,7 +57,7 @@ function DropdownMenuComponent({ onBack }: { onBack: () => void }) {
           <Button
             // variant="ghost"
             className="bg-transparent text-black rounded-md hover:bg-transparent w-full flex items-center justify-start gap-2"
-            // onClick={() => setShowExistingUseCases(false)}
+          // onClick={() => setShowExistingUseCases(false)}
           >
             <CircleX className="text-black"></CircleX>
             Lukke
@@ -134,7 +134,7 @@ export const UseCaseForm = ({
       }
     } catch (e) {
       console.error(e);
-      throw new Error("An unexpected error occurred. Please try again.");
+      toast.error(e || "An unexpected error occurred. Please try again.")
     } finally {
       setIsCreating(false);
     }
@@ -244,9 +244,8 @@ export const UseCaseForm = ({
               required: "Brukstilfelleinput er påkrevd.",
             })}
             placeholder="Skriv inn bedriftsnavn"
-            className={`w-full p-4 border-none rounded-xl ${
-              errors.useCaseInput ? "border-red-500 ring-1 ring-red-500" : ""
-            }`}
+            className={`w-full p-4 border-none rounded-xl ${errors.useCaseInput ? "border-red-500 ring-1 ring-red-500" : ""
+              }`}
           />
           {errors.useCaseInput && (
             <p className="text-red-500 text-sm mt-1">

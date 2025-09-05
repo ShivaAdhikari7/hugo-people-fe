@@ -266,8 +266,17 @@ export default function Chat() {
 
   return (
     <div className="h-screen lg:max-w-[79%] mx-auto">
-      <Tabs defaultValue="hugo-chat" >
+      <Tabs defaultValue="hugo-chat" className="flex" >
         <TabsList className="w-full h-10 mt-2" >
+          <div className="flex items-center justify-between w-36">
+            <Button
+              variant="ghost"
+              onClick={handleBack}
+            >
+              <ChevronLeft className="h-6 w-6" />
+              Tilbake
+            </Button>
+          </div>
           <TabsTrigger
             value="hugo-chat"
             className="data-[state=active]:bg-primary data-[state=active]:!text-white cursor-pointer font-semibold"
@@ -300,24 +309,6 @@ export default function Chat() {
             />
             {/* max-w-[20rem] sm:max-w-fit min-w-[16rem] sm:min-w-[28rem] mx-auto */}
             <div className="flex flex-1 flex-col items-center  text-center h-[93vh] space-y-6 bg-white p-4">
-              <div className="flex items-center justify-between w-full">
-                <Button
-                  variant="ghost"
-                  className="flex justify-left pl-0"
-                  onClick={handleBack}
-                >
-                  <ChevronLeft className="h-6 w-6" />
-                  Tilbake
-                </Button>
-
-                {/* <div className="flex gap-2">
-                  <Button
-                    onClick={() => window.open("/company-report", "_blank")}
-                  >
-                    Lag evaluering
-                  </Button>
-                </div> */}
-              </div>
               <div className="space-y-2 w-full">
                 <div className="text-xl font-bold text-left text-secondary flex justify-between items-end">
                   <span className="text-xl text-primary">
