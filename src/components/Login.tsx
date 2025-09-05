@@ -62,7 +62,7 @@ export const LoginForm = ({
           Kom i gang ved å logge på
         </div>
         <div className=" text-sm text-left font-light">
-          Skriv inn din epost-adresse og passord for å fortsette
+          Skriv inn e-post og passord, eller logg inn med Google, Apple eller LinkedIn.
         </div>
       </div>
       <div className="w-full flex flex-col gap-2">

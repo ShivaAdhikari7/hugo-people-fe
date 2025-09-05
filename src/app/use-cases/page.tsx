@@ -31,6 +31,7 @@ export default function UseCasesPage() {
     removeCookie("access_token");
     removeCookie("refresh_token");
     removeCookie("privacyConsent");
+    removeCookie("email");
     router.push("/");
   };
 
