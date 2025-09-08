@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect } from "react";
 import { CategoryCard } from "./category-card";
 import { useQuery } from "@tanstack/react-query";
 import { CategoryData } from "@/types";
