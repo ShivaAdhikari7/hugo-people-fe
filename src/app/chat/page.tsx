@@ -46,8 +46,17 @@ export default function Chat() {
     recentQuestion: string | null;
   } | null>(null);
   const [showRetry, setShowRetry] = useState<boolean>(false);
+  const [currentTab, setCurrentTab] = useState('hugo-chat')
+  const isInitialMount = useRef(true);
+  const [selectedCategoryGroup, setSelectedCategoryGroup] = useState<
+    string | null
+  >(null);
+  const [categoryToGroup, setCategoryToGroup] = useState<Map<string, string>>(
+    new Map()
+  );
 
   const placeholderRef = useRef<HTMLDivElement | null>(null);
+
 
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
 
@@ -163,7 +172,7 @@ export default function Chat() {
     if (placeholderRef.current) {
       placeholderRef.current.scrollTop = placeholderRef.current.scrollHeight;
     }
-  }, [messages, startTalkingMutation.isPending]);
+  }, [messages, startTalkingMutation.isPending, currentTab]);
 
   useEffect(() => {
     const privacyConsent = getCookie("privacyConsent");
@@ -281,7 +290,7 @@ export default function Chat() {
 
   return (
     <div className="h-screen lg:max-w-[79%] mx-auto">
-      <Tabs defaultValue="hugo-chat" className="flex" >
+      <Tabs defaultValue="hugo-chat" className="flex" onValueChange={(tab) => setCurrentTab(tab)} >
         <TabsList className="w-full h-10 mt-2" >
           <div className="flex items-center justify-between w-36">
             <Button
@@ -321,6 +330,11 @@ export default function Chat() {
               token={loginToken}
               caseId={ongoingCaseId}
               caseName={ongoingCaseName}
+              isInitialMount={isInitialMount}
+              selectedCategoryGroup={selectedCategoryGroup}
+              setSelectedCategoryGroup={setSelectedCategoryGroup}
+              categoryToGroup={categoryToGroup}
+              setCategoryToGroup={setCategoryToGroup}
             />
             {/* max-w-[20rem] sm:max-w-fit min-w-[16rem] sm:min-w-[28rem] mx-auto */}
             <div className="flex flex-1 flex-col items-center  text-center h-[93vh] space-y-6 bg-white p-4">
@@ -330,14 +344,6 @@ export default function Chat() {
                     {ongoingCaseName}
                   </span>
                 </div>
-                {/* {messages.length === 0 && (
-            <div className="text-muted-foreground text-sm text-left font-light">
-              Hei, jeg er Hugo, din digitale assistent i Vekstveilederen! Først
-              skal vi samle inn viktig informasjon om bedriften din, så jeg kan
-              hjelpe deg med å bygge en sterk forretningsmodell. La oss starte –
-              jeg er her for å guide deg gjennom hele prosessen
-            </div>
-          )} */}
               </div>
               <div
                 ref={placeholderRef}
@@ -506,7 +512,7 @@ export default function Chat() {
                 </AnimatePresence>
               </div>
               {showRetry && (
-                <div className=" absolute bottom-24 flex gap-4 items-center bg-red-50 text-red-500 px-6 py-4 border-1 border-red-500 rounded-lg">
+                <div className=" absolute bottom-28 flex gap-4 items-center bg-red-50 text-red-500 px-6 py-4 border-1 border-red-500 rounded-lg">
                   Oj, der datt jeg ut litt..{" "}
                   <Button
                     className="gap-2 text-black "
@@ -576,6 +582,6 @@ export default function Chat() {
           <CanvasComponent caseId={ongoingCaseId} caseName={ongoingCaseName} />
         </TabsContent>
       </Tabs>
-    </div>
+    </div >
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect } from "react";
 import { CategoryCard } from "./category-card";
 import { useQuery } from "@tanstack/react-query";
 import { CategoryData } from "@/types";
@@ -21,6 +21,11 @@ export const CategorySidebar = ({
   token,
   caseName,
   caseId,
+  isInitialMount,
+  selectedCategoryGroup,
+  setSelectedCategoryGroup,
+  categoryToGroup,
+  setCategoryToGroup
 }: {
   setSelectedCategory: (category: string) => void;
   selectedCategory: string;
@@ -29,92 +34,13 @@ export const CategorySidebar = ({
   token: string;
   caseName: string;
   caseId: number;
+  isInitialMount: React.RefObject<boolean>
+  selectedCategoryGroup: string | null
+  setSelectedCategoryGroup: React.Dispatch<React.SetStateAction<string | null>>
+  categoryToGroup: Map<string, string>
+  setCategoryToGroup: React.Dispatch<React.SetStateAction<Map<string, string>>>
 }) => {
-  const isInitialMount = useRef(true);
-  const [selectedCategoryGroup, setSelectedCategoryGroup] = useState<
-    string | null
-  >(null);
-  const [categoryToGroup, setCategoryToGroup] = useState<Map<string, string>>(
-    new Map()
-  );
 
-  /*
-      {
-        "category_groups": {
-            "Visjon og mål": {
-                "categories": [
-                    {
-                        "category_name": "Visjon og mål",
-                        "completion_score": 0.0
-                    }
-                ],
-                "category_group_score": 0.0
-            },
-            "Kunde": {
-                "categories": [
-                    {
-                        "category_name": "Kundebehov",
-                        "completion_score": 75.0
-                    },
-                    {
-                        "category_name": "Kundevekst",
-                        "completion_score": 0.0
-                    }
-                ],
-                "category_group_score": 37.5
-            },
-            "Produkter og tjenester": {
-                "categories": [
-                    {
-                        "category_name": "Produkter og tjenester",
-                        "completion_score": 65.0
-                    }
-                ],
-                "category_group_score": 65.0
-            },
-            "Markedet": {
-                "categories": [
-                    {
-                        "category_name": "Markedet",
-                        "completion_score": 40.0
-                    }
-                ],
-                "category_group_score": 40.0
-            },
-            "Team og ressurser": {
-                "categories": [
-                    {
-                        "category_name": "Team og ressurser",
-                        "completion_score": 10.0
-                    }
-                ],
-                "category_group_score": 10.0
-            },
-            "Økonomi og Risiko": {
-                "categories": [
-                    {
-                        "category_name": "Økonomi",
-                        "completion_score": 35.0
-                    }
-                ],
-                "category_group_score": 35.0
-            },
-            "Risiko og vekst": {
-                "categories": [
-                    {
-                        "category_name": "Risiko og vekst",
-                        "completion_score": 15.0
-                    }
-                ],
-                "category_group_score": 15.0
-            }
-        },
-        "current_category": "Kundevekst",
-        "current_category_group": "Kunde"
-    }
-
-
-  */
 
   const {
     data: categoryData,
@@ -125,8 +51,7 @@ export const CategorySidebar = ({
     queryFn: async () => {
       const response = await axiosInstance.get(
         // Fix casename exist check
-        `/api/category_score/?case_id=${caseId}${
-          isInitialMount.current ? "&first_question=true" : ""
+        `/api/category_score/?case_id=${caseId}${isInitialMount.current ? "&first_question=true" : ""
         }`
       );
 
@@ -166,9 +91,9 @@ export const CategorySidebar = ({
     categoryData?.category_groups,
   ]);
 
-  useEffect(() => {
-    isInitialMount.current = true;
-  }, [caseName]);
+  // useEffect(() => {
+  //   isInitialMount.current = true;
+  // }, [caseName]);
 
   useEffect(() => {
     if (selectedCategory) {
