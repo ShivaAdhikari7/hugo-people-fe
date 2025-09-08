@@ -85,7 +85,6 @@ function DigitalBoard({
           <Button
             className="absolute top-0 left-119 z-10  w-[100px] h-[40px] rounded-tl-none rounded-tr-none transition-all transition-slowest ease"
             onClick={() => handleCopy()}
-            disabled={isBmcGenerating}
           >
             {copied ? (
               <div className="flex gap-1 items-center">
