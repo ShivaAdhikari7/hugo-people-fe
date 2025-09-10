@@ -32,6 +32,12 @@ interface UseCaseType {
   user: number;
 }
 
+interface UseCaseTypeResponse {
+  data: UseCaseType[];
+  success?: string;
+  error?: string;
+}
+
 interface FormData {
   useCaseInput: string;
 }
@@ -96,7 +102,8 @@ export const UseCaseForm = ({
       if (response.status !== 200) {
         throw new Error("Failed to fetch use cases");
       }
-      return response.data as UseCaseType[];
+      const useCaseResponse = response.data as UseCaseTypeResponse;
+      return useCaseResponse.data;
     },
     enabled: !!loginToken,
   });
