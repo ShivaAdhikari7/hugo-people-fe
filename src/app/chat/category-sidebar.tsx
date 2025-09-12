@@ -25,7 +25,8 @@ export const CategorySidebar = ({
   selectedCategoryGroup,
   setSelectedCategoryGroup,
   categoryToGroup,
-  setCategoryToGroup
+  setCategoryToGroup,
+  setThresholdCrossed,
 }: {
   setSelectedCategory: (category: string) => void;
   selectedCategory: string;
@@ -34,14 +35,13 @@ export const CategorySidebar = ({
   token: string;
   caseName: string;
   caseId: number;
-  isInitialMount: React.RefObject<boolean>
-  selectedCategoryGroup: string | null
-  setSelectedCategoryGroup: React.Dispatch<React.SetStateAction<string | null>>
-  categoryToGroup: Map<string, string>
-  setCategoryToGroup: React.Dispatch<React.SetStateAction<Map<string, string>>>
+  isInitialMount: React.RefObject<boolean>;
+  selectedCategoryGroup: string | null;
+  setSelectedCategoryGroup: React.Dispatch<React.SetStateAction<string | null>>;
+  categoryToGroup: Map<string, string>;
+  setCategoryToGroup: React.Dispatch<React.SetStateAction<Map<string, string>>>;
+  setThresholdCrossed: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
-
-
   const {
     data: categoryData,
     isPending,
@@ -51,7 +51,8 @@ export const CategorySidebar = ({
     queryFn: async () => {
       const response = await axiosInstance.get(
         // Fix casename exist check
-        `/api/category_score/?case_id=${caseId}${isInitialMount.current ? "&first_question=true" : ""
+        `/api/category_score/?case_id=${caseId}${
+          isInitialMount.current ? "&first_question=true" : ""
         }`
       );
 
@@ -91,9 +92,11 @@ export const CategorySidebar = ({
     categoryData?.category_groups,
   ]);
 
-  // useEffect(() => {
-  //   isInitialMount.current = true;
-  // }, [caseName]);
+  useEffect(() => {
+    if (categoryData?.threshold_crossed) {
+      setThresholdCrossed(true);
+    }
+  }, [categoryData?.threshold_crossed, setThresholdCrossed]);
 
   useEffect(() => {
     if (selectedCategory) {

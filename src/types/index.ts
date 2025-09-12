@@ -12,6 +12,7 @@ export interface CategoryData {
       category_group_score: number;
     };
   };
+  threshold_crossed: boolean;
 }
 
 export type HugoScore = {

@@ -46,7 +46,7 @@ export default function Chat() {
     recentQuestion: string | null;
   } | null>(null);
   const [showRetry, setShowRetry] = useState<boolean>(false);
-  const [currentTab, setCurrentTab] = useState('hugo-chat')
+  const [currentTab, setCurrentTab] = useState("hugo-chat");
   const isInitialMount = useRef(true);
   const [selectedCategoryGroup, setSelectedCategoryGroup] = useState<
     string | null
@@ -54,9 +54,9 @@ export default function Chat() {
   const [categoryToGroup, setCategoryToGroup] = useState<Map<string, string>>(
     new Map()
   );
+  const [thresholdCrossed, setThresholdCrossed] = useState<boolean>(false);
 
   const placeholderRef = useRef<HTMLDivElement | null>(null);
-
 
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
 
@@ -75,18 +75,18 @@ export default function Chat() {
   }
   type MutationResponse =
     | {
-      data: {
-        question: string;
-        text: string;
-        category: string;
-        type: string;
-        question_id: number;
-      };
-      success: string;
-    }
+        data: {
+          question: string;
+          text: string;
+          category: string;
+          type: string;
+          question_id: number;
+        };
+        success: string;
+      }
     | {
-      error: string;
-    };
+        error: string;
+      };
   // add types
   const startTalkingMutation = useMutation({
     mutationFn: async ({
@@ -290,13 +290,14 @@ export default function Chat() {
 
   return (
     <div className="h-screen lg:max-w-[79%] mx-auto">
-      <Tabs defaultValue="hugo-chat" className="flex" onValueChange={(tab) => setCurrentTab(tab)} >
-        <TabsList className="w-full h-10 mt-2" >
+      <Tabs
+        defaultValue="hugo-chat"
+        className="flex"
+        onValueChange={(tab) => setCurrentTab(tab)}
+      >
+        <TabsList className="w-full h-10 mt-2">
           <div className="flex items-center justify-between w-36">
-            <Button
-              variant="ghost"
-              onClick={handleBack}
-            >
+            <Button variant="ghost" onClick={handleBack}>
               <ChevronLeft className="h-6 w-6" />
               Tilbake
             </Button>
@@ -309,12 +310,14 @@ export default function Chat() {
           </TabsTrigger>
           <TabsTrigger
             value="business-report"
+            disabled={!thresholdCrossed}
             className="data-[state=active]:bg-primary data-[state=active]:!text-white cursor-pointer font-semibold"
           >
-            Business Report
+            Evalueringsrapport
           </TabsTrigger>
           <TabsTrigger
             value="canvas"
+            disabled={!thresholdCrossed}
             className="data-[state=active]:bg-primary data-[state=active]:!text-white cursor-pointer font-semibold"
           >
             Canvas
@@ -335,6 +338,7 @@ export default function Chat() {
               setSelectedCategoryGroup={setSelectedCategoryGroup}
               categoryToGroup={categoryToGroup}
               setCategoryToGroup={setCategoryToGroup}
+              setThresholdCrossed={setThresholdCrossed}
             />
             {/* max-w-[20rem] sm:max-w-fit min-w-[16rem] sm:min-w-[28rem] mx-auto */}
             <div className="flex flex-1 flex-col items-center  text-center h-[93vh] space-y-6 bg-white p-4">
@@ -356,14 +360,16 @@ export default function Chat() {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3 }}
-                      className={`flex flex-col ${message.type === "user" ? "items-end" : "items-start"
-                        } mb-4`}
+                      className={`flex flex-col ${
+                        message.type === "user" ? "items-end" : "items-start"
+                      } mb-4`}
                     >
                       <div
-                        className={`flex items-start ${message.type === "user"
-                          ? "flex-row-reverse"
-                          : "flex-row"
-                          }`}
+                        className={`flex items-start ${
+                          message.type === "user"
+                            ? "flex-row-reverse"
+                            : "flex-row"
+                        }`}
                       >
                         <Image
                           src={message.type === "user" ? userAvatar : hugo}
@@ -374,16 +380,18 @@ export default function Chat() {
                         />
                         <div className="flex flex-col">
                           <div
-                            className={`mx-2 p-3 max-w-full rounded-lg ${message.type === "user"
-                              ? "bg-primary text-white"
-                              : "bg-[#F2F0EB]"
-                              }`}
+                            className={`mx-2 p-3 max-w-full rounded-lg ${
+                              message.type === "user"
+                                ? "bg-primary text-white"
+                                : "bg-[#F2F0EB]"
+                            }`}
                           >
                             <div
-                              className={`${message.type === "user"
-                                ? "text-right"
-                                : "text-left"
-                                } break-words`}
+                              className={`${
+                                message.type === "user"
+                                  ? "text-right"
+                                  : "text-left"
+                              } break-words`}
                             >
                               {message.type === "user" ? (
                                 <span> {message.content as string} </span>
@@ -401,30 +409,31 @@ export default function Chat() {
                                     text: string;
                                     question?: string;
                                   }) && (
-                                      <>
-                                        <br />
-                                        <br />
-                                        <span className="font-bold">
-                                          {
-                                            (
-                                              message.content as {
-                                                text: string;
-                                                question?: string;
-                                              }
-                                            ).question
-                                          }
-                                        </span>
-                                      </>
-                                    )}
+                                    <>
+                                      <br />
+                                      <br />
+                                      <span className="font-bold">
+                                        {
+                                          (
+                                            message.content as {
+                                              text: string;
+                                              question?: string;
+                                            }
+                                          ).question
+                                        }
+                                      </span>
+                                    </>
+                                  )}
                                 </div>
                               )}
                             </div>
                           </div>
                           <div
-                            className={`flex mt-2 space-x-2 ${message.type === "user"
-                              ? "justify-end"
-                              : "justify-start"
-                              } mx-2`}
+                            className={`flex mt-2 space-x-2 ${
+                              message.type === "user"
+                                ? "justify-end"
+                                : "justify-start"
+                            } mx-2`}
                           >
                             {/* <Button
                       variant="ghost"
@@ -459,7 +468,8 @@ export default function Chat() {
                   ))}
                 </AnimatePresence>
                 <AnimatePresence>
-                  {(startTalkingMutation.isPending || messages.length === 0) && (
+                  {(startTalkingMutation.isPending ||
+                    messages.length === 0) && (
                     <motion.div
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
@@ -576,12 +586,14 @@ export default function Chat() {
           </div>
         </TabsContent>
         <TabsContent value="business-report">
-          <div className=""><CompanyReport /></div>
+          <div className="">
+            <CompanyReport />
+          </div>
         </TabsContent>
         <TabsContent value="canvas">
           <CanvasComponent caseId={ongoingCaseId} caseName={ongoingCaseName} />
         </TabsContent>
       </Tabs>
-    </div >
+    </div>
   );
 }
