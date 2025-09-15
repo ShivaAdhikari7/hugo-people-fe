@@ -19,6 +19,7 @@ import CompanyReport from "../company-report/page";
 interface Message {
   type: "hugo" | "user";
   content: { text: string; question?: string } | string;
+  isThresholdReachedMessage?: boolean;
 }
 export default function Chat() {
   const router = useRouter();
@@ -75,18 +76,18 @@ export default function Chat() {
   }
   type MutationResponse =
     | {
-        data: {
-          question: string;
-          text: string;
-          category: string;
-          type: string;
-          question_id: number;
-        };
-        success: string;
-      }
-    | {
-        error: string;
+      data: {
+        question: string;
+        text: string;
+        category: string;
+        type: string;
+        question_id: number;
       };
+      success: string;
+    }
+    | {
+      error: string;
+    };
   // add types
   const startTalkingMutation = useMutation({
     mutationFn: async ({
@@ -203,7 +204,7 @@ export default function Chat() {
         setQuestion([...question, newQuestion]);
         setMessages((prevMessages) => [
           ...prevMessages,
-          { type: "hugo", content: { text, question: newQuestion } },
+          { type: "hugo", content: { text, question: newQuestion }, isThresholdReachedMessage: data.type === "threshold_limit_reached_message" },
         ]);
       } catch (error) {
         console.error(error);
@@ -242,7 +243,7 @@ export default function Chat() {
         setUserSelectedCategory(false);
         setMessages((prevMessages) => [
           ...prevMessages,
-          { type: "hugo", content: { text, question: newQuestion } },
+          { type: "hugo", content: { text, question: newQuestion }, isThresholdReachedMessage: data.type === "threshold_limit_reached_message" },
         ]);
       } catch (error) {
         console.error(error);
@@ -360,16 +361,14 @@ export default function Chat() {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3 }}
-                      className={`flex flex-col ${
-                        message.type === "user" ? "items-end" : "items-start"
-                      } mb-4`}
+                      className={`flex flex-col ${message.type === "user" ? "items-end" : "items-start"
+                        } mb-4`}
                     >
                       <div
-                        className={`flex items-start ${
-                          message.type === "user"
-                            ? "flex-row-reverse"
-                            : "flex-row"
-                        }`}
+                        className={`flex items-start ${message.type === "user"
+                          ? "flex-row-reverse"
+                          : "flex-row"
+                          }`}
                       >
                         <Image
                           src={message.type === "user" ? userAvatar : hugo}
@@ -379,19 +378,22 @@ export default function Chat() {
                           className="rounded-full flex-shrink-0"
                         />
                         <div className="flex flex-col">
+                          {message?.isThresholdReachedMessage &&
+                            <div className="mx-2 p-3 max-w-full rounded-lg text-left bg-[#E8FBFF] border border-primary mb-2">
+                              Bra jobba!<br />
+                              Du har lagt inn nok informasjon til å se din evalueringsrapport og Business Model Canvas</div>
+                          }
                           <div
-                            className={`mx-2 p-3 max-w-full rounded-lg ${
-                              message.type === "user"
-                                ? "bg-primary text-white"
-                                : "bg-[#F2F0EB]"
-                            }`}
+                            className={`mx-2 p-3 max-w-full rounded-lg ${message.type === "user"
+                              ? "bg-primary text-white"
+                              : "bg-[#F2F0EB]"
+                              }`}
                           >
                             <div
-                              className={`${
-                                message.type === "user"
-                                  ? "text-right"
-                                  : "text-left"
-                              } break-words`}
+                              className={`${message.type === "user"
+                                ? "text-right"
+                                : "text-left"
+                                } break-words`}
                             >
                               {message.type === "user" ? (
                                 <span> {message.content as string} </span>
@@ -409,31 +411,30 @@ export default function Chat() {
                                     text: string;
                                     question?: string;
                                   }) && (
-                                    <>
-                                      <br />
-                                      <br />
-                                      <span className="font-bold">
-                                        {
-                                          (
-                                            message.content as {
-                                              text: string;
-                                              question?: string;
-                                            }
-                                          ).question
-                                        }
-                                      </span>
-                                    </>
-                                  )}
+                                      <>
+                                        <br />
+                                        <br />
+                                        <span className="font-bold">
+                                          {
+                                            (
+                                              message.content as {
+                                                text: string;
+                                                question?: string;
+                                              }
+                                            ).question
+                                          }
+                                        </span>
+                                      </>
+                                    )}
                                 </div>
                               )}
                             </div>
                           </div>
                           <div
-                            className={`flex mt-2 space-x-2 ${
-                              message.type === "user"
-                                ? "justify-end"
-                                : "justify-start"
-                            } mx-2`}
+                            className={`flex mt-2 space-x-2 ${message.type === "user"
+                              ? "justify-end"
+                              : "justify-start"
+                              } mx-2`}
                           >
                             {/* <Button
                       variant="ghost"
@@ -470,55 +471,55 @@ export default function Chat() {
                 <AnimatePresence>
                   {(startTalkingMutation.isPending ||
                     messages.length === 0) && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      className="flex items-start mb-4"
-                    >
-                      <Image
-                        src={hugo}
-                        alt="hugo avatar"
-                        width={40}
-                        height={40}
-                        className="rounded-full flex-shrink-0"
-                      />
-                      <div className="flex flex-col">
-                        <div className="mx-2 p-3 max-w-full rounded-lg bg-gray-200">
-                          <div className="flex items-center space-x-2">
-                            <motion.div
-                              className="w-2 h-2 bg-gray-500 rounded-full"
-                              animate={{ y: [-3, 0, -3] }}
-                              transition={{
-                                duration: 1,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                              }}
-                            />
-                            <motion.div
-                              className="w-2 h-2 bg-gray-500 rounded-full"
-                              animate={{ y: [-3, 0, -3] }}
-                              transition={{
-                                duration: 1,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                                delay: 0.2,
-                              }}
-                            />
-                            <motion.div
-                              className="w-2 h-2 bg-gray-500 rounded-full"
-                              animate={{ y: [-3, 0, -3] }}
-                              transition={{
-                                duration: 1,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                                delay: 0.4,
-                              }}
-                            />
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="flex items-start mb-4"
+                      >
+                        <Image
+                          src={hugo}
+                          alt="hugo avatar"
+                          width={40}
+                          height={40}
+                          className="rounded-full flex-shrink-0"
+                        />
+                        <div className="flex flex-col">
+                          <div className="mx-2 p-3 max-w-full rounded-lg bg-gray-200">
+                            <div className="flex items-center space-x-2">
+                              <motion.div
+                                className="w-2 h-2 bg-gray-500 rounded-full"
+                                animate={{ y: [-3, 0, -3] }}
+                                transition={{
+                                  duration: 1,
+                                  repeat: Infinity,
+                                  ease: "easeInOut",
+                                }}
+                              />
+                              <motion.div
+                                className="w-2 h-2 bg-gray-500 rounded-full"
+                                animate={{ y: [-3, 0, -3] }}
+                                transition={{
+                                  duration: 1,
+                                  repeat: Infinity,
+                                  ease: "easeInOut",
+                                  delay: 0.2,
+                                }}
+                              />
+                              <motion.div
+                                className="w-2 h-2 bg-gray-500 rounded-full"
+                                animate={{ y: [-3, 0, -3] }}
+                                transition={{
+                                  duration: 1,
+                                  repeat: Infinity,
+                                  ease: "easeInOut",
+                                  delay: 0.4,
+                                }}
+                              />
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </motion.div>
-                  )}
+                      </motion.div>
+                    )}
                 </AnimatePresence>
               </div>
               {showRetry && (
