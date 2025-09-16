@@ -19,6 +19,7 @@ import CompanyReport from "../company-report/page";
 interface Message {
   type: "hugo" | "user";
   content: { text: string; question?: string } | string;
+  isThresholdReachedMessage?: boolean;
 }
 export default function Chat() {
   const router = useRouter();
@@ -46,7 +47,7 @@ export default function Chat() {
     recentQuestion: string | null;
   } | null>(null);
   const [showRetry, setShowRetry] = useState<boolean>(false);
-  const [currentTab, setCurrentTab] = useState('hugo-chat')
+  const [currentTab, setCurrentTab] = useState("hugo-chat");
   const isInitialMount = useRef(true);
   const [selectedCategoryGroup, setSelectedCategoryGroup] = useState<
     string | null
@@ -54,9 +55,9 @@ export default function Chat() {
   const [categoryToGroup, setCategoryToGroup] = useState<Map<string, string>>(
     new Map()
   );
+  const [thresholdCrossed, setThresholdCrossed] = useState<boolean>(false);
 
   const placeholderRef = useRef<HTMLDivElement | null>(null);
-
 
   const url = process.env.NEXT_PUBLIC_BACKEND_URL;
 
@@ -203,7 +204,7 @@ export default function Chat() {
         setQuestion([...question, newQuestion]);
         setMessages((prevMessages) => [
           ...prevMessages,
-          { type: "hugo", content: { text, question: newQuestion } },
+          { type: "hugo", content: { text, question: newQuestion }, isThresholdReachedMessage: data.type === "threshold_limit_reached_message" },
         ]);
       } catch (error) {
         console.error(error);
@@ -242,7 +243,7 @@ export default function Chat() {
         setUserSelectedCategory(false);
         setMessages((prevMessages) => [
           ...prevMessages,
-          { type: "hugo", content: { text, question: newQuestion } },
+          { type: "hugo", content: { text, question: newQuestion }, isThresholdReachedMessage: data.type === "threshold_limit_reached_message" },
         ]);
       } catch (error) {
         console.error(error);
@@ -290,13 +291,14 @@ export default function Chat() {
 
   return (
     <div className="h-screen lg:max-w-[79%] mx-auto">
-      <Tabs defaultValue="hugo-chat" className="flex" onValueChange={(tab) => setCurrentTab(tab)} >
-        <TabsList className="w-full h-10 mt-2" >
+      <Tabs
+        defaultValue="hugo-chat"
+        className="flex"
+        onValueChange={(tab) => setCurrentTab(tab)}
+      >
+        <TabsList className="w-full h-10 mt-2">
           <div className="flex items-center justify-between w-36">
-            <Button
-              variant="ghost"
-              onClick={handleBack}
-            >
+            <Button variant="ghost" onClick={handleBack}>
               <ChevronLeft className="h-6 w-6" />
               Tilbake
             </Button>
@@ -309,12 +311,14 @@ export default function Chat() {
           </TabsTrigger>
           <TabsTrigger
             value="business-report"
+            disabled={!thresholdCrossed}
             className="data-[state=active]:bg-primary data-[state=active]:!text-white cursor-pointer font-semibold"
           >
-            Business Report
+            Evalueringsrapport
           </TabsTrigger>
           <TabsTrigger
             value="canvas"
+            disabled={!thresholdCrossed}
             className="data-[state=active]:bg-primary data-[state=active]:!text-white cursor-pointer font-semibold"
           >
             Canvas
@@ -335,6 +339,7 @@ export default function Chat() {
               setSelectedCategoryGroup={setSelectedCategoryGroup}
               categoryToGroup={categoryToGroup}
               setCategoryToGroup={setCategoryToGroup}
+              setThresholdCrossed={setThresholdCrossed}
             />
             {/* max-w-[20rem] sm:max-w-fit min-w-[16rem] sm:min-w-[28rem] mx-auto */}
             <div className="flex flex-1 flex-col items-center  text-center h-[93vh] space-y-6 bg-white p-4">
@@ -373,6 +378,11 @@ export default function Chat() {
                           className="rounded-full flex-shrink-0"
                         />
                         <div className="flex flex-col">
+                          {message?.isThresholdReachedMessage &&
+                            <div className="mx-2 p-3 max-w-full rounded-lg text-left bg-[#E8FBFF] border border-primary mb-2">
+                              Bra jobba!<br />
+                              Du har lagt inn nok informasjon til å se din evalueringsrapport og Business Model Canvas</div>
+                          }
                           <div
                             className={`mx-2 p-3 max-w-full rounded-lg ${message.type === "user"
                               ? "bg-primary text-white"
@@ -459,56 +469,57 @@ export default function Chat() {
                   ))}
                 </AnimatePresence>
                 <AnimatePresence>
-                  {(startTalkingMutation.isPending || messages.length === 0) && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      className="flex items-start mb-4"
-                    >
-                      <Image
-                        src={hugo}
-                        alt="hugo avatar"
-                        width={40}
-                        height={40}
-                        className="rounded-full flex-shrink-0"
-                      />
-                      <div className="flex flex-col">
-                        <div className="mx-2 p-3 max-w-full rounded-lg bg-gray-200">
-                          <div className="flex items-center space-x-2">
-                            <motion.div
-                              className="w-2 h-2 bg-gray-500 rounded-full"
-                              animate={{ y: [-3, 0, -3] }}
-                              transition={{
-                                duration: 1,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                              }}
-                            />
-                            <motion.div
-                              className="w-2 h-2 bg-gray-500 rounded-full"
-                              animate={{ y: [-3, 0, -3] }}
-                              transition={{
-                                duration: 1,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                                delay: 0.2,
-                              }}
-                            />
-                            <motion.div
-                              className="w-2 h-2 bg-gray-500 rounded-full"
-                              animate={{ y: [-3, 0, -3] }}
-                              transition={{
-                                duration: 1,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                                delay: 0.4,
-                              }}
-                            />
+                  {(startTalkingMutation.isPending ||
+                    messages.length === 0) && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="flex items-start mb-4"
+                      >
+                        <Image
+                          src={hugo}
+                          alt="hugo avatar"
+                          width={40}
+                          height={40}
+                          className="rounded-full flex-shrink-0"
+                        />
+                        <div className="flex flex-col">
+                          <div className="mx-2 p-3 max-w-full rounded-lg bg-gray-200">
+                            <div className="flex items-center space-x-2">
+                              <motion.div
+                                className="w-2 h-2 bg-gray-500 rounded-full"
+                                animate={{ y: [-3, 0, -3] }}
+                                transition={{
+                                  duration: 1,
+                                  repeat: Infinity,
+                                  ease: "easeInOut",
+                                }}
+                              />
+                              <motion.div
+                                className="w-2 h-2 bg-gray-500 rounded-full"
+                                animate={{ y: [-3, 0, -3] }}
+                                transition={{
+                                  duration: 1,
+                                  repeat: Infinity,
+                                  ease: "easeInOut",
+                                  delay: 0.2,
+                                }}
+                              />
+                              <motion.div
+                                className="w-2 h-2 bg-gray-500 rounded-full"
+                                animate={{ y: [-3, 0, -3] }}
+                                transition={{
+                                  duration: 1,
+                                  repeat: Infinity,
+                                  ease: "easeInOut",
+                                  delay: 0.4,
+                                }}
+                              />
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </motion.div>
-                  )}
+                      </motion.div>
+                    )}
                 </AnimatePresence>
               </div>
               {showRetry && (
@@ -576,12 +587,14 @@ export default function Chat() {
           </div>
         </TabsContent>
         <TabsContent value="business-report">
-          <div className=""><CompanyReport /></div>
+          <div className="">
+            <CompanyReport />
+          </div>
         </TabsContent>
         <TabsContent value="canvas">
           <CanvasComponent caseId={ongoingCaseId} caseName={ongoingCaseName} />
         </TabsContent>
       </Tabs>
-    </div >
+    </div>
   );
 }
