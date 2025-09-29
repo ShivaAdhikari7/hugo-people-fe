@@ -1,5 +1,6 @@
 import axios from "axios";
 import Cookies from "js-cookie";
+import { removeCookie } from "./cookieUtils";
 const baseURL = process.env.NEXT_PUBLIC_BACKEND_URL;
 const axiosInstance = axios.create({
   baseURL,
@@ -63,7 +64,10 @@ axiosInstance.interceptors.response.use(
       } catch (err) {
         console.log("Refresh token expired or invalid");
         console.log(err);
-        // Redirect to login page
+        removeCookie("access_token");
+        removeCookie("refresh_token");
+        removeCookie("ongoingUseCase");
+        removeCookie("ongoingUseCaseId");
         window.location.href = "/login";
       }
     }

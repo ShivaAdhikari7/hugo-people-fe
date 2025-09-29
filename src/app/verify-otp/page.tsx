@@ -47,12 +47,12 @@ function VerifyOTP() {
       );
       const responseData = response.data as
         | {
-            error: string;
-          }
+          error: string;
+        }
         | {
-            access_token: string;
-            refresh_token: string;
-          };
+          access_token: string;
+          refresh_token: string;
+        };
       // fix the recurrence of this log
       console.log(responseData, "responseData");
 
@@ -108,6 +108,8 @@ function VerifyOTP() {
   const onBack = () => {
     removeCookie("access_token");
     removeCookie("refresh_token");
+    removeCookie("ongoingUseCase");
+    removeCookie("ongoingUseCaseId");
     router.push("/guest-login");
   };
 
@@ -181,8 +183,8 @@ function VerifyOTP() {
             {resendOtpMutation.isPending
               ? "Sender..."
               : resendCooldown > 0
-              ? `Send på nytt (${resendCooldown}s)`
-              : "Send på nytt"}
+                ? `Send på nytt (${resendCooldown}s)`
+                : "Send på nytt"}
           </Button>
         </div>
       </div>

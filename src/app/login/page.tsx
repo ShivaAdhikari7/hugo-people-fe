@@ -10,6 +10,8 @@ export default function Login() {
   const handleBack = () => {
     removeCookie("access_token");
     removeCookie("refresh_token");
+    removeCookie("ongoingUseCase");
+    removeCookie("ongoingUseCaseId");
     router.push("/"); // Navigate back to landing page
   };
 
