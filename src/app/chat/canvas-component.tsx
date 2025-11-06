@@ -46,6 +46,7 @@ function shapeAtPosition(shapes: TLShape[], x: number, y: number) {
 
 const bmcShapeGenerator = (
   editor: Editor,
+  useCaseName: string,
   bmcData: BusinessCanvas
 ): TLShape[] => {
   const shapes = editor.getCurrentPageShapes();
@@ -88,7 +89,7 @@ const bmcShapeGenerator = (
       fill: "solid",
       color: "white",
       dash: "solid",
-      size: "s",
+      size: "m",
     },
   };
 
@@ -106,7 +107,7 @@ const bmcShapeGenerator = (
     props: {
       font: "sans",
       size: "l",
-      richText: toRichText("Business Model Canvas"),
+      richText: toRichText(useCaseName),
     },
     meta: {},
   };
@@ -170,7 +171,7 @@ const bmcShapeGenerator = (
       isLocked: false,
       props: {
         font: "sans",
-        size: "s",
+        size: "m",
         w: bmcTemplateConstraints[title].width,
         h: bmcTemplateConstraints[title].height,
         richText,
@@ -219,9 +220,11 @@ const CanvasComponent = ({
     useMutation<BusinessCanvasType | null>({
       mutationFn: () => generateBusinessCanvas(Number(caseId)),
       onSuccess: (data) => {
+        const useCaseName = getCookie("ongoingUseCase") || "Business Model Canvas"
         if (data?.data?.business_canvas && editorRef.current) {
           const generatedShapes = bmcShapeGenerator(
             editorRef.current,
+            useCaseName,
             data?.data?.business_canvas
           );
           editorRef.current.createShapes(generatedShapes);
