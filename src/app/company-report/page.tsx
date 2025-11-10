@@ -10,6 +10,7 @@ import {
   // DownloadIcon,
   // LoaderCircleIcon,
   Printer,
+  RefreshCw,
 } from "lucide-react";
 import { generateCompanyReport } from "../api/generateCompanyReport";
 import LoadingQuotes from "./LoadingQuotes";
@@ -31,7 +32,7 @@ import CircularProgress from "@/components/CircularProgress";
 export default function CompanyReport() {
   const [caseId] = useState(getCookie("ongoingUseCaseId") || 0);
   const [caseName] = useState(getCookie("ongoingUseCase") || "");
-  const { data, isPending, error } = useQuery<ReportResultType>({
+  const { data, isPending, error, refetch, isRefetching } = useQuery<ReportResultType>({
     queryKey: ["companyReport", caseId],
     queryFn: async () => {
       const data = await generateCompanyReport(Number(caseId));
@@ -48,6 +49,7 @@ export default function CompanyReport() {
     data: businessCanvasData,
     isPending: businessCanvasPending,
     error: businessCanvasError,
+    refetch: refetchBusinessCanvas
   } = useQuery<BusinessCanvasType>({
     queryKey: ["businessCanvas", caseId],
     queryFn: async () => {
@@ -84,7 +86,7 @@ export default function CompanyReport() {
   //     },
   //   });
 
-  if (isPending) {
+  if (isPending || isRefetching) {
     return <LoadingQuotes />;
   }
 
@@ -122,8 +124,11 @@ export default function CompanyReport() {
           Tilbake
         </Button> */}
         <div className="flex gap-2 ms-auto">
-          <Button size="icon" variant="print" onClick={() => window.print()}>
+          <Button size="icon" variant="print" onClick={() => window.print()} aria-label="Print">
             <Printer className="h-6 w-6" />
+          </Button>
+          <Button className="flex gap-2" variant="print" aria-label="Reload Report" onClick={() => { refetch(); refetchBusinessCanvas(); }}>
+            <RefreshCw className="h-6 w-6" /> Oppdater
           </Button>
 
           {/* <Button
