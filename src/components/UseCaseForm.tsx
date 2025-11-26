@@ -256,6 +256,10 @@ export const UseCaseForm = ({
             id="useCaseInput"
             {...register("useCaseInput", {
               required: "Brukstilfelleinput er påkrevd.",
+              maxLength: {
+                value: 64,
+                message: "Maks 64 tegn tillatt.",
+              },
             })}
             placeholder="Skriv inn bedriftsnavn"
             className={`w-full p-4 border-none rounded-xl ${errors.useCaseInput ? "border-red-500 ring-1 ring-red-500" : ""
