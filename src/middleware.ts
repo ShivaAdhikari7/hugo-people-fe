@@ -4,6 +4,19 @@ export function middleware(request: NextRequest) {
   const token = request.cookies.get("access_token")?.value;
   const useCase = request.cookies.get("ongoingUseCase")?.value;
 
+
+  if (
+    (request.nextUrl.pathname === "/login" || request.nextUrl.pathname === "/guest-login")
+  ) {
+    if (token && useCase) {
+      return NextResponse.redirect(new URL("/chat", request.url));
+    } else if (token && !useCase) {
+      return NextResponse.redirect(new URL("/use-cases", request.url));
+    } else {
+      return NextResponse.next();
+    }
+  }
+
   // For all protected routes, redirect to landing if no token
   if (!token && request.nextUrl.pathname !== "/") {
     return NextResponse.redirect(new URL("/", request.url));
@@ -34,5 +47,5 @@ export function middleware(request: NextRequest) {
 
 // Configure which routes to run middleware on
 export const config = {
-  matcher: ["/", "/use-cases/:path*", "/chat/:path*", "/company-report"],
+  matcher: ["/", "/use-cases/:path*", "/chat/:path*", "/company-report", "/login", "/guest-login"],
 };

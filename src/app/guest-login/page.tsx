@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import axiosInstance from "@/utils/axios";
+import { AxiosError } from "axios";
 interface FormValues {
   email: string;
 }
@@ -39,7 +40,8 @@ function GuestLogin() {
       router.push(`/verify-otp?email=${encodeURIComponent(variables.email)}`);
     },
     onError: (error) => {
-      setError(error.message);
+      const axiosError = error as AxiosError<{ error: string }>
+      setError(axiosError?.response?.data?.error || axiosError?.message || "Something went wrong");
     },
   });
 
@@ -80,11 +82,10 @@ function GuestLogin() {
             id="email"
             {...register("email", { required: "E-post er påkrevd" })}
             placeholder="Skriv inn din e-post"
-            className={`w-full p-4 border-none rounded-xl ${
-              errors.email
-                ? "border-red-500 ring-1 ring-red-500"
-                : "border-gray-300"
-            }`}
+            className={`w-full p-4 border-none rounded-xl ${errors.email
+              ? "border-red-500 ring-1 ring-red-500"
+              : "border-gray-300"
+              }`}
           />
           {errors.email && (
             <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
